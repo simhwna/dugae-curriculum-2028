@@ -95,6 +95,12 @@ def short_title(title, subject):
         return title
     cleaned = re.sub(r"[\[(]\s*(?:" + pattern + r")[\s\])]+", "", title)
     cleaned = re.sub(r"(?<![가-힣])(?:" + pattern + r")(?:은|는|의|를|을|을\s*위한)?(?![가-힣\dⅠⅡ])", "", cleaned)
+    prefixes = {"ma": r"공통\s*수학", "so": r"통합\s*사회", "sc": r"통합\s*과학"}
+    prefix = prefixes.get(subject)
+    if prefix:
+        cleaned = re.sub(r"(?:" + prefix + r")\s*(?:[12ⅠⅡ]|I{1,2}|l{1,2})(?:\s*[·&/]\s*(?:[12ⅠⅡ]|I{1,2}|l{1,2}))?(?!\d)", "", cleaned)
+    cleaned = re.sub(pattern, "", cleaned)
+    cleaned = re.sub(r"\[\s*\]|\(\s*\)|<\s*>", "", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip(" -_:·")
     return cleaned or title
 
@@ -163,8 +169,12 @@ def release_month(item, status):
 
 def present(item, academic_year, status):
     category = category_for(item)
+    area = item.get("areas", [])
+    name = item["name"]
+    keep_offer = re.search(r"(?:공통\s*수학|통합\s*사회|통합\s*과학)\s*(?:[12ⅠⅡ]|I{1,2}|l{1,2})(?!\d)", name)
     return {
         **item,
+        **({"offerArea": area[0]} if len(area) == 1 and keep_offer else {}),
         "name": short_title(item["name"], item.get("subject")),
         "teacher": canonical_author(item["teacher"]),
         "category": category,
