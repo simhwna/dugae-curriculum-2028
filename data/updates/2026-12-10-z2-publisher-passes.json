@@ -1,0 +1,262 @@
+{
+  "id": "2026-12-10-z2-publisher-passes",
+  "date": "2026-12-10",
+  "coverage": [
+    {
+      "source": "yigam",
+      "scope": "2028 온라인 올인원 연간 패키지 구성 교재",
+      "state": "complete",
+      "url": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "note": "공식 구성 교재 프리뷰 두 권과 월간 간쓸개 일곱 권 확인. 구성표에 표시된 교재 정가를 사용했습니다."
+    },
+    {
+      "source": "sangsang",
+      "scope": "2028 상상국어 온라인 연간 패키지 구성 교재",
+      "state": "partial",
+      "url": "https://imaginecne.com/store/",
+      "note": "이매진 EBS 포함을 확인했습니다. 개별 호수별 판매 가격은 생략했습니다."
+    },
+    {
+      "source": "hansu",
+      "scope": "2028 한수 온라인 수능 완주 패키지 구성 교재",
+      "state": "partial",
+      "url": "https://www.ihansu.com/product/2028-%ED%95%9C%EC%88%98-%EC%88%98%EB%8A%A5-%EC%99%84%EC%A3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/222/category/1/display/2/",
+      "note": "공식 사전판매 페이지의 오일장 시즌0 1호를 확인했습니다."
+    },
+    {
+      "source": "batang",
+      "scope": "2028 바탕 온라인 연간 패키지",
+      "state": "partial",
+      "url": "https://www.megastudy.net/event/2020/1218_test/main.asp",
+      "note": "공식 행사와 판매 페이지를 확인했습니다. 개별 교재 포함 여부는 확인된 경우에만 패스에 매칭합니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "yigam",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "listed",
+      "sourceKey": "allinone:preview:reading",
+      "name": "2028 월간 간쓸개 프리뷰 [독서]",
+      "teacher": "이감국어교육연구소",
+      "category": "N제/주간지",
+      "areas": [
+        "독서"
+      ],
+      "price": "교재 15,000원",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "coveredPasses": [
+        "yigam"
+      ]
+    },
+    {
+      "source": "yigam",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "listed",
+      "sourceKey": "allinone:preview:literature",
+      "name": "2028 월간 간쓸개 프리뷰 [문학]",
+      "teacher": "이감국어교육연구소",
+      "category": "N제/주간지",
+      "areas": [
+        "문학"
+      ],
+      "price": "교재 15,000원",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "coveredPasses": [
+        "yigam"
+      ]
+    },
+    {
+      "source": "yigam",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "scheduled",
+      "sourceKey": "allinone:monthly:1",
+      "name": "2028 월간 간쓸개 1",
+      "teacher": "이감국어교육연구소",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "price": "교재 22,000원",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "coveredPasses": [
+        "yigam"
+      ]
+    },
+    {
+      "source": "yigam",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "scheduled",
+      "sourceKey": "allinone:monthly:2",
+      "name": "2028 월간 간쓸개 2",
+      "teacher": "이감국어교육연구소",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "price": "교재 22,000원",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "coveredPasses": [
+        "yigam"
+      ]
+    },
+    {
+      "source": "yigam",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "scheduled",
+      "sourceKey": "allinone:monthly:3",
+      "name": "2028 월간 간쓸개 3",
+      "teacher": "이감국어교육연구소",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "price": "교재 22,000원",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "coveredPasses": [
+        "yigam"
+      ]
+    },
+    {
+      "source": "yigam",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "scheduled",
+      "sourceKey": "allinone:monthly:4",
+      "name": "2028 월간 간쓸개 4",
+      "teacher": "이감국어교육연구소",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "price": "교재 22,000원",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "coveredPasses": [
+        "yigam"
+      ]
+    },
+    {
+      "source": "yigam",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "scheduled",
+      "sourceKey": "allinone:monthly:5",
+      "name": "2028 월간 간쓸개 5",
+      "teacher": "이감국어교육연구소",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "price": "교재 22,000원",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "coveredPasses": [
+        "yigam"
+      ]
+    },
+    {
+      "source": "yigam",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "scheduled",
+      "sourceKey": "allinone:monthly:6",
+      "name": "2028 월간 간쓸개 6",
+      "teacher": "이감국어교육연구소",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "price": "교재 22,000원",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "coveredPasses": [
+        "yigam"
+      ]
+    },
+    {
+      "source": "yigam",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "scheduled",
+      "sourceKey": "allinone:monthly:7",
+      "name": "2028 월간 간쓸개 7",
+      "teacher": "이감국어교육연구소",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "price": "교재 22,000원",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "coveredPasses": [
+        "yigam"
+      ]
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "listed",
+      "sourceKey": "annual-pass:imagine-ebs",
+      "name": "2028 이매진 EBS",
+      "teacher": "상상국어평가연구소",
+      "category": "EBS",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "price": "연간 패키지 구성품",
+      "evidenceUrl": "https://imaginecne.com/store/",
+      "coveredPasses": [
+        "sangsang"
+      ]
+    },
+    {
+      "source": "hansu",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "status": "scheduled",
+      "sourceKey": "222:oiljang-0-1",
+      "name": "2028 오일장 시즌0 1호",
+      "teacher": "한국교육평가인증",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "price": "완주 패키지 구성품",
+      "evidenceUrl": "https://www.ihansu.com/product/2028-%ED%95%9C%EC%88%98-%EC%88%98%EB%8A%A5-%EC%99%84%EC%A3%BC-%ED%8C%A8%ED%82%A4%EC%A7%80/222/category/1/display/2/",
+      "coveredPasses": [
+        "hansu"
+      ]
+    }
+  ]
+}

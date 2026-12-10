@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 def main():
     template = (ROOT / "index.template.html").read_text(encoding="utf-8")
     app = (ROOT / "app.js").read_text(encoding="utf-8")
-    for marker, name in (("CATALOG", "catalog-load.js"), ("PASSES", "passes.js"),
+    for marker, name in (("CATALOG", "catalog-load.js"), ("CATALOG_VIEW", "catalog-view.js"), ("PASSES", "passes.js"),
                          ("ACCOUNT", "account.js"), ("IMAGE", "plan-image.js")):
         slot = f"/* DUGAE_{marker} */"
         assert app.count(slot) == 1

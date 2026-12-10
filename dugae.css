@@ -45,15 +45,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .search-field input { padding-right:12px; }
 .catalog-list { border-radius:7px; }
 .group-heading { background:#f7f6f4; padding:8px 14px; }
-.course-row { grid-template-columns:36px minmax(0,1fr) 132px; gap:9px; align-items:center; min-height:58px; padding:7px 13px 7px 8px; }
+.course-row { grid-template-columns:34px minmax(0,1fr) minmax(92px,25%) 32px; gap:8px; align-items:center; min-height:60px; padding:8px 11px 8px 7px; }
 .course-row h3 { font-weight:inherit; }
 .course-row .course-title { font-size:15px; min-height:29px; padding:0; }
-.course-row .course-meta { display:block; font-size:13px; margin:0; }
+.course-meta { display:flex; align-items:center; flex-wrap:wrap; gap:3px 8px; font-size:13px; margin:0; color:var(--muted); }
 .course-row.is-selected { background:var(--subject-soft); }
-.course-row .select-check { width:36px; margin:0; }
+.course-row .select-check { width:34px; margin:0; }
 .select-check input:checked { background:var(--subject,#c76624); border-color:var(--subject,#c76624); }
-.select-check svg { inset:14px 10px; color:#fff; }
+.select-check svg { inset:50% auto auto 50%; width:14px; height:14px; transform:translate(-50%,-50%); color:#fff; }
 .course-price { font-size:13px; color:var(--muted); text-align:right; overflow-wrap:anywhere; }
+.course-detail-button { width:32px; height:34px; }
+.course-detail-button svg { width:17px; height:17px; }
+.vendor-icon { display:block; border-radius:3px; object-fit:contain; }
+.catalog-vendor { display:inline-flex; align-items:center; }
+.release-label { font-size:12px; color:var(--accent-ink); white-space:nowrap; }
+.catalog-category .group-heading { display:flex; align-items:center; gap:8px; font-weight:650; font-size:14px; }
+.catalog-family { border-bottom:1px solid var(--line); }
+.catalog-family summary { display:grid; grid-template-columns:34px minmax(0,1fr) auto; align-items:center; gap:8px; padding:10px 13px 10px 7px; cursor:pointer; list-style:none; }
+.catalog-family summary::-webkit-details-marker { display:none; }
+.catalog-family summary:hover { background:var(--soft); }
+.catalog-family-icon { display:grid; place-items:center; width:34px; }
+.catalog-family-icon svg { width:17px; height:17px; }
+.catalog-family[open] .catalog-family-icon svg { transform:rotate(180deg); }
+.catalog-family-title { font-size:15px; font-weight:620; }
+.catalog-family-count { font-size:12px; color:var(--muted); }
+.catalog-offers { margin-left:28px; border-left:1px solid var(--line); }
+.catalog-offers .course-row:last-child { border-bottom:0; }
+.catalog-more { display:flex; padding:8px; justify-content:center; }
+.catalog-more .icon-btn { width:42px; height:42px; border:1px solid var(--line); }
+.filter-actions { display:flex; justify-content:flex-end; padding-top:3px; }
 .catalog-menu { position:relative; }
 .catalog-menu summary { list-style:none; cursor:pointer; display:grid; place-items:center; width:46px; height:48px; border:1px solid var(--line); border-radius:8px; }
 .catalog-menu summary::-webkit-details-marker { display:none; }
@@ -62,9 +82,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .catalog-menu > div button { display:flex; align-items:center; gap:8px; min-height:42px; width:100%; text-align:left; padding:4px 8px; font-size:14px; border-radius:4px; white-space:nowrap; }
 .catalog-menu > div button:not(:disabled):hover { background:var(--soft); }
 .rail-list { padding:0 16px; }
-.rail-item { display:grid; grid-template-columns:34px minmax(0,1fr); align-items:start; padding:9px 0; }
-.rail-item .select-check { width:34px; margin-top:0; }
-.rail-name { display:flex; align-items:baseline; gap:8px; }
+.rail-item { display:block; padding:8px 0; }
+.rail-item-top { display:grid; grid-template-columns:32px minmax(0,1fr); align-items:start; gap:4px; }
+.rail-item .select-check { width:32px; height:26px; margin:0; }
+.rail-item .select-check input { width:17px; height:17px; }
+.rail-title-block { padding-block:3px; }
+.rail-name { display:block; min-height:0; padding:0; line-height:20px; text-align:left; overflow-wrap:anywhere; }
+.rail-item-meta { padding-left:36px; line-height:1.35; }
 .rail-name .subject-dot { align-self:center; }
 .rail-empty { padding:14px 16px 18px; color:var(--muted); }
 .mini-month-items { margin:0 0 4px; list-style:none; padding:0; font-size:14px; }
@@ -133,7 +157,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pass-choices label { display:flex; align-items:center; gap:7px; min-height:38px; padding:5px 10px; border:1px solid var(--line); border-radius:6px; cursor:pointer; font-size:14px; }
 .pass-choices label:has(input:checked) { border-color:#e9ba98; background:var(--accent-soft); }
 .pass-choices input { width:17px; height:17px; margin:0; accent-color:var(--accent-ink); }
-.pass-brand { width:64px; height:18px; object-fit:contain; }
+.pass-choice { display:inline-flex; align-items:center; }
+.pass-source { display:grid; place-items:center; width:26px; height:34px; margin-left:3px; color:var(--muted); }
+.pass-source svg { width:14px; height:14px; }
+.book-pass-choices { padding-top:8px; border-top:1px solid var(--line); }
 .catalog-pane .pass-settings { margin-top:9px; margin-bottom:1px; }
 .pass-zero { color:var(--accent-ink); font-weight:670; }
 .pass-book { display:inline-block; color:var(--muted); }
@@ -151,8 +178,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .topbar .btn svg { width:16px; height:16px; }
  .content { padding-top:20px; }
  .subject-tab { gap:5px; }
- .course-row { grid-template-columns:34px minmax(0,1fr); padding:8px 9px 8px 6px; }
+ .course-row { grid-template-columns:34px minmax(0,1fr) 30px; gap:3px 7px; padding:8px 8px 8px 6px; }
  .course-price { grid-column:2; text-align:left; }
+ .course-detail-button { grid-column:3; grid-row:1 / span 2; }
+ .catalog-family summary { padding-inline:6px 8px; }
+ .catalog-offers { margin-left:17px; }
  .course-row .course-meta { white-space:normal; line-height:1.45; }
  .catalog-menu summary { width:38px; }
  .filter-btn { padding-inline:8px; }

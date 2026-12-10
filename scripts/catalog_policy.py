@@ -1,0 +1,174 @@
+import re
+from unicodedata import normalize
+
+
+CATEGORIES = {
+    "ko": ["개념/기초", "기출", "EBS", "N제/주간지", "파이널"],
+    "ma": ["개념/기초", "실전 개념/스킬", "기출", "N제"],
+    "en": ["기출", "EBS", "듣기", "단어", "문법", "독해"],
+    "so": ["개념/기초", "실전개념/스킬", "기출", "N제"],
+    "sc": ["개념/기초", "실전개념/스킬", "기출", "N제"],
+}
+FILTER_AREAS = {
+    "ko": ["독서와 작문", "문학", "화법과 언어"],
+    "ma": ["대수", "미적분1", "확률과 통계"],
+    "en": ["듣기", "독해", "어휘"],
+    "so": ["윤리", "지리", "경제", "법/사회"],
+    "sc": ["물리", "화학", "생명과학", "지구과학"],
+}
+AREA_PATTERNS = {
+    "ko": [r"독서|비문학|작문|독해", r"문학|시가|소설|운문|산문", r"화법|언어|언매|문법|어휘"],
+    "ma": [r"대수|공통\s*수학|수학\s*[1Ⅰ](?!\d)|지수|로그|삼각함수|수열",
+           r"미적분\s*[1ⅠIl](?![1ⅠIl\d])|수학\s*[2Ⅱ](?!\d)|극한|미분|적분|연속",
+           r"확률\s*과\s*통계|확통|경우의\s*수|확률분포|통계"],
+    "en": [r"듣기|청해|LISTEN", r"독해|문법|어법|구문|해석|문장|GRAMMAR", r"어휘|단어|보카|VOCA|숙어|워드마스터"],
+    "so": [r"윤리|사상|도덕|정의|행복", r"지리|지형|기후|지도|공간|지역|환경",
+           r"경제|시장|금융|무역|자본|기업", r"법\s*[/·]?\s*사회|법과\s*사회|정치|인권|문화|사회문제|사회문화|국제"],
+    "sc": [r"물리|역학|전기|전자기|자기장|운동|힘의|에너지\s*전환",
+           r"화학|물질|화학반응|산화|환원|산염기|중화|주기율|원소",
+           r"생명|생물|유전|세포|생태|자연선택|진화",
+           r"지구|천문|우주|기후|지질|판구조|별의|태양계"],
+}
+SUBJECT_NAMES = {
+    "ko": r"(?:개정\s*)?국어", "ma": r"(?:개정\s*)?수학",
+    "en": r"(?:개정\s*)?영어", "so": r"통합\s*사회", "sc": r"통합\s*과학",
+}
+
+EXAM_YEAR = re.compile(r"(?<!\d)20(?:27|28)(?!\d)\s*(?:학년도)?\s*(?:수능\s*대비|대비)?", re.I)
+EBS = re.compile(r"\bEBS\b|연계교재|수능\s*특강|수능\s*완성|수특|수완|RE\s*:\s*BS", re.I)
+PAST = re.compile(r"기출|수분감|강기분|새기분|기출생각집|한완기|평가원.{0,8}분석|PAST\s*PAPER", re.I)
+PRACTICE = re.compile(r"N\s*제|주간지|월간지|일일\s*학습|문제\s*풀이|문제집|DRILL|워드마스터.*TEST", re.I)
+FINAL = re.compile(r"파이널|\bFINAL\b|직전\s*정리|우기분|마무리", re.I)
+ADVANCED = re.compile(r"실전\s*(?:개념|도구|스킬)|풀이\s*(?:도구|전략|스킬)|심화\s*(?:개념|적용)|(?:^|\s)뉴런(?:\s|$)|SPEED\s*PACK|고난도\s*개념", re.I)
+MOCK = re.compile(r"모의\s*고사|하프\s*모고|(?:^|[\s\[(/])실모(?:$|[\s\])/.])|킬링\s*캠프|KILLING\s*CAMP|다상다독|MOCK\s*(?:EXAM|TEST)", re.I)
+ONE_OFF = re.compile(r"일회성|1회\s*완성|한\s*번에\s*끝내는\s*특강|단발|예시\s*문항.{0,18}(?:분석|해설)|수능\s*언박싱|수능\s*총평|무료\s*특강", re.I)
+
+
+def category_for(item):
+    subject = item.get("subject")
+    name = item.get("name", "")
+    original = item.get("category", "")
+    info = f"{name} {original}"
+    if subject == "ko":
+        if EBS.search(info):
+            return "EBS"
+        if FINAL.search(info):
+            return "파이널"
+        if PAST.search(info):
+            return "기출"
+        return "N제/주간지" if PRACTICE.search(info) else "개념/기초"
+    if subject == "en":
+        if EBS.search(info):
+            return "EBS"
+        if PAST.search(info):
+            return "기출"
+        sections = [
+            ("듣기", r"듣기|LISTEN|청해"),
+            ("단어", r"단어|어휘|VOCA|보카|숙어|영단어|워드마스터"),
+            ("문법", r"문법|어법|GRAMMAR|GRAM\b"),
+        ]
+        for label, names in sections:
+            if re.search(names, info, re.I) and not re.search(r"올인원|독해.*어법|해석.*어법|문법독해", name):
+                return label
+        areas = item.get("areas", [])
+        return areas[0] if len(areas) == 1 and areas[0] in CATEGORIES["en"][2:] else "독해"
+    if subject in {"ma", "so", "sc"}:
+        if PAST.search(info):
+            return "기출"
+        if ADVANCED.search(info):
+            return CATEGORIES[subject][1]
+        return "N제" if PRACTICE.search(info) or FINAL.search(info) else "개념/기초"
+    return original
+
+
+def normalized_title(title):
+    cleaned = EXAM_YEAR.sub("", title)
+    cleaned = re.sub(r"\[\s*\]|\(\s*\)", "", cleaned)
+    cleaned = re.sub(r"^\s*(?:\[\s*NEW\s*\]|NEW\b)[\s:·-]*", "", cleaned, flags=re.I)
+    return re.sub(r"\s+", " ", cleaned).strip(" -_:·") or title
+
+
+def short_title(title, subject):
+    title = normalized_title(title)
+    pattern = SUBJECT_NAMES.get(subject)
+    if not pattern:
+        return title
+    cleaned = re.sub(r"[\[(]\s*(?:" + pattern + r")[\s\])]+", "", title)
+    cleaned = re.sub(r"(?<![가-힣])(?:" + pattern + r")(?:은|는|의|를|을|을\s*위한)?(?![가-힣\dⅠⅡ])", "", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" -_:·")
+    return cleaned or title
+
+
+def filter_areas(item, category):
+    subject = item.get("subject")
+    options = FILTER_AREAS.get(subject, [])
+    source = " ".join([item["name"], *item.get("areas", [])])
+    explicit = item.get("filterAreas")
+    if explicit:
+        return [area for area in options if area in explicit]
+    matches = [i for i, regex in enumerate(AREA_PATTERNS.get(subject, [])) if re.search(regex, source, re.I)]
+    if matches:
+        return [options[i] for i in matches]
+    if subject == "en":
+        return {"듣기": ["듣기"], "단어": ["어휘"], "기출": options, "EBS": options}.get(category, ["독해"])
+    if subject == "ma" and re.search(r"공통수학", source):
+        return ["대수"]
+    if subject == "so" and re.search(r"통합사회\s*[1Ⅰ](?![2Ⅱ])", source):
+        return ["윤리", "지리", "법/사회"]
+    return options
+
+
+def canonical_author(name):
+    name = name.strip()
+    if re.fullmatch(r"강은양(?:\s*[（(]?\s*KEY\s*국어\s*연구소\s*[）)]?)?", name, re.I):
+        return "강은양"
+    return name
+
+
+def exclusion(item, academic_year):
+    title = normalize("NFKC", item.get("name", ""))
+    if re.fullmatch(r"시중\s*서점", item.get("store", "")):
+        return "일반 서점"
+    if academic_year and academic_year < 2028:
+        return "이전 학년도"
+    if MOCK.search(title):
+        return "모의고사"
+    if re.search(r"(?:한수|상상|바탕|이감).*(?:연간|올인원|완주|정규 프로그램).*?(?:패키지|프로그램)|상상\s*PASS", title, re.I):
+        return "모의고사 포함 연간 패키지"
+    if not item.get("lecture"):
+        return ""
+    count = item.get("lessonCount")
+    if count is None:
+        match = re.search(r"(?:총\s*|^)([1-9]\d?)\s*(?:강|차시|회차)(?![의좌\d])",
+                          f"{item.get('sourceNote', '')} {title}")
+        count = int(match[1]) if match else None
+    if count is not None and count <= 3:
+        return "3강 이하"
+    if ONE_OFF.search(title) and count is None:
+        return "일회성 특강"
+    return ""
+
+
+def release_month(item, status):
+    if status != "scheduled":
+        return None
+    if item.get("releaseOn"):
+        return int(item["releaseOn"][5:7])
+    for line in item.get("sessions", []) + [item.get("sourceNote", "")]:
+        parsed = re.search(r"20\d{2}[-.]\s*(0?[1-9]|1[0-2])[-.]\d{1,2}|(?<!\d)(0?[1-9]|1[0-2])\s*월", line)
+        if parsed:
+            return int(parsed[1] or parsed[2])
+    return None
+
+
+def present(item, academic_year, status):
+    category = category_for(item)
+    return {
+        **item,
+        "name": short_title(item["name"], item.get("subject")),
+        "teacher": canonical_author(item["teacher"]),
+        "category": category,
+        "filterAreas": filter_areas(item, category),
+        "catalogExcluded": exclusion(item, academic_year),
+        "releaseMonth": release_month(item, status),
+    }

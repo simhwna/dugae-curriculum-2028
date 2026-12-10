@@ -12,6 +12,10 @@
 | books | [시대인재북스 도서](https://www.sdijbooks.com/books/main) | 2028 도서 시리즈와 개별 상품 |
 | sdijlive | [시대인재 라이브 개설강좌](https://www.sdijon.com/course/curriculum) | 공개 고3 시간표 및 수강 신청 상세 |
 | mive | [대인라](https://www.mimacstudy.com/mive/miveMain.ds) | 대성인라이브 고3·N수 개강 및 접수 공지 |
+| yigam | [이감 온라인 교재](https://www.yigam.co.kr/shop/item.php?it_id=1795420344) | 연간 패키지 구성품, 개별 온라인 판매 교재 |
+| sangsang | [상상국어 온라인 스토어](https://imaginecne.com/store/) | 연간 패키지 구성품, 개별 온라인 판매 교재 |
+| hansu | [한수 온라인 스토어](https://www.ihansu.com/) | 연간 패키지 구성품, 개별 온라인 판매 교재 |
+| batang | [바탕국어연구소](https://www.battant.net/)와 [메가스터디 공식 행사](https://www.megastudy.net/inside/event/event_list.asp?mOne=cs01&tab=0) | 연간 패키지 구성품, 개별 온라인 판매 교재 |
 
 ## 자동 조사 입력
 
@@ -21,8 +25,11 @@
 4. 영구적으로 내려간 상품은 판매처가 종료를 명시했고 기존 레코드의 동일성이 확인된 경우에만 `archived`로 처리합니다. `closureConfirmed: true`와 구체적인 `evidenceNote`가 필요합니다. 품절과 재입고 예정은 판매 종료로 취급하지 않습니다. 종료된 레코드는 공개 탐색에서 빠지고 기존 개인 계획에도 표시할 수 있도록 식별자를 유지합니다.
 5. `data/updates/YYYY-MM-DD-<고유명>.json`을 한 파일로 제출합니다. 이미 제출한 파일은 수정하지 않습니다. `id`, `date`, `coverage`, `items`가 필요합니다. 강좌 금액은 `강좌 120,000원 / 교재 25,000원` 형식을 씁니다. 공개 근거에서 값을 확인할 수 없는 경우 `price`를 생략합니다. 학습 범위나 가격은 판매처 기준 항목만 포함합니다.
 6. 공식 페이지에서 2028 수능 대비로 확인된 상품만 수록합니다. 고3 수강 대상 표기만으로 학년도를 판단하지 않습니다. 공식 OT 버튼을 통해 로그인 없이 접근할 수 있는 재생 페이지 또는 공개 영상 URL을 확인하면 강좌의 `otUrl`에 기록합니다. 상품 페이지, 로그인 전용 영상, 만료 링크는 OT 재생 주소로 저장하지 않습니다.
-7. GitHub Actions 실행 결과와 카탈로그 반영 여부를 확인합니다. 오류 시 검증 전 상태를 유지하고 사용자에게 누락 범위와 원인을 알립니다.
+7. 모의고사와 그 해설, 일회성 특강, 3강 이하 강좌, 일반 서점에서만 판매되는 교재는 모으지 않습니다. 일회성과 강의 수는 상품 상세나 공식 목록에서 확인합니다. 판매처가 예정일이나 강의 제공을 명시한 경우 `releaseOn`과 `hasLectures`를 기록합니다. 3강 이하의 판단 근거가 되는 확인된 유료 본강 수는 `lessonCount`에 저장합니다. 교재 패스에서 추가 교재비 없이 제공되는 구성품만 `coveredPasses`에 표시합니다. 제품명이 비슷해도 패스 구성품인지 확실하지 않으면 생략합니다.
+8. GitHub Actions 실행 결과와 카탈로그 반영 여부를 확인합니다. 오류 시 검증 전 상태를 유지하고 사용자에게 누락 범위와 원인을 알립니다.
 
 `items`의 필드는 `source`, `sourceKey`, `academicYear`, `subject`, `kind`, `name`, `teacher`, `status`, `evidenceUrl`입니다. 선택 필드는 `existingId`, `category`, `areas`, `price`, `sessions`, `evidenceNote`, `closureConfirmed`입니다. 과목은 `ko`, `ma`, `en`, `so`, `sc`, `hi`, `other`입니다. 플래너는 기존 5개 과목을 표시하며 검증 CSV에는 확인한 한국사 등도 수록합니다. 새 항목은 사용자 선택을 변경하지 않습니다.
 
 로컬 반영은 `python3 scripts/catalog.py`로 실행합니다. 초기 재구축에는 `--seed catalog.json`을 함께 사용합니다. 변경 파일과 스냅샷은 같은 공개 저장소에서 버전 관리됩니다.
+
+분류 안의 인기순은 판매처별 공개 강사진 배치를 참고한 편집 순번을 사용합니다. 순번 점수는 판매처 가중치를 순번의 0.75제곱으로 나눈 값입니다. 공개 판매량이 없으므로 메가스터디 1.00, 대성마이맥 0.90, 이투스 0.80, 시대인재 라이브 0.76, 시대인재북스 0.72의 편집 가중치를 적용합니다. 순번을 설정하지 않은 강사는 같은 그룹 뒤에서 이름순으로 표시됩니다.

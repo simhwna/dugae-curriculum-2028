@@ -9,6 +9,7 @@ from contextlib import closing
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
+from catalog_policy import CATEGORIES, FILTER_AREAS, present
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +24,12 @@ SOURCES = {
     "books": ("시대인재북스", "https://www.sdijbooks.com/books/main", ("sdijbooks.com",)),
     "sdijlive": ("시대인재 라이브", "https://www.sdijon.com/course/curriculum", ("sdijon.com", "sdij.com")),
     "mive": ("대성인라이브", "https://www.mimacstudy.com/mive/miveMain.ds", ("mimacstudy.com",)),
+    "yigam": ("이감", "https://www.yigam.co.kr/shop/item.php?it_id=1795420344", ("yigam.co.kr", "megastudy.net", "etoos.com")),
+    "sangsang": ("상상", "https://imaginecne.com/store/", ("imaginecne.com", "megastudy.net")),
+    "hansu": ("한수", "https://www.ihansu.com/", ("ihansu.com", "ihansu.co.kr")),
+    "batang": ("바탕", "https://www.battant.net/", ("battant.net", "megastudy.net")),
 }
+BOOK_PASSES = {"yigam", "sangsang", "hansu", "batang", "haewon"}
 STATUSES = {"listed", "scheduled", "archive_pending", "archived", "legacy"}
 
 SCHEMA = """
@@ -181,6 +187,11 @@ def apply_row(conn, row, batch_id, reviewed):
         if not isinstance(areas, list) or len(areas)>20:
             raise ValueError("Invalid areas")
         payload["areas"] = list(dict.fromkeys(text(area, 120, "area") for area in areas))
+    if "filterAreas" in row:
+        areas = row["filterAreas"]
+        if not isinstance(areas, list) or any(area not in FILTER_AREAS.get(subject, []) for area in areas):
+            raise ValueError("Invalid display area")
+        payload["filterAreas"] = list(dict.fromkeys(areas))
     # Absence leaves the last cited amount intact; an explicit unknown value can replace it.
     if "price" in row:
         payload["price"] = text(row["price"], 2000, "price", required=False)
@@ -191,6 +202,23 @@ def apply_row(conn, row, batch_id, reviewed):
         if not isinstance(row["sessions"], list) or len(row["sessions"])>30:
             raise ValueError("Invalid session list")
         payload["sessions"] = [text(session, 180, "session") for session in row["sessions"]]
+    if "lessonCount" in row:
+        count = row["lessonCount"]
+        if count is not None and (type(count) is not int or count < 1 or count > 1500):
+            raise ValueError("Invalid course lesson count")
+        payload["lessonCount"] = count
+    if "releaseOn" in row:
+        release = row["releaseOn"]
+        payload["releaseOn"] = date.fromisoformat(release).isoformat() if release else None
+    if "coveredPasses" in row:
+        passes = row["coveredPasses"]
+        if not isinstance(passes, list) or any(not isinstance(p, str) or p not in BOOK_PASSES for p in passes):
+            raise ValueError("Invalid book pass")
+        payload["coveredPasses"] = list(dict.fromkeys(passes))
+    if "hasLectures" in row:
+        if type(row["hasLectures"]) is not bool:
+            raise ValueError("Invalid course availability")
+        payload["hasLectures"] = row["hasLectures"]
     if "otUrl" in row:
         if kind != "course":
             raise ValueError("Only a course can have an orientation video")
@@ -269,37 +297,40 @@ def export(conn):
         raise ValueError("SQLite integrity check failed")
     items = conn.execute("SELECT * FROM items ORDER BY first_seen,id").fetchall()
     public = []
+    verified = []
     for row in items:
-        if row["subject"] not in PLANNER_SUBJECTS:
-            continue
-        item = json.loads(row["payload"])
+        item = present(json.loads(row["payload"]), row["academic_year"], row["status"])
         item.update(status=row["status"], verifiedOn=row["last_seen"] if row["verified"] else None,
                     sourceUrl=row["evidence"], academicYear=row["academic_year"])
-        public.append(item)
+        if row["subject"] in PLANNER_SUBJECTS:
+            public.append(item)
+        if row["verified"] and not item["catalogExcluded"] and row["status"] != "archived":
+            verified.append((row, item))
     latest = conn.execute("SELECT MAX(date) FROM batches").fetchone()[0] or "2026-11-25"
     coverage = [dict(row) for row in conn.execute("""
       SELECT c.source,c.scope,c.state,c.source_url,c.note,c.observed_count,b.date
       FROM coverage c JOIN batches b ON c.batch_id=b.id ORDER BY b.date DESC,c.source,c.scope
     """)]
     snapshot = {"schema":1,"generatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "reviewedOn":latest,"coverage":coverage[:120],"items":public}
+                "reviewedOn":latest,"coverage":coverage[:120],"categories":CATEGORIES,
+                "filterAreas":FILTER_AREAS,"items":public}
     (DATA / "catalog.json").write_text(compact(snapshot)+"\n", encoding="utf-8")
     with (DATA / "verified-courses.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         writer=csv.writer(stream)
         writer.writerow(["판매처","과목","구분","강사·저자","강좌·교재","학년도","상태","가격","개강·시간","확인일","공식 출처","공개 OT"])
-        for row in (r for r in items if r["verified"]):
-            item=json.loads(row["payload"])
+        for row, item in verified:
             label={"listed":"공식 목록","scheduled":"개강·출간 예정","archived":"판매 종료","archive_pending":"재확인 필요"}[row["status"]]
             writer.writerow(map(csv_cell, [item["store"],SUBJECTS[row["subject"]],"강좌" if item["lecture"] else "교재",
                 item["teacher"],item["name"],row["academic_year"],label,item["price"] or "미확인",
                 " / ".join(item.get("sessions",[])),row["last_seen"],row["evidence"],item.get("otUrl","")]))
-    return len(public), sum(row["verified"] for row in items)
+    return sum(not p["catalogExcluded"] and p["status"]!="archived" for p in public), len(verified)
 
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--seed",type=Path)
     parser.add_argument("--changes",type=Path,default=DATA/"updates")
+    parser.add_argument("--reexport",action="store_true")
     args=parser.parse_args()
     DATA.mkdir(exist_ok=True)
     with closing(sqlite3.connect(DATABASE)) as conn:
@@ -309,7 +340,7 @@ def main():
         before=conn.execute("SELECT COUNT(*) FROM batches").fetchone()[0]
         applied=sum(apply_batch(conn,path) for path in sorted(args.changes.glob("*.json")))
         after=conn.execute("SELECT COUNT(*) FROM batches").fetchone()[0]
-        if seeded or before!=after or not (DATA / "catalog.json").exists():
+        if args.reexport or seeded or before!=after or not (DATA / "catalog.json").exists():
             public,verified=export(conn)
             print(f"{public} planner records, {verified} verified, {applied} observations applied")
         else:
