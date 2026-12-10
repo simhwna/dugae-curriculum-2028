@@ -1,0 +1,313 @@
+import argparse
+import csv
+import hashlib
+import json
+import re
+import sqlite3
+import unicodedata
+from contextlib import closing
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+DATABASE = DATA / "catalog.sqlite3"
+SUBJECTS = {"ko": "국어", "ma": "수학", "en": "영어", "so": "통합사회", "sc": "통합과학", "hi": "한국사", "other": "기타"}
+PLANNER_SUBJECTS = {"ko", "ma", "en", "so", "sc"}
+SOURCES = {
+    "mega": ("메가스터디", "https://www.megastudy.net/lecbookSearch/main.asp", ("megastudy.net", "megastudy.co.kr")),
+    "daesung": ("대성마이맥", "https://www.mimacstudy.com/main/main.ds", ("mimacstudy.com",)),
+    "etoos": ("이투스", "https://www.etoos.com/lecture/TotalLecture.asp", ("etoos.com",)),
+    "books": ("시대인재북스", "https://www.sdijbooks.com/books/main", ("sdijbooks.com",)),
+    "sdijlive": ("시대인재 라이브", "https://www.sdijon.com/course/curriculum", ("sdijon.com", "sdij.com")),
+    "mive": ("대성인라이브", "https://www.mimacstudy.com/mive/miveMain.ds", ("mimacstudy.com",)),
+}
+STATUSES = {"listed", "scheduled", "archive_pending", "archived", "legacy"}
+
+SCHEMA = """
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS sources (
+    code TEXT PRIMARY KEY, label TEXT NOT NULL, home TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS items (
+    id TEXT PRIMARY KEY,
+    source TEXT NOT NULL REFERENCES sources(code),
+    source_key TEXT,
+    subject TEXT NOT NULL, teacher TEXT NOT NULL, title TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('course','book')),
+    academic_year INTEGER, status TEXT NOT NULL,
+    first_seen TEXT NOT NULL, last_seen TEXT NOT NULL, evidence TEXT NOT NULL,
+    misses INTEGER NOT NULL DEFAULT 0,
+    verified INTEGER NOT NULL DEFAULT 0, payload TEXT NOT NULL,
+    UNIQUE(source, source_key)
+);
+CREATE INDEX IF NOT EXISTS ix_item_source ON items(source, kind, teacher, title);
+CREATE TABLE IF NOT EXISTS batches (
+    id TEXT PRIMARY KEY, date TEXT NOT NULL, sha256 TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS coverage (
+    batch_id TEXT NOT NULL REFERENCES batches(id), source TEXT NOT NULL REFERENCES sources(code),
+    scope TEXT NOT NULL, state TEXT NOT NULL, source_url TEXT NOT NULL, note TEXT NOT NULL,
+    observed_count INTEGER NOT NULL, UNIQUE(batch_id, source, scope)
+);
+CREATE TABLE IF NOT EXISTS history (
+    batch_id TEXT NOT NULL REFERENCES batches(id), item_id TEXT NOT NULL REFERENCES items(id),
+    change TEXT NOT NULL, before_json TEXT, after_json TEXT NOT NULL, PRIMARY KEY(batch_id,item_id)
+);
+"""
+
+
+def compact(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def csv_cell(value):
+    if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+        return "'" + value
+    return value
+
+
+def norm(text):
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    normalized = re.sub(r"^\s*(?:\[?20(?:27|28)\]?\s*|new\s+)+", "", normalized)
+    return "".join(char for char in normalized if char.isalnum())
+
+
+def checked_url(url, source):
+    parts = urlsplit(url)
+    host = (parts.hostname or "").casefold()
+    permitted = SOURCES[source][2]
+    if parts.scheme != "https" or any((parts.username, parts.password)) or not any(
+        host == domain or host.endswith("." + domain) for domain in permitted
+    ):
+        raise ValueError(f"{source}: source URL must be on the provider's official domain")
+    return url
+
+
+def text(value, limit, field, *, required=True):
+    if not isinstance(value, str) or len(value) > limit or (required and not value.strip()):
+        raise ValueError(f"Invalid {field}")
+    return value.strip()
+
+
+def register(conn):
+    conn.executescript(SCHEMA)
+    conn.executemany("INSERT OR IGNORE INTO sources VALUES(?,?,?)", [
+        (code, info[0], info[1]) for code, info in SOURCES.items()
+    ])
+    conn.execute("INSERT OR IGNORE INTO sources VALUES('other','기타','')")
+    conn.commit()
+
+
+def seed(conn, source_path):
+    existing = conn.execute("SELECT COUNT(*) FROM items").fetchone()[0]
+    if existing:
+        raise ValueError("The catalog already has records")
+    by_store = {info[0]: code for code, info in SOURCES.items()}
+    count = 0
+    with conn:
+        for old in json.loads(source_path.read_text(encoding="utf-8")):
+            provider = by_store.get(old["store"], "other")
+            kind = "course" if old["lecture"] else "book"
+            academic_year = 2027 if re.search(r"\b2027\b", old["name"]) else None
+            payload = {key: old[key] for key in (
+                "id","name","subject","teacher","store","lecture","category","areas","price","priceLinks","selected","months"
+            )}
+            data = (old["id"], provider, None, old["subject"], old["teacher"], old["name"], kind,
+                    academic_year, "legacy", "2026-11-25", "2026-11-25", "", 0, 0, compact(payload))
+            conn.execute("INSERT INTO items VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", data)
+            count += 1
+    return count
+
+
+def find_existing(conn, row, source, source_key, subject, teacher, title, kind):
+    exact = conn.execute("SELECT * FROM items WHERE source=? AND source_key=?", (source, source_key)).fetchone()
+    legacy_id = row.get("existingId")
+    if legacy_id:
+        explicit = conn.execute("SELECT * FROM items WHERE id=?", (legacy_id,)).fetchone()
+        if not explicit or explicit["source"] != source or explicit["kind"] != kind:
+            raise ValueError("Existing ID must refer to the same provider and item type")
+        if exact and exact["id"] != explicit["id"]:
+            raise ValueError("Source key and existing ID point to different records")
+        if explicit["source_key"] and explicit["source_key"] != source_key:
+            raise ValueError("An established product identifier cannot be reassigned")
+        return explicit
+    if exact:
+        return exact
+    names = conn.execute(
+        "SELECT * FROM items WHERE source=? AND kind=? AND subject=? AND source_key IS NULL",
+        (source, kind, subject),
+    )
+    candidates = [r for r in names if norm(r["teacher"]) == norm(teacher) and norm(r["title"]) == norm(title)
+                  and r["academic_year"] in (None, row.get("academicYear"))]
+    if len(candidates) > 1:
+        raise ValueError("Ambiguous legacy match; use an independently verified existingId")
+    return candidates[0] if candidates else None
+
+
+def apply_row(conn, row, batch_id, reviewed):
+    source = row.get("source")
+    if source not in SOURCES:
+        raise ValueError("Unknown research source")
+    key = text(row.get("sourceKey"), 190, "sourceKey")
+    evidence = checked_url(text(row.get("evidenceUrl"), 2000, "evidenceUrl"), source)
+    subject = row.get("subject")
+    kind = row.get("kind")
+    status = row.get("status")
+    year = row.get("academicYear")
+    if subject not in SUBJECTS or kind not in {"course", "book"} or status not in {"listed", "scheduled", "archived"}:
+        raise ValueError("Invalid subject, kind, or status")
+    if type(year) is not int or not 2027 <= year <= 2030:
+        raise ValueError("Invalid academic year")
+    teacher = text(row.get("teacher", ""), 160, "teacher", required=False)
+    title = text(row.get("name"), 250, "name")
+    current = find_existing(conn, row, source, key, subject, teacher, title, kind)
+    if current and current["last_seen"] > reviewed:
+        raise ValueError("A stale observation cannot overwrite a newer one")
+    if status == "archived" and (not current or not row.get("evidenceNote") or row.get("closureConfirmed") is not True):
+        raise ValueError("Archiving requires an existing record and explicit closure evidence")
+    payload = json.loads(current["payload"]) if current else {
+        "id": hashlib.sha256(f"{source}:{key}".encode()).hexdigest()[:32],
+        "selected": False,"months": [],"price": "", "priceLinks": [],"areas": []
+    }
+    before = dict(current) if current else None
+    payload.update(name=title, subject=subject, teacher=teacher, store=SOURCES[source][0], lecture=kind=="course")
+    if "category" in row or "category" not in payload:
+        payload["category"] = text(row.get("category","미분류"), 120, "category")
+    if "areas" in row:
+        areas = row["areas"]
+        if not isinstance(areas, list) or len(areas)>20:
+            raise ValueError("Invalid areas")
+        payload["areas"] = list(dict.fromkeys(text(area, 120, "area") for area in areas))
+    # Absence leaves the last cited amount intact; an explicit unknown value can replace it.
+    if "price" in row:
+        payload["price"] = text(row["price"], 2000, "price", required=False)
+        payload["priceLinks"] = [evidence]
+    elif not payload["priceLinks"]:
+        payload["priceLinks"] = [evidence]
+    if "sessions" in row:
+        if not isinstance(row["sessions"], list) or len(row["sessions"])>30:
+            raise ValueError("Invalid session list")
+        payload["sessions"] = [text(session, 180, "session") for session in row["sessions"]]
+    if "evidenceNote" in row:
+        payload["sourceNote"] = text(row["evidenceNote"], 400, "evidenceNote")
+    data = (payload["id"],source,key,subject,teacher,title,kind,year,status,
+            current["first_seen"] if current else reviewed,reviewed,evidence,0,1,compact(payload))
+    conn.execute("""INSERT INTO items VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+       ON CONFLICT(id) DO UPDATE SET source_key=excluded.source_key,subject=excluded.subject,
+       teacher=excluded.teacher,title=excluded.title,academic_year=excluded.academic_year,
+       status=excluded.status,last_seen=excluded.last_seen,evidence=excluded.evidence,
+       misses=0,verified=1,payload=excluded.payload""", data)
+    after = conn.execute("SELECT * FROM items WHERE id=?", (payload["id"],)).fetchone()
+    changed = before is None or any(before[k] != after[k] for k in ("payload", "status", "evidence"))
+    if changed:
+        action = "insert" if before is None else "archive" if status == "archived" else "update"
+        conn.execute("INSERT INTO history VALUES(?,?,?,?,?)", (
+            batch_id, payload["id"], action, compact(before) if before else None, compact(dict(after))
+        ))
+    return source, payload["id"]
+
+
+def apply_batch(conn, path):
+    raw = path.read_bytes()
+    batch = json.loads(raw)
+    guid = text(batch.get("id"), 96, "batch id")
+    reviewed = date.fromisoformat(batch.get("date")).isoformat()
+    digest = hashlib.sha256(raw).hexdigest()
+    already = conn.execute("SELECT sha256 FROM batches WHERE id=?", (guid,)).fetchone()
+    if already:
+        if already[0] != digest:
+            raise ValueError(f"Batch ID was already used with different contents: {guid}")
+        return 0
+    items = batch.get("items")
+    coverage = batch.get("coverage")
+    if not isinstance(items, list) or not isinstance(coverage, list) or len(items) > 6000:
+        raise ValueError("Invalid research batch")
+    seen_markers = set()
+    changed_ids = set()
+    source_counts = {}
+    with conn:
+        conn.execute("INSERT INTO batches VALUES(?,?,?)", (guid, reviewed, digest))
+        for row in items:
+            marker = (row["source"],row["sourceKey"])
+            if marker in seen_markers:
+                raise ValueError("Duplicate product key in a batch")
+            seen_markers.add(marker)
+            provider, item_id = apply_row(conn,row,guid,reviewed)
+            if item_id in changed_ids:
+                raise ValueError("Two observations match the same catalog item")
+            changed_ids.add(item_id)
+            source_counts[provider] = source_counts.get(provider,0)+1
+        declared = set()
+        for row in coverage:
+            provider = row.get("source")
+            scope = text(row.get("scope"), 240, "coverage scope")
+            state = row.get("state")
+            if provider not in SOURCES or state not in {"complete","partial","unavailable"}:
+                raise ValueError("Invalid coverage")
+            declared.add(provider)
+            conn.execute("INSERT INTO coverage VALUES(?,?,?,?,?,?,?)", (
+                guid,provider,scope,state,checked_url(row.get("url"),provider),
+                text(row.get("note"),600,"coverage note"),source_counts.get(provider,0)
+            ))
+        if set(source_counts)-declared:
+            raise ValueError("Each updated provider needs coverage information")
+    return len(items)
+
+
+def export(conn):
+    if conn.execute("PRAGMA integrity_check").fetchone()[0]!="ok":
+        raise ValueError("SQLite integrity check failed")
+    items = conn.execute("SELECT * FROM items ORDER BY first_seen,id").fetchall()
+    public = []
+    for row in items:
+        if row["subject"] not in PLANNER_SUBJECTS:
+            continue
+        item = json.loads(row["payload"])
+        item.update(status=row["status"], verifiedOn=row["last_seen"] if row["verified"] else None,
+                    sourceUrl=row["evidence"], academicYear=row["academic_year"])
+        public.append(item)
+    latest = conn.execute("SELECT MAX(date) FROM batches").fetchone()[0] or "2026-11-25"
+    coverage = [dict(row) for row in conn.execute("""
+      SELECT c.source,c.scope,c.state,c.source_url,c.note,c.observed_count,b.date
+      FROM coverage c JOIN batches b ON c.batch_id=b.id ORDER BY b.date DESC,c.source,c.scope
+    """)]
+    snapshot = {"schema":1,"generatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "reviewedOn":latest,"coverage":coverage[:120],"items":public}
+    (DATA / "catalog.json").write_text(compact(snapshot)+"\n", encoding="utf-8")
+    with (DATA / "verified-courses.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+        writer=csv.writer(stream)
+        writer.writerow(["판매처","과목","구분","강사·저자","강좌·교재","학년도","상태","가격","개강·시간","확인일","공식 출처"])
+        for row in (r for r in items if r["verified"]):
+            item=json.loads(row["payload"])
+            label={"listed":"공식 목록","scheduled":"개강·출간 예정","archived":"판매 종료","archive_pending":"재확인 필요"}[row["status"]]
+            writer.writerow(map(csv_cell, [item["store"],SUBJECTS[row["subject"]],"강좌" if item["lecture"] else "교재",
+                item["teacher"],item["name"],row["academic_year"],label,item["price"] or "미확인",
+                " / ".join(item.get("sessions",[])),row["last_seen"],row["evidence"]]))
+    return len(public), sum(row["verified"] for row in items)
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--seed",type=Path)
+    parser.add_argument("--changes",type=Path,default=DATA/"updates")
+    args=parser.parse_args()
+    DATA.mkdir(exist_ok=True)
+    with closing(sqlite3.connect(DATABASE)) as conn:
+        conn.row_factory=sqlite3.Row
+        register(conn)
+        seeded=seed(conn,args.seed) if args.seed else 0
+        before=conn.execute("SELECT COUNT(*) FROM batches").fetchone()[0]
+        applied=sum(apply_batch(conn,path) for path in sorted(args.changes.glob("*.json")))
+        after=conn.execute("SELECT COUNT(*) FROM batches").fetchone()[0]
+        if seeded or before!=after or not (DATA / "catalog.json").exists():
+            public,verified=export(conn)
+            print(f"{public} planner records, {verified} verified, {applied} observations applied")
+        else:
+            print("No new catalog observations to apply")
+
+
+if __name__=="__main__":
+    main()

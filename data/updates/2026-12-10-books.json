@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-10-books",
+  "date": "2026-12-10",
+  "coverage": [{"source":"books","scope":"공식 2028 수능 도서 시리즈","state":"partial","url":"https://www.sdijbooks.com/books/main","note":"공개 도서 목록에서 시리즈 단위 사전 판매를 확인했습니다. 개별 권과 가격은 일괄 확인되지 않았습니다."}],
+  "items": [
+    {"source":"books","academicYear":2028,"evidenceUrl":"https://www.sdijbooks.com/books/series/536","kind":"book","status":"scheduled","name":"2028 한완수 시리즈","teacher":"이해원·인터그레이트","subject":"ma","category":"개념","sourceKey":"series:536","evidenceNote":"공식 도서 목록의 시리즈 단위 사전 판매","areas":["대수","미적분Ⅰ","확률과 통계"]},
+    {"source":"books","academicYear":2028,"evidenceUrl":"https://www.sdijbooks.com/books/series/537","kind":"book","status":"scheduled","name":"2028 한완기 시리즈","teacher":"이해원·인터그레이트","subject":"ma","category":"기출","sourceKey":"series:537","evidenceNote":"공식 도서 목록의 시리즈 단위 사전 판매","areas":["대수","미적분Ⅰ","확률과 통계"]},
+    {"source":"books","academicYear":2028,"evidenceUrl":"https://www.sdijbooks.com/books/main","kind":"book","status":"scheduled","name":"2028 강은양 KEY 2-do list 시리즈","teacher":"강은양","subject":"ko","category":"기출","sourceKey":"series:key-2-do","evidenceNote":"공식 도서 목록의 시리즈 단위 사전 판매"},
+    {"source":"books","academicYear":2028,"evidenceUrl":"https://www.sdijbooks.com/books/main","kind":"book","status":"scheduled","name":"2028 강은양 KEY 1n-sight 시리즈","teacher":"강은양","subject":"ko","category":"개념","sourceKey":"series:key-1n-sight","evidenceNote":"공식 도서 목록의 시리즈 단위 사전 판매"},
+    {"source":"books","academicYear":2028,"evidenceUrl":"https://www.sdijbooks.com/event/2028/dcaf-science","kind":"book","status":"scheduled","name":"2028 디카프 통합과학 N제 시리즈","teacher":"디카프 과학","subject":"sc","category":"문제풀이","sourceKey":"series:dcaf","evidenceNote":"공식 도서 목록의 시리즈 단위 사전 판매","areas":["통합과학1","통합과학2"]},
+    {"source":"books","academicYear":2028,"evidenceUrl":"https://www.sdijbooks.com/event/2028/narsha-society","kind":"book","status":"scheduled","name":"2028 나르샤 통합사회 N제 시리즈","teacher":"나르샤 사회","subject":"so","category":"문제풀이","sourceKey":"series:narsha","evidenceNote":"공식 도서 목록의 시리즈 단위 사전 판매","areas":["통합사회1","통합사회2"]},
+    {"source":"books","academicYear":2028,"evidenceUrl":"https://www.sdijbooks.com/books/series/551","kind":"book","status":"scheduled","name":"2028 백건아 센세이션 기출 통합사회 시리즈","teacher":"백건아 연구팀","subject":"so","category":"기출","sourceKey":"series:551","evidenceNote":"공식 도서 목록의 시리즈 단위 사전 판매","areas":["통합사회1","통합사회2"]},
+    {"source":"books","academicYear":2028,"evidenceUrl":"https://www.sdijbooks.com/books/main","kind":"book","status":"scheduled","name":"2028 백건아 오리진 개념서 통합사회 시리즈","teacher":"백건아 연구팀","subject":"so","category":"개념","sourceKey":"series:origin","evidenceNote":"공식 도서 목록의 시리즈 단위 사전 판매","areas":["통합사회1","통합사회2"]}
+  ]
+}
