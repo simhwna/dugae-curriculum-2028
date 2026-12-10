@@ -463,7 +463,8 @@ function normalizeArea(s){
 function variantInfo(c){
  const areas=OFFER_AREAS[c.subject]||[];
  const matchArea=s=>areas.find(a=>normalizeArea(a)===normalizeArea(s));
- let name=c.name;
+ const packageNote=c.name.match(/\s*(\[(?:본교재|교재)\s*\+\s*해설지\])$/u);
+ let name=packageNote?c.name.slice(0,packageNote.index):c.name;
  let area=c.offerArea||'';
  const tagged=name.replace(/[\[(]([^\])]+)[\])]/g,(whole,tag)=>{
   const match=matchArea(tag);
@@ -481,7 +482,8 @@ function variantInfo(c){
   break;
  }
  if(!area&&c.areas.length===1)area=matchArea(c.areas[0])||'';
- return {name:name.replace(/\s+/g,' ').trim().replace(/[-·: ]+$/,'')||c.name,area};
+ const title=name.replace(/\s+/g,' ').trim().replace(/[-·: ]+$/,'');
+ return {name:title?[title,packageNote?.[1]].filter(Boolean).join(' '):c.name,area};
 }
 function offersFor(item){
  if(item.status==='archived'||item.catalogExcluded||item.areas.length<2||!item.price.includes(' / '))return [];
@@ -505,7 +507,7 @@ function compactTitle(value){
 function familyKey(c, name){
  const prefix=c.teacher+'의 ';
  const title=c.teacher&&name.startsWith(prefix)?name.slice(prefix.length):name;
- return JSON.stringify([c.subject,c.store,c.teacher,c.academicYear||2028,compactTitle(title)]);
+ return JSON.stringify([c.subject,c.store,c.teacher,c.academicYear||2028,compactTitle(title.replace(/\s+수능\s*개념(?=\s)/gu,''))]);
 }
 
 function officialProduct(c){
