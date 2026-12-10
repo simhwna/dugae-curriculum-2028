@@ -53,6 +53,10 @@ CREATE INDEX IF NOT EXISTS ix_item_source ON items(source, kind, teacher, title)
 CREATE TABLE IF NOT EXISTS batches (
     id TEXT PRIMARY KEY, date TEXT NOT NULL, sha256 TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS book_passes (
+    id TEXT PRIMARY KEY, label TEXT NOT NULL, family TEXT NOT NULL, status TEXT NOT NULL,
+    evidence TEXT NOT NULL, reviewed TEXT NOT NULL, item_ids TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS coverage (
     batch_id TEXT NOT NULL REFERENCES batches(id), source TEXT NOT NULL REFERENCES sources(code),
     scope TEXT NOT NULL, state TEXT NOT NULL, source_url TEXT NOT NULL, note TEXT NOT NULL,
@@ -245,6 +249,40 @@ def apply_row(conn, row, batch_id, reviewed):
     return source, payload["id"]
 
 
+def apply_book_pass(conn, row, reviewed):
+    key = text(row.get("id"), 80, "book pass ID")
+    if not re.fullmatch(r"(?:sdij|haewon)-[a-z0-9]+(?:-[a-z0-9]+)*", key) or key in {
+        "haewon-premium", "haewon-signature", "haewon-standard"
+    }:
+        raise ValueError("Use an unused sdij- or haewon- prefixed book pass ID")
+    label = text(row.get("label"), 120, "book pass label")
+    family = text(row.get("family"), 80, "book pass family")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", family):
+        raise ValueError("Invalid book pass family")
+    status = row.get("status")
+    if status not in {"listed", "scheduled", "archived"} or row.get("academicYear") != 2028:
+        raise ValueError("Invalid book pass status or academic year")
+    evidence = checked_url(text(row.get("evidenceUrl"), 2000, "book pass evidence"), "books")
+    existing = conn.execute("SELECT * FROM book_passes WHERE id=?", (key,)).fetchone()
+    if existing and existing["reviewed"] > reviewed:
+        raise ValueError("A stale observation cannot overwrite a newer book pass")
+    if status == "archived" and (not existing or row.get("closureConfirmed") is not True):
+        raise ValueError("A book pass can be archived only with confirmed closure")
+    item_ids = row.get("itemIds", json.loads(existing["item_ids"]) if existing else [])
+    if not isinstance(item_ids, list) or len(item_ids) > 500 or not all(isinstance(i, str) for i in item_ids):
+        raise ValueError("Invalid book pass item IDs")
+    for item_id in set(item_ids):
+        item = conn.execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
+        if not item or item["source"] != "books" or item["kind"] != "book" or item["academic_year"] not in (None, 2028):
+            raise ValueError(f"Book pass {key} has an invalid component: {item_id}")
+        if present(json.loads(item["payload"]), item["academic_year"], item["status"])["catalogExcluded"]:
+            raise ValueError(f"Book pass {key} has an excluded component: {item_id}")
+    conn.execute("""INSERT INTO book_passes VALUES(?,?,?,?,?,?,?)
+        ON CONFLICT(id) DO UPDATE SET label=excluded.label,family=excluded.family,status=excluded.status,
+        evidence=excluded.evidence,reviewed=excluded.reviewed,item_ids=excluded.item_ids""",
+        (key, label, family, status, evidence, reviewed, compact(sorted(set(item_ids)))))
+
+
 def apply_batch(conn, path):
     raw = path.read_bytes()
     batch = json.loads(raw)
@@ -258,7 +296,9 @@ def apply_batch(conn, path):
         return 0
     items = batch.get("items")
     coverage = batch.get("coverage")
-    if not isinstance(items, list) or not isinstance(coverage, list) or len(items) > 6000:
+    book_passes = batch.get("bookPasses", [])
+    if (not isinstance(items, list) or not isinstance(coverage, list) or len(items) > 6000
+            or not isinstance(book_passes, list) or len(book_passes) > 80):
         raise ValueError("Invalid research batch")
     seen_markers = set()
     changed_ids = set()
@@ -275,6 +315,15 @@ def apply_batch(conn, path):
                 raise ValueError("Two observations match the same catalog item")
             changed_ids.add(item_id)
             source_counts[provider] = source_counts.get(provider,0)+1
+        seen_passes = set()
+        for row in book_passes:
+            key = row.get("id")
+            if key in seen_passes:
+                raise ValueError("Duplicate book pass in a batch")
+            seen_passes.add(key)
+            apply_book_pass(conn, row, reviewed)
+        if book_passes:
+            source_counts["books"] = source_counts.get("books", 0) + len(book_passes)
         declared = set()
         for row in coverage:
             provider = row.get("source")
@@ -298,10 +347,19 @@ def export(conn):
     items = conn.execute("SELECT * FROM items ORDER BY first_seen,id").fetchall()
     public = []
     verified = []
+    book_passes = []
+    memberships = {}
+    for row in conn.execute("SELECT * FROM book_passes ORDER BY family,label"):
+        book_passes.append({"id": row["id"], "label": row["label"], "family": row["family"],
+                            "status": row["status"], "source": row["evidence"]})
+        for item_id in json.loads(row["item_ids"]):
+            memberships.setdefault(item_id, []).append(row["id"])
     for row in items:
         item = present(json.loads(row["payload"]), row["academic_year"], row["status"])
         item.update(status=row["status"], verifiedOn=row["last_seen"] if row["verified"] else None,
                     sourceUrl=row["evidence"], academicYear=row["academic_year"])
+        if row["id"] in memberships:
+            item["coveredPasses"] = list(dict.fromkeys(item.get("coveredPasses", []) + memberships[row["id"]]))
         if row["subject"] in PLANNER_SUBJECTS:
             public.append(item)
         if row["verified"] and not item["catalogExcluded"] and row["status"] != "archived":
@@ -313,7 +371,7 @@ def export(conn):
     """)]
     snapshot = {"schema":1,"generatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "reviewedOn":latest,"coverage":coverage[:120],"categories":CATEGORIES,
-                "filterAreas":FILTER_AREAS,"items":public}
+                "filterAreas":FILTER_AREAS,"bookPasses":book_passes,"items":public}
     (DATA / "catalog.json").write_text(compact(snapshot)+"\n", encoding="utf-8")
     with (DATA / "verified-courses.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         writer=csv.writer(stream)

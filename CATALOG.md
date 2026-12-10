@@ -9,7 +9,7 @@
 | mega | [메가스터디 강좌·교재 찾기](https://www.megastudy.net/lecbookSearch/main.asp) | 고3·N수 강좌 검색과 강사별 상품 상세 및 일정 |
 | daesung | [대성마이맥](https://m.mimacstudy.com/main/main.ds) | 예비 고3·N수 강좌 검색, 신규 강좌·교재, 과목별 강좌와 상세 |
 | etoos | [이투스 신규 수능 강좌](https://www6.etoos.com/lecture/promotion/2024/01/lecture/?areacd=0001&pview=tab&tabnum=1) | 국어 0001, 영어 0002, 수학 0003, 사회 0004, 과학 0005 및 강사별 강좌 |
-| books | [시대인재북스 도서](https://www.sdijbooks.com/books/main) | 2028 도서 시리즈와 개별 상품 |
+| books | [시대인재북스 도서](https://www.sdijbooks.com/books/main) | 2028 도서 시리즈와 개별 상품, 판매·출시 예고된 교재패스 및 등급별 구성 |
 | sdijlive | [시대인재 라이브 개설강좌](https://www.sdijon.com/course/curriculum) | 공개 고3 시간표 및 수강 신청 상세 |
 | mive | [대인라](https://www.mimacstudy.com/mive/miveMain.ds) | 대성인라이브 고3·N수 개강 및 접수 공지 |
 | yigam | [이감 온라인 교재](https://www.yigam.co.kr/shop/item.php?it_id=1795420344) | 연간 패키지 구성품, 개별 온라인 판매 교재 |
@@ -27,6 +27,10 @@
 6. 공식 페이지에서 2028 수능 대비로 확인된 상품만 수록합니다. 고3 수강 대상 표기만으로 학년도를 판단하지 않습니다. 공식 OT 버튼을 통해 로그인 없이 접근할 수 있는 재생 페이지 또는 공개 영상 URL을 확인하면 강좌의 `otUrl`에 기록합니다. 상품 페이지, 로그인 전용 영상, 만료 링크는 OT 재생 주소로 저장하지 않습니다.
 7. 모의고사와 그 해설, 일회성 특강, 3강 이하 강좌, 일반 서점에서만 판매되는 교재는 모으지 않습니다. 일회성과 강의 수는 상품 상세나 공식 목록에서 확인합니다. 판매처가 예정일이나 강의 제공을 명시한 경우 `releaseOn`과 `hasLectures`를 기록합니다. 3강 이하의 판단 근거가 되는 확인된 유료 본강 수는 `lessonCount`에 저장합니다. 교재 패스에서 추가 교재비 없이 제공되는 구성품만 `coveredPasses`에 표시합니다. 제품명이 비슷해도 패스 구성품인지 확실하지 않으면 생략합니다.
 8. GitHub Actions 실행 결과와 카탈로그 반영 여부를 확인합니다. 오류 시 검증 전 상태를 유지하고 사용자에게 누락 범위와 원인을 알립니다.
+
+사이트는 같은 판매처·과목·강사·영역의 동일 상품을 한 줄로 표시합니다. 강좌와 연계 교재에 각각 공식 상품이나 결제 페이지가 있으면 두 원본 식별자와 증거 링크를 보존합니다. 별도 상품 ID나 구성 차이가 확인되면 개별 항목으로 유지합니다.
+
+시대인재북스의 교재패스는 같은 입력 파일의 선택 필드인 `bookPasses`에 추가할 수 있습니다. 각 패스에 고정 `id`, 화면 `label`, 상호 배타적 등급에 사용하는 `family`, `academicYear: 2028`, `status`, 공식 `evidenceUrl`을 기록합니다. 새 패스에는 `sdij-`로 시작하는 ID를 사용하고 이해원 교재패스의 새 등급에는 `haewon-`을 사용합니다. `itemIds`에는 확인된 비모의고사 구성품의 시대인재북스 카탈로그 ID만 넣습니다. 신규 도서를 같은 배치에 넣을 때 상품 ID는 `books:sourceKey` 문자열의 SHA-256 앞 32자리입니다. 구성이 재확인되지 않았을 때는 `itemIds`를 생략해 이전 값을 유지합니다. 판매 종료는 공식 근거와 `closureConfirmed: true`가 있는 경우에만 기록합니다. 카탈로그 스냅샷에 저장된 패스는 별도 화면 수정 없이 수강 패스의 기타 목록에 표시됩니다.
 
 `items`의 필드는 `source`, `sourceKey`, `academicYear`, `subject`, `kind`, `name`, `teacher`, `status`, `evidenceUrl`입니다. 선택 필드는 `existingId`, `category`, `areas`, `price`, `sessions`, `evidenceNote`, `closureConfirmed`입니다. 과목은 `ko`, `ma`, `en`, `so`, `sc`, `hi`, `other`입니다. 플래너는 기존 5개 과목을 표시하며 검증 CSV에는 확인한 한국사 등도 수록합니다. 새 항목은 사용자 선택을 변경하지 않습니다.
 

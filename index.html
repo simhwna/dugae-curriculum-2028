@@ -168,6 +168,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .rail-item-meta { padding-left:36px; line-height:1.35; }
 .rail-name .subject-dot { align-self:center; }
 .rail-empty { padding:14px 16px 18px; color:var(--muted); }
+.rail-total { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:3px 8px; border-top:1px solid var(--line); padding:12px 16px; font-size:14px; }
+.rail-total strong { text-align:right; color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+.rail-total small { grid-column:1/-1; text-align:right; color:var(--muted); }
+#detail-dialog { width:min(800px,calc(100% - 32px)); }
 .mini-month-items { margin:0 0 4px; list-style:none; padding:0; font-size:14px; }
 .mini-month-items li { display:flex; align-items:baseline; gap:9px; }
 .mini-month-items .subject-dot { align-self:center; }
@@ -223,9 +227,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .privacy-link { font-size:13px; }
 .mobile-brand { white-space:nowrap; }
 .pass-settings { margin:0 0 16px; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
-.pass-settings summary { display:flex; align-items:center; min-height:46px; gap:9px; padding:7px 12px; cursor:pointer; list-style:none; font-weight:630; font-size:14px; }
-.pass-settings summary::-webkit-details-marker { display:none; }
-.pass-settings summary:hover { background:var(--soft); }
+.pass-settings > summary { display:flex; align-items:center; min-height:46px; gap:9px; padding:7px 12px; cursor:pointer; list-style:none; font-weight:630; font-size:14px; }
+.pass-settings > summary::-webkit-details-marker { display:none; }
+.pass-settings > summary:hover { background:var(--soft); }
 .pass-setting-count { margin-left:auto; color:var(--muted); font-weight:450; }
 .pass-settings[open] .pass-chevron { transform:rotate(180deg); }
 .pass-settings-fields { display:grid; gap:9px; padding:2px 13px 12px; }
@@ -237,7 +241,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pass-choice { display:inline-flex; align-items:center; }
 .pass-source { display:grid; place-items:center; width:26px; height:34px; margin-left:3px; color:var(--muted); }
 .pass-source svg { width:14px; height:14px; }
-.book-pass-choices { padding-top:8px; border-top:1px solid var(--line); }
+.other-passes > summary { display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:5px 10px; border:1px solid var(--line); border-radius:6px; font-size:14px; cursor:pointer; list-style:none; }
+.other-passes > summary::-webkit-details-marker { display:none; }
+.other-passes > summary:hover { background:var(--soft); }
+.other-passes > summary svg { width:14px; height:14px; }
+.other-passes[open] > summary svg { transform:rotate(180deg); }
+.book-pass-choices { padding-top:9px; }
 .catalog-pane .pass-settings { margin-top:9px; margin-bottom:1px; }
 .pass-zero { color:var(--accent-ink); font-weight:670; }
 .pass-book { display:inline-block; color:var(--muted); }
@@ -411,7 +420,7 @@ const PROVIDER_ORDER={
 };
 const OFFER_AREAS={
  ko:['화법·작문·언어','독서와 작문','화법과 언어','화법과 작문','언어와 매체','독서','비문학','문학','화법','작문','언어','문법','어휘'],
- ma:['공통수학1','공통수학2','확률과 통계','확통','미적분Ⅰ','미적분I','미적분1','미적분l','대수'],
+ ma:['대수','미적분Ⅰ','미적분I','미적분1','미적분l','확률과 통계','확통','공통수학1','공통수학2'],
  en:['듣기','영어 듣기','단어','어휘','문법','어법','독해','구문'],
  so:['통합사회Ⅰ','통합사회Ⅱ','통합사회1','통합사회2'],
  sc:['통합과학Ⅰ','통합과학Ⅱ','통합과학1','통합과학2']
@@ -437,6 +446,12 @@ function releaseLabel(c){
  if(c.status!=='scheduled')return '';
  return c.releaseMonth?c.releaseMonth+'월 출시 예정':'미출시';
 }
+function releaseText(c){
+ const main=releaseLabel(c);
+ if(!c.bookScheduled||c.status==='scheduled'&&c.bookReleaseMonth===c.releaseMonth)return main;
+ const book=c.bookReleaseMonth?c.bookReleaseMonth+'월 출시 예정':'미출시';
+ return [main,'교재 '+book].filter(Boolean).join(' · ');
+}
 function vendorMark(store){
  const source=Object.hasOwn(VENDOR_ICONS,store)?VENDOR_ICONS[store]:null;
  return source?`<img class="vendor-icon" src="${source}" alt="${esc(store)}" title="${esc(store)}" width="18" height="18" referrerpolicy="no-referrer">`:esc(store);
@@ -457,19 +472,19 @@ function variantInfo(c){
   return '';
  });
  if(tagged!==name)name=tagged;
- if(!area){
-  for(const v of [...areas].sort((a,b)=>b.length-a.length)){
-   if(name.endsWith(' '+v)){area=v;name=name.slice(0,-v.length);break;}
-   if(!name.startsWith(v+'의 ')&&!name.startsWith(v+' '))continue;
-   area=v;
-   name=name.slice(v.length).replace(/^의\s+/,'');
-   break;
-  }
+ for(const v of [...areas].sort((a,b)=>b.length-a.length)){
+  if(area&&normalizeArea(area)!==normalizeArea(v))continue;
+  if(name.endsWith(' '+v)){area=v;name=name.slice(0,-v.length);break;}
+  if(!name.startsWith(v+'의 ')&&!name.startsWith(v+' '))continue;
+  area=v;
+  name=name.slice(v.length).replace(/^의\s+/,'');
+  break;
  }
+ if(!area&&c.areas.length===1)area=matchArea(c.areas[0])||'';
  return {name:name.replace(/\s+/g,' ').trim().replace(/[-·: ]+$/,'')||c.name,area};
 }
 function offersFor(item){
- if(item.areas.length<2||!item.price.includes(' / '))return [];
+ if(item.status==='archived'||item.catalogExcluded||item.areas.length<2||!item.price.includes(' / '))return [];
  const prices=item.price.split(/\s+\/\s+/);
  const offers=item.areas.flatMap(area=>{
   const price=prices.find(part=>part.startsWith(area+' '));
@@ -483,20 +498,117 @@ function offersFor(item){
 const splitOffers=SEED.flatMap(offersFor);
 const splitItemIds=new Set(splitOffers.map(c=>c.parentId));
 
-function catalogGroups(records){
- const families=new Map();
- for(const c of records){
-  const variant=variantInfo(c);
-  const key=variant.area?JSON.stringify([c.subject,c.category,c.store,c.teacher,c.lecture,c.academicYear||2028,variant.name.toLowerCase()]):c.id;
-  if(!families.has(key))families.set(key,{key,name:variant.name,offers:[]});
-  const group=families.get(key);
-  const existing=variant.area?group.offers.findIndex(o=>normalizeArea(o.area)===normalizeArea(variant.area)):-1;
-  if(existing<0)group.offers.push({course:c,area:variant.area});
-  else if(c.selected||!group.offers[existing].course.selected&&Boolean(c.verifiedOn)>Boolean(group.offers[existing].course.verifiedOn)){
-   group.offers[existing]={course:c,area:variant.area};
+function compactTitle(value){
+ return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+}
+
+function familyKey(c, name){
+ const prefix=c.teacher+'의 ';
+ const title=c.teacher&&name.startsWith(prefix)?name.slice(prefix.length):name;
+ return JSON.stringify([c.subject,c.store,c.teacher,c.academicYear||2028,compactTitle(title)]);
+}
+
+function officialProduct(c){
+ if(!c.sourceUrl)return '';
+ const params=new Map([...new URL(c.sourceUrl).searchParams].map(([key,value])=>[key.toLowerCase(),value]));
+ if(c.store==='메가스터디')return params.get('chr_cd')||'';
+ if(c.store==='이투스')return params.get(c.lecture?'lecture_id':'book_id')||'';
+ return '';
+}
+
+function offerKey(c){
+ const variant=variantInfo(c);
+ const areas=variant.area?[variant.area]:c.areas;
+ return JSON.stringify([familyKey(c,variant.name),unique(areas.map(normalizeArea)).sort()]);
+}
+
+function groupBy(items,keyFor){
+ const groups=new Map();
+ for(const item of items){
+  const key=keyFor(item);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(item);
+ }
+ return [...groups.values()];
+}
+
+function joinOffers(records){
+ const course=records.find(c=>c.lecture);
+ const book=records.find(c=>!c.lecture);
+ const primary=course||book;
+ const bookPrice=book?.price.trim();
+ const addedBook=course&&bookPrice&&!bookPrices(course.price).some(part=>/[₩￦]|\d\s*원/.test(part));
+ const lecturePrice=addedBook?course.price.split(/\s+[·/]\s+/u).filter(part=>!bookPrices(part).length&&!/강좌·교재/.test(part)).join(' / '):'';
+ const price=addedBook?[lecturePrice,/^(?:교재|워크북)/u.test(bookPrice)?bookPrice:'교재 '+bookPrice].filter(Boolean).join(' / '):primary.price;
+ const common={
+  ...primary,price,sourceIds:unique(records.flatMap(c=>c.sourceIds||[c.id])),
+  priceLinks:unique(records.flatMap(c=>c.priceLinks||[])),
+  coveredPasses:unique(records.flatMap(c=>c.coveredPasses||[])),
+  otUrl:records.find(c=>c.otUrl)?.otUrl,
+  selected:records.some(c=>c.selected),months:uniqueMonths(records.flatMap(c=>c.months))
+ };
+ if(!course||!book)return common;
+ const scope=variantInfo(book).area;
+ return {
+  ...common,areas:course.areas.length?course.areas:book.areas,
+  offerArea:course.offerArea||variantInfo(course).area||scope,
+  bookScheduled:book.status==='scheduled',bookReleaseMonth:book.releaseMonth,
+ };
+}
+
+function uniqueMonths(months){return [...new Set(months)].sort((a,b)=>a-b);}
+
+function mergeAvailableOffers(list){
+ const sorted=[...list].sort((a,b)=>Number(Boolean(b.verifiedOn))-Number(Boolean(a.verifiedOn))
+  ||Number(Boolean(b.price))-Number(Boolean(a.price))||a.id.localeCompare(b.id));
+ for(const lecture of [true,false]){
+  const ids=new Set(sorted.filter(c=>c.lecture===lecture).map(officialProduct).filter(Boolean));
+  if(ids.size>1)return list;
+ }
+ return sorted.length>1?[joinOffers(sorted)]:sorted;
+}
+
+function catalogOffers(){
+ const unavailable=c=>c.status==='archived'||Boolean(c.catalogExcluded)||/시중\s*서점/.test(c.store);
+ const records=[...SEED,...splitOffers].filter(c=>!unavailable(c)&&!splitItemIds.has(c.id));
+ const byProduct=groupBy(records,c=>{
+  const id=officialProduct(c);
+  return id&&c.store==='메가스터디'?JSON.stringify([c.store,c.subject,c.teacher,c.academicYear||2028,id]):c.id;
+ }).flatMap(mergeAvailableOffers);
+ const merged=groupBy(byProduct,offerKey).flatMap(mergeAvailableOffers);
+ const hiddenSeries=new Set();
+ for(const group of groupBy(merged,c=>familyKey(c,variantInfo(c).name))){
+  const courses=group.filter(c=>c.verifiedOn&&c.lecture);
+  const verifiedAreas=new Set(courses.map(c=>normalizeArea(variantInfo(c).area)));
+  const samePrice=(a,b)=>/[\d]/u.test(a)&&a.replace(/[₩￦\s원]/g,'')===b.replace(/[₩￦\s원]/g,'');
+  for(const c of group){
+   if(c.status!=='legacy'||!c.lecture||c.areas.length<2)continue;
+   if(c.areas.every(a=>verifiedAreas.has(normalizeArea(a)))||
+    courses.some(official=>!official.areas.length&&samePrice(c.price,official.price)))hiddenSeries.add(c.id);
   }
  }
- return [...families.values()];
+ return [...merged.map(c=>hiddenSeries.has(c.id)?{...c,hiddenSeries:true}:c),
+  ...SEED.filter(c=>unavailable(c)||splitItemIds.has(c.id))];
+}
+const catalogItems=catalogOffers();
+const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
+
+function catalogGroups(records){
+ const families=groupBy(records,c=>{
+  const variant=variantInfo(c);
+  return variant.area&&!c.id.startsWith('custom-')?familyKey(c,variant.name):c.id;
+ });
+ return families.map(family=>{
+  const offers=family.map(course=>({course,...variantInfo(course)}));
+  offers.sort((a,b)=>{
+   const order=OFFER_AREAS[a.course.subject];
+   return order.findIndex(x=>normalizeArea(x)===normalizeArea(a.area))
+    -order.findIndex(x=>normalizeArea(x)===normalizeArea(b.area));
+  });
+  const {course,area}=offers[0];
+  const key=area&&!course.id.startsWith('custom-')?familyKey(course,offers[0].name):course.id;
+  return {key,name:offers[0].name,offers};
+ });
 }
 
 function sortRecords(records){
@@ -520,7 +632,7 @@ function infoButton(c){
 }
 function listingMeta(c,includeArea=true,includeRelease=true){
  const area=includeArea?displayAreas(c).join(' · '):'';
- const release=includeRelease?releaseLabel(c):'';
+ const release=includeRelease?releaseText(c):'';
  return `<div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span>${c.teacher?'<span>'+esc(c.teacher)+'</span>':''}${area?'<span>'+esc(area)+'</span>':''}${release?'<span class="release-label">'+esc(release)+'</span>':''}</div>`;
 }
 function catalogRow(c,area=''){
@@ -528,7 +640,7 @@ function catalogRow(c,area=''){
  return `<article class="course-row ${area?'offer-row':''} ${c.selected?'is-selected':''}" data-subject-color="${c.subject}">
   ${selectionBox(c)}
   <div class="course-main"><h3><button class="course-title" data-action="toggle-selection" data-id="${esc(c.id)}" data-focus-key="item-${esc(c.id)}" aria-pressed="${c.selected}">${esc(title)}</button></h3>
-   ${area?(releaseLabel(c)?'<p class="release-label">'+esc(releaseLabel(c))+'</p>':''):listingMeta(c)}</div>
+   ${area?(releaseText(c)?'<p class="release-label">'+esc(releaseText(c))+'</p>':''):listingMeta(c)}</div>
   <span class="course-price">${catalogPrice(c)}</span>${infoButton(c)}
  </article>`;
 }
@@ -559,7 +671,8 @@ const PASSES=[
  ...[
   ['premium','프리미엄'],['signature','시그니처'],['standard','스탠다드']
  ].map(([id,label])=>({id:'haewon-'+id,label:'이해원 교재패스 · '+label,books:true,
-  family:'haewon',source:'https://www.sdijbooks.com/event/2028/pass'}))
+  family:'haewon',source:'https://www.sdijbooks.com/event/2028/pass'})),
+ ...(CATALOG.bookPasses||[]).map(pass=>({...pass,books:true}))
 ];
 
 function activePass(course,owned=state.passes){
@@ -574,7 +687,8 @@ function activeBookPass(course,owned=state.passes){
  if(course.lecture)return null;
  return PASSES.find(pass=>{
   if(!pass.books||!owned.includes(pass.id))return false;
-  if(pass.family!=='haewon')return course.coveredPasses?.includes(pass.id)??false;
+  if(course.coveredPasses?.includes(pass.id))return true;
+  if(pass.family!=='haewon'||pass.id.endsWith('-plus'))return false;
   if(course.store!=='시대인재북스'||!/이해원|한완수|한완기/.test(course.name+' '+course.teacher))return false;
   if(course.coveredPasses?.includes('haewon')||/이해원 N제.*시즌\s*[12]/.test(course.name))return true;
   if(pass.id!=='haewon-standard'&&/한완수/.test(course.name))return true;
@@ -592,6 +706,40 @@ function bookPrices(price){
    return [scope?`${scope} ${part.trim()}`:part.trim()];
   });
  });
+}
+
+function selectedBookCost(item){
+ if(activeBookPass(item))return {min:0,max:0};
+ const listed=item.price.trim();
+ const parts=isCourse(item)?bookPrices(listed):listed.split(/\s+[·/]\s+/u);
+ const known=parts.filter(part=>/판매가|할인가/u.test(part));
+ const candidates=known.length?known:parts;
+ const amounts=[];
+ let unknown=false;
+ for(const part of candidates){
+  if(/교재\s*(?:없음|제공\s*없음|불필요)|(?:교재\s*)?무료\s*$/u.test(part)){amounts.push({min:0,max:0});continue;}
+  const values=[...part.matchAll(/₩\s*([\d,]+)|([\d,]+)\s*원/g)].map(m=>Number((m[1]||m[2]).replaceAll(',','')));
+  if(!values.length||/이전|2027\s*기준|과목별\s*각|제작\s*중/u.test(part)){unknown=true;continue;}
+  if(values.length>1&&!/[–~∼〜]|원\s*-\s*₩?|[\d,]\s*-\s*₩/u.test(part)){unknown=true;continue;}
+  if(values.length>2){unknown=true;continue;}
+  amounts.push({min:Math.min(...values),max:Math.max(...values)});
+ }
+ if(amounts.length>1&&candidates.some(part=>/전자책|e[ -]?book/iu.test(part)))return {unknown:true};
+ return amounts.length?{
+  min:amounts.reduce((sum,p)=>sum+p.min,0),max:amounts.reduce((sum,p)=>sum+p.max,0),unknown
+ }:{unknown:true};
+}
+
+function bookCostSummary(items){
+ const total={min:0,max:0,priced:0,unknown:0};
+ for(const item of items){
+  const price=selectedBookCost(item);
+  if(price.min!==undefined){total.min+=price.min;total.max+=price.max;total.priced++;}
+  if(price.unknown)total.unknown++;
+ }
+ const won=n=>n.toLocaleString('ko-KR')+'원';
+ const value=total.priced?(total.min===total.max?won(total.min):won(total.min)+'–'+won(total.max)):'미정';
+ return `<div class="rail-total"><span>교재비 합계</span><strong data-book-total>${value}</strong>${total.unknown?'<small>가격 미정 '+total.unknown+'개</small>':''}</div>`;
 }
 
 function purchasePrice(course){
@@ -625,15 +773,18 @@ function fullPrices(course){
 
 function passControls(){
  const count=state.passes.length;
- const choices=type=>PASSES.filter(pass=>Boolean(pass.books)===type).map(pass=>`
-  <div class="pass-choice"><label><input type="checkbox" data-pass="${pass.id}" data-focus-key="pass-${pass.id}" ${state.passes.includes(pass.id)?'checked':''}>
-   ${pass.store&&VENDOR_ICONS[pass.store]?`<img class="vendor-icon" src="${VENDOR_ICONS[pass.store]}" width="18" height="18" alt="" referrerpolicy="no-referrer">`:''}<span>${pass.label}</span></label>
-   ${pass.source?`<a class="pass-source" href="${pass.source}" target="_blank" rel="noopener noreferrer" aria-label="${pass.label} 구성 보기" title="구성 보기">${icon('external')}</a>`:''}</div>`).join('');
+ const choices=passes=>passes.map(pass=>`
+  <div class="pass-choice"><label><input type="checkbox" data-pass="${esc(pass.id)}" data-focus-key="pass-${esc(pass.id)}" ${state.passes.includes(pass.id)?'checked':''}>
+   ${pass.store&&VENDOR_ICONS[pass.store]?`<img class="vendor-icon" src="${VENDOR_ICONS[pass.store]}" width="18" height="18" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(pass.label)}</span></label>
+   ${pass.source?`<a class="pass-source" href="${esc(pass.source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(pass.label)} 구성 보기" title="구성 보기">${icon('external')}</a>`:''}</div>`).join('');
  return `<details class="pass-settings" id="pass-settings" ${ui.passControlsOpen?'open':''}>
   <summary>${icon('ticket')}<span>수강 패스</span><span class="pass-setting-count">${count?`${count}개 적용`:'선택 없음'}</span>${icon('down','pass-chevron')}</summary>
   <div class="pass-settings-fields">
-   <div class="pass-choices" role="group" aria-label="보유한 수강 패스">${choices(false)}</div>
-   <div class="pass-choices book-pass-choices" role="group" aria-label="보유한 교재 패스">${choices(true)}</div>
+   <div class="pass-choices" role="group" aria-label="보유한 수강 패스">${choices(PASSES.filter(pass=>!pass.books))}</div>
+   <details id="other-passes" class="other-passes" ${ui.otherPassesOpen?'open':''}>
+    <summary data-focus-key="other-passes">기타${icon('down')}</summary>
+    <div class="pass-choices book-pass-choices" role="group" aria-label="보유한 기타 패스">${choices(PASSES.filter(pass=>pass.books&&(pass.status!=='archived'||state.passes.includes(pass.id))))}</div>
+   </details>
   </div>
  </details>`;
 }
@@ -657,7 +808,7 @@ let state=blankState(),storageOK=true,storageIssue='',pendingConfirm=null,detail
 const dialogFocus=new Map();
 const routes=[...NAV.map(n=>n.id),'settings','help'];
 const initialRoute=routes.includes(location.hash.slice(1))?location.hash.slice(1):'catalog';
-const ui={route:initialRoute,subject:initialRoute==='catalog'?'ko':'all',query:'',category:'all',teacher:'all',store:'all',lecture:'all',area:'all',advanced:false,limit:CATALOG_PAGE_SIZE,openGroups:new Set(),month:0,miniMonth:0,passControlsOpen:false};
+const ui={route:initialRoute,subject:initialRoute==='catalog'?'ko':'all',query:'',category:'all',teacher:'all',store:'all',lecture:'all',area:'all',advanced:false,limit:CATALOG_PAGE_SIZE,openGroups:new Set(),month:0,miniMonth:0,passControlsOpen:false,otherPassesOpen:false};
 function validateState(v){
  if(!v||typeof v!=='object'||Array.isArray(v)||!v.overrides||typeof v.overrides!=='object'||Array.isArray(v.overrides)||!Array.isArray(v.custom)||v.custom.length>1000)throw Error('백업의 데이터 구조가 올바르지 않습니다.');
  const out=blankState();
@@ -686,9 +837,22 @@ function validateState(v){
 }
 function safeURL(url){try{const u=new URL(url);return ['http:','https:'].includes(u.protocol);}catch{return false;}}
 try{const raw=localStorage.getItem(STORE_KEY)??localStorage.getItem(LEGACY_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed.edition!==EDITION)throw Error('저장된 데이터 버전이 다릅니다. 기존 저장값은 덮어쓰지 않습니다.');state=validateState(parsed.state);}}catch(e){storageOK=false;storageIssue=e.message||'브라우저 저장 공간을 사용할 수 없습니다.';}
-function all(){return [...SEED,...splitOffers].map(c=>({...c,...state.overrides[c.id]})).concat(state.custom).map(c=>({...c,name:cleanTitle(c.name),teacher:displayTeacher(c.teacher),category:catalogCategory(c)}));}
+function catalogOverride(id){
+ const ids=catalogItemIds.get(id)||[id];
+ if(ids.length===1)return state.overrides[id];
+ const aliases=ids.filter(sourceId=>sourceId!==id);
+ const overrides=[...aliases,id].map(sourceId=>state.overrides[sourceId]).filter(Boolean);
+ if(!overrides.length)return undefined;
+ const patch=Object.assign({},...overrides);
+ const selections=overrides.filter(row=>row.selected!==undefined);
+ if(selections.length)patch.selected=selections.some(row=>row.selected);
+ const months=overrides.filter(row=>row.months!==undefined);
+ if(months.length)patch.months=uniqueMonths(months.flatMap(row=>row.months));
+ return patch;
+}
+function all(){return catalogItems.map(c=>({...c,...catalogOverride(c.id)})).concat(state.custom).map(c=>({...c,name:cleanTitle(c.name),teacher:displayTeacher(c.teacher),category:catalogCategory(c)}));}
 function get(id){return all().find(c=>c.id===id);}
-function browsable(){return all().filter(c=>c.status!=='archived'&&!c.catalogExcluded&&!splitItemIds.has(c.id)&&!/시중\s*서점/.test(c.store));}
+function browsable(){return all().filter(c=>c.status!=='archived'&&!c.catalogExcluded&&!splitItemIds.has(c.id)&&!c.hiddenSeries&&!/시중\s*서점/.test(c.store));}
 function selected(){return all().filter(c=>c.selected);}
 function subjectScope(records=all()){return records.filter(c=>ui.subject==='all'||c.subject===ui.subject);}
 function sorted(records){return sortRecords(records);}
@@ -707,7 +871,14 @@ function updateSaveBadge(){
  const button=document.getElementById('account-button');
  button.innerHTML=icon('account')+`<span>${accountSession?'계정':'로그인'}</span>`;
 }
-function change(id,patch,save=true){if(id.startsWith('custom-')){state.custom=state.custom.map(c=>c.id===id?{...c,...patch}:c);}else{state.overrides[id]={...state.overrides[id],...patch};}if(save)persist();}
+function change(id,patch,save=true){
+ if(id.startsWith('custom-'))state.custom=state.custom.map(c=>c.id===id?{...c,...patch}:c);
+ else{
+  state.overrides[id]={...catalogOverride(id),...patch};
+  for(const sourceId of catalogItemIds.get(id)||[])if(sourceId!==id)delete state.overrides[sourceId];
+ }
+ if(save)persist();
+}
 function monthLabel(month,year=false){
  return month===0?(year?'2026년 12월':'12월'):(year?`2027년 ${month}월`:`${month}월`);
 }
@@ -769,7 +940,7 @@ function rail(){
   <button class="text-btn" data-action="navigate" data-route="plan" data-all-subjects="true">전체 계획</button></div>
   ${items.length?`<div class="rail-list">${items.map(c=>`<div class="rail-item" data-subject-color="${c.subject}">
   <div class="rail-item-top">${selectionBox(c,'rail')}<div class="rail-title-block"><button class="rail-name" data-action="detail" data-id="${esc(c.id)}">${esc(c.name)}${c.offerArea?' · '+esc(c.offerArea):''}</button></div></div>
-  <div class="rail-item-meta small muted">${[c.teacher,monthsText(c.months)].filter(Boolean).map(esc).join(' · ')}</div></div>`).join('')}</div>`:'<p class="rail-empty">교재를 선택하면 여기에 표시됩니다.</p>'}</section>
+  <div class="rail-item-meta small muted">${[c.teacher,monthsText(c.months)].filter(Boolean).map(esc).join(' · ')}</div></div>`).join('')}</div>${bookCostSummary(items)}`:'<p class="rail-empty">교재를 선택하면 여기에 표시됩니다.</p>'}</section>
   <section class="panel mini-month"><div class="mini-month-top"><h2>${monthLabel(ui.miniMonth,true)}</h2><div class="row">
   <button class="icon-btn" data-action="mini-prev" ${ui.miniMonth===0?'disabled':''} aria-label="이전 달">${icon('left')}</button>
   <button class="icon-btn" data-action="mini-next" ${ui.miniMonth===11?'disabled':''} aria-label="다음 달">${icon('right')}</button></div></div>
@@ -835,7 +1006,7 @@ function orientationLink(c){
  if(!c.otUrl||!safeURL(c.otUrl))return '';
  return `<a class="price-source" href="${esc(c.otUrl)}" target="_blank" rel="noopener noreferrer">공개 OT 보기 ${icon('external')}</a>`;
 }
-function openDetail(id){detailId=id;const c=get(id);if(!c)return;document.getElementById('detail-dialog').innerHTML=`<div class="dialog-layout"><header class="dialog-head"><h2 id="detail-dialog-title">강좌·교재 상세</h2><button class="icon-btn" data-action="close-dialog" data-dialog="detail-dialog" aria-label="상세 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="row wrap"><span class="badge orange">${subjectName(c.subject)}</span><span class="badge">${esc(c.category)}</span>${releaseLabel(c)?'<span class="badge orange">'+esc(releaseLabel(c))+'</span>':''}${c.id.startsWith('custom-')?'<span class="badge">직접 추가</span>':''}</div>${c.status==='archived'?'<p class="detail-subnote">판매처에서 종료를 확인한 항목입니다.</p>':''}<h3 class="detail-title">${esc(c.name)}</h3><div class="detail-meta"><span>${esc(c.teacher||'저자 미정')}</span><span class="catalog-vendor">${vendorMark(c.store)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div><section class="detail-section"><h3 >영역</h3><div class="areas">${displayAreas(c).length?displayAreas(c).map(a=>`<span class="badge">${esc(a)}</span>`).join(''):'<span class="muted small">미지정</span>'}</div></section><section class="detail-section"><div class="between"><h3>학습 월 <span class="muted small">2027년</span></h3><button class="text-btn" data-action="clear-months" data-id="${esc(c.id)}" id="clear-months-button">월 지우기</button></div><div class="month-picker" role="group" aria-label="2027년 학습 월">${MONTHS.map(m=>`<button data-action="toggle-month" data-id="${esc(c.id)}" data-month="${m}" aria-pressed="${c.months.includes(m)}" aria-label="${monthLabel(m,m===0)} 학습" data-detail-month="${m}">${monthLabel(m,m===0)}</button>`).join('')}</div><p class="period-preview" id="period-preview">${esc(rangeText(c.months))}</p><p class="detail-subnote">떨어진 월을 고르면 기간은 첫 달부터 마지막 달까지 연속 표시됩니다.</p></section>${c.sessions?.length?`<section class="detail-section"><h3>개강 일정</h3>${c.sessions.map(session=>`<p>${esc(session)}</p>`).join('')}</section>`:''}<section class="detail-section"><h3>가격</h3><div class="price-full">${fullPrices(c)}</div><div class="detail-links">${orientationLink(c)}${(c.priceLinks||[]).filter(safeURL).map((url,i)=>`<a class="price-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">상품 보기${c.priceLinks.length>1?' '+(i+1):''} ${icon('external')}</a>`).join('')}</div></section>${c.id.startsWith('custom-')?`<button class="text-btn" style="color:var(--danger)" data-action="delete-custom" data-id="${esc(c.id)}">${icon('trash')}직접 추가 항목 삭제</button>`:''}</div><footer class="dialog-foot"><button class="btn" data-action="edit" data-id="${esc(c.id)}">${icon('edit')}정보 수정</button><button class="btn primary" data-action="toggle-selection" data-id="${esc(c.id)}" id="detail-selection-button"></button></footer></div>`;updateDetail();showDialog('detail-dialog');}
+function openDetail(id){detailId=id;const c=get(id);if(!c)return;document.getElementById('detail-dialog').innerHTML=`<div class="dialog-layout"><header class="dialog-head"><h2 id="detail-dialog-title">강좌·교재 상세</h2><button class="icon-btn" data-action="close-dialog" data-dialog="detail-dialog" aria-label="상세 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="row wrap"><span class="badge orange">${subjectName(c.subject)}</span><span class="badge">${esc(c.category)}</span>${releaseText(c)?'<span class="badge orange">'+esc(releaseText(c))+'</span>':''}${c.id.startsWith('custom-')?'<span class="badge">직접 추가</span>':''}</div>${c.status==='archived'?'<p class="detail-subnote">판매처에서 종료를 확인한 항목입니다.</p>':''}<h3 class="detail-title">${esc(c.name)}</h3><div class="detail-meta"><span>${esc(c.teacher||'저자 미정')}</span><span class="catalog-vendor">${vendorMark(c.store)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div><section class="detail-section"><h3 >영역</h3><div class="areas">${displayAreas(c).length?displayAreas(c).map(a=>`<span class="badge">${esc(a)}</span>`).join(''):'<span class="muted small">미지정</span>'}</div></section><section class="detail-section"><div class="between"><h3>학습 월 <span class="muted small">2027년</span></h3><button class="text-btn" data-action="clear-months" data-id="${esc(c.id)}" id="clear-months-button">월 지우기</button></div><div class="month-picker" role="group" aria-label="2027년 학습 월">${MONTHS.map(m=>`<button data-action="toggle-month" data-id="${esc(c.id)}" data-month="${m}" aria-pressed="${c.months.includes(m)}" aria-label="${monthLabel(m,m===0)} 학습" data-detail-month="${m}">${monthLabel(m,m===0)}</button>`).join('')}</div><p class="period-preview" id="period-preview">${esc(rangeText(c.months))}</p><p class="detail-subnote">떨어진 월을 고르면 기간은 첫 달부터 마지막 달까지 연속 표시됩니다.</p></section>${c.sessions?.length?`<section class="detail-section"><h3>개강 일정</h3>${c.sessions.map(session=>`<p>${esc(session)}</p>`).join('')}</section>`:''}<section class="detail-section"><h3>가격</h3><div class="price-full">${fullPrices(c)}</div><div class="detail-links">${orientationLink(c)}${(c.priceLinks||[]).filter(safeURL).map((url,i)=>`<a class="price-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">상품 보기${c.priceLinks.length>1?' '+(i+1):''} ${icon('external')}</a>`).join('')}</div></section>${c.id.startsWith('custom-')?`<button class="text-btn" style="color:var(--danger)" data-action="delete-custom" data-id="${esc(c.id)}">${icon('trash')}직접 추가 항목 삭제</button>`:''}</div><footer class="dialog-foot"><button class="btn" data-action="edit" data-id="${esc(c.id)}">${icon('edit')}정보 수정</button><button class="btn primary" data-action="toggle-selection" data-id="${esc(c.id)}" id="detail-selection-button"></button></footer></div>`;updateDetail();showDialog('detail-dialog');}
 function updateDetail(){const c=get(detailId);if(!c)return;const d=document.getElementById('detail-dialog');d.querySelectorAll('[data-detail-month]').forEach(b=>b.setAttribute('aria-pressed',String(c.months.includes(Number(b.dataset.detailMonth)))));const period=d.querySelector('#period-preview');if(period)period.textContent=rangeText(c.months);const clear=d.querySelector('#clear-months-button');if(clear)clear.disabled=!c.months.length;const btn=d.querySelector('#detail-selection-button');if(btn){btn.innerHTML=icon(c.selected?'check':'plus')+(c.selected?'선택됨 · 해제':'내 커리큘럼에 추가');btn.classList.toggle('soft',c.selected);btn.classList.toggle('primary',!c.selected);btn.setAttribute('aria-pressed',String(c.selected));}}
 function openForm(id){formEditId=id||null;restoreDetail=!!id&&document.getElementById('detail-dialog').open;if(restoreDetail)closeDialog('detail-dialog');const c=id?get(id):{name:'',subject:ui.subject==='all'?'ko':ui.subject,teacher:'',store:'',category:'',lecture:false,areas:[],price:'',priceLinks:[]};const cats=unique(all().map(x=>x.category));document.getElementById('form-dialog').innerHTML=`<form id="item-form" class="dialog-layout"><header class="dialog-head"><h2 id="form-dialog-title">${id?'항목 정보 수정':'강좌·교재 직접 추가'}</h2><button type="button" class="icon-btn" data-action="close-dialog" data-dialog="form-dialog" aria-label="입력 창 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="form-error" id="item-error" role="alert"></div><div class="form-grid"><label class="form-field full">이름 <span class="sr-only">필수</span><input name="name" type="text" required maxlength="250" value="${esc(c.name)}" placeholder="강좌 또는 교재 이름" autofocus></label><label class="form-field">과목<select name="subject" required>${SUBJECTS.map(s=>`<option value="${s.id}" ${c.subject===s.id?'selected':''}>${s.name}</option>`).join('')}</select></label><label class="form-field">분류<input name="category" type="text" maxlength="120" value="${esc(c.category)}" list="category-options" placeholder="선택 사항"><datalist id="category-options">${cats.map(v=>`<option value="${esc(v)}">`).join('')}</datalist></label><label class="form-field">강사·저자<input name="teacher" type="text" maxlength="120" value="${esc(c.teacher)}" placeholder="선택 사항"></label><label class="form-field">구매처<input name="store" type="text" maxlength="120" value="${esc(c.store)}" placeholder="선택 사항"></label><label class="form-field">강의 유무<select name="lecture"><option value="false" ${!c.lecture?'selected':''}>강의 없음</option><option value="true" ${c.lecture?'selected':''}>강의 있음</option></select></label><label class="form-field full-mobile">과목 범위<input name="areas" type="text" maxlength="1000" value="${esc(c.areas.join(', '))}" placeholder="쉼표로 구분"></label><label class="form-field full">가격<textarea name="price" maxlength="2000" placeholder="예: 강좌 ₩120,000 · 교재 ₩30,000 / 미정">${esc(c.price)}</textarea></label><label class="form-field full">판매처 URL<input name="priceLink" type="url" value="${esc(c.priceLinks?.[0]||'')}" maxlength="2000" placeholder="https://… (선택 사항)"></label></div><p class="detail-subnote">${id?'수정 사항은 현재 기기에만 저장됩니다.':'추가한 항목은 바로 선택되며, 이후 학습 월을 지정할 수 있습니다.'}</p></div><footer class="dialog-foot"><button type="button" class="btn" data-action="close-dialog" data-dialog="form-dialog">취소</button><button type="submit" class="btn primary">${id?'수정 저장':'추가하고 월 지정'}</button></footer></form>`;showDialog('form-dialog');}
 function showFormError(field,message){const e=document.getElementById('item-error');e.textContent=message;e.classList.add('visible');field.setAttribute('aria-invalid','true');field.focus();e.scrollIntoView({block:'nearest'});}
@@ -909,6 +1080,7 @@ document.addEventListener('toggle',e=>{
  const node=e.target;
  if(!node.isConnected)return;
  if(node.id==='pass-settings')ui.passControlsOpen=node.open;
+ if(node.id==='other-passes')ui.otherPassesOpen=node.open;
  const family=node.dataset.catalogFamily;
  if(family){if(node.open)ui.openGroups.add(family);else ui.openGroups.delete(family);}
 },true);

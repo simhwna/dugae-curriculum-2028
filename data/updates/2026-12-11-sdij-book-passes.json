@@ -1,0 +1,232 @@
+{
+  "id": "2026-12-11-sdij-book-passes",
+  "date": "2026-12-11",
+  "coverage": [
+    {
+      "source": "books",
+      "scope": "이해원 교재패스 플러스 등급",
+      "url": "https://www.sdijbooks.com/event/2028/pass",
+      "state": "partial",
+      "note": "프리미엄+, 시그니처+, 스탠다드+가 별도 옵션으로 공개되어 있으며 추가 N제는 대수와 미적분Ⅰ 범위로 표시합니다."
+    },
+    {
+      "source": "books",
+      "scope": "강은양 국어 연간 교재패스",
+      "url": "https://www.sdijbooks.com/event/2028/kangeunyang-korean",
+      "state": "partial",
+      "note": "연간 패스의 인사이트, 투두리스트, Re:BS 구성을 확인했습니다."
+    },
+    {
+      "source": "books",
+      "scope": "나르샤 통합사회 연간 교재패스",
+      "url": "https://www.sdijbooks.com/event/2028/narsha-society",
+      "state": "partial",
+      "note": "풀커리와 에센셜의 N제 구성, 풀커리 스타터 포함을 확인했습니다."
+    },
+    {
+      "source": "books",
+      "scope": "DCAF 통합과학 연간 교재패스",
+      "url": "https://www.sdijbooks.com/event/2028/dcaf-science",
+      "state": "partial",
+      "note": "풀커리와 에센셜의 N제 구성, 풀커리 스타터 포함을 확인했습니다."
+    },
+    {
+      "source": "books",
+      "scope": "백건아 연간 올 패스",
+      "url": "https://www.sdijbooks.com/books/series/551",
+      "state": "partial",
+      "note": "공식 시리즈 판매 페이지의 연간 올 패스 및 오리진·센세이션 배송 구성을 확인했습니다."
+    }
+  ],
+  "items": [
+    {
+      "existingId": "423d5368-c6db-8152-b75a-dd49a86bbec9",
+      "source": "books",
+      "sourceKey": "series:haewon-welcome-2028",
+      "academicYear": 2028,
+      "kind": "book",
+      "subject": "ma",
+      "name": "이해원 N제 Welcome",
+      "teacher": "이해원 · 인터그레이트",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ"
+      ],
+      "filterAreas": [
+        "대수",
+        "미적분1"
+      ]
+    },
+    {
+      "existingId": "423d5368-c6db-81e1-bb02-d4393ec5731c",
+      "source": "books",
+      "sourceKey": "series:haewon-trend-2028",
+      "academicYear": 2028,
+      "kind": "book",
+      "subject": "ma",
+      "name": "이해원 N제 Trend",
+      "teacher": "이해원 · 인터그레이트",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ"
+      ],
+      "filterAreas": [
+        "대수",
+        "미적분1"
+      ]
+    }
+  ],
+  "bookPasses": [
+    {
+      "id": "haewon-premium-plus",
+      "label": "이해원 교재패스 · 프리미엄+",
+      "family": "haewon",
+      "academicYear": 2028,
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "itemIds": [
+        "423d5368-c6db-81a7-835d-c2d4f23a2685",
+        "423d5368-c6db-81e6-bd48-d16208f84b75",
+        "423d5368-c6db-8152-b75a-dd49a86bbec9",
+        "423d5368-c6db-81e1-bb02-d4393ec5731c",
+        "423d5368-c6db-817e-b0af-dc7dd36fc4b9",
+        "423d5368-c6db-8155-b8f6-eeae35494ace",
+        "119ac04a122076f24a2930d9b9a402eb",
+        "423d5368-c6db-81ee-ad73-d44414aff63d",
+        "423d5368-c6db-81e6-bb46-d2fc44c4407c",
+        "25aa7d3a6ebacb49641918498122aaee"
+      ]
+    },
+    {
+      "id": "haewon-signature-plus",
+      "label": "이해원 교재패스 · 시그니처+",
+      "family": "haewon",
+      "academicYear": 2028,
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "itemIds": [
+        "423d5368-c6db-81a7-835d-c2d4f23a2685",
+        "423d5368-c6db-81e6-bd48-d16208f84b75",
+        "423d5368-c6db-8152-b75a-dd49a86bbec9",
+        "423d5368-c6db-81e1-bb02-d4393ec5731c",
+        "423d5368-c6db-817e-b0af-dc7dd36fc4b9",
+        "423d5368-c6db-8155-b8f6-eeae35494ace",
+        "119ac04a122076f24a2930d9b9a402eb"
+      ]
+    },
+    {
+      "id": "haewon-standard-plus",
+      "label": "이해원 교재패스 · 스탠다드+",
+      "family": "haewon",
+      "academicYear": 2028,
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "itemIds": [
+        "423d5368-c6db-81a7-835d-c2d4f23a2685",
+        "423d5368-c6db-81e6-bd48-d16208f84b75",
+        "423d5368-c6db-8152-b75a-dd49a86bbec9",
+        "423d5368-c6db-81e1-bb02-d4393ec5731c",
+        "423d5368-c6db-81ee-ad73-d44414aff63d"
+      ]
+    },
+    {
+      "id": "sdij-kangeunyang-annual",
+      "label": "강은양 국어 · 연간 패스",
+      "family": "sdij-kangeunyang",
+      "academicYear": 2028,
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/kangeunyang-korean",
+      "itemIds": [
+        "423d5368-c6db-8192-9f8c-def299bf2d3f",
+        "423d5368-c6db-81e3-8699-dda52867e233",
+        "423d5368-c6db-81ef-9035-f539c7083438",
+        "180032737c3e167700603c7c3e26a377",
+        "6c31d5cd3184ae71cbf840040a41b342"
+      ]
+    },
+    {
+      "id": "sdij-narsha-full",
+      "label": "나르샤 통합사회 · 풀커리",
+      "family": "sdij-narsha",
+      "academicYear": 2028,
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/narsha-society",
+      "itemIds": [
+        "423d5368-c6db-81cc-87b1-f1edc2c92099",
+        "423d5368-c6db-812e-861f-d04c25631078",
+        "423d5368-c6db-8126-93b7-fb6b663d5592",
+        "423d5368-c6db-81b8-9358-f6d4e5ab10b1",
+        "c8d74619a4fcc3b65b87c6581b992552",
+        "423d5368-c6db-8117-9e3b-ccb1f1569a25"
+      ]
+    },
+    {
+      "id": "sdij-narsha-essential",
+      "label": "나르샤 통합사회 · 에센셜",
+      "family": "sdij-narsha",
+      "academicYear": 2028,
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/narsha-society",
+      "itemIds": [
+        "423d5368-c6db-81cc-87b1-f1edc2c92099",
+        "423d5368-c6db-812e-861f-d04c25631078",
+        "423d5368-c6db-8126-93b7-fb6b663d5592",
+        "423d5368-c6db-81b8-9358-f6d4e5ab10b1",
+        "c8d74619a4fcc3b65b87c6581b992552"
+      ]
+    },
+    {
+      "id": "sdij-dcaf-full",
+      "label": "DCAF 통합과학 · 풀커리",
+      "family": "sdij-dcaf",
+      "academicYear": 2028,
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/dcaf-science",
+      "itemIds": [
+        "423d5368-c6db-8107-9564-d262212572bf",
+        "423d5368-c6db-810f-83fe-f9e181f94631",
+        "423d5368-c6db-817f-86c7-d206856de8b8",
+        "423d5368-c6db-8118-834a-ea3815120d6f",
+        "92c21f0a599070cbd1fc5b214c08d52d",
+        "423d5368-c6db-8127-8a34-e0527557f82d"
+      ]
+    },
+    {
+      "id": "sdij-dcaf-essential",
+      "label": "DCAF 통합과학 · 에센셜",
+      "family": "sdij-dcaf",
+      "academicYear": 2028,
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/dcaf-science",
+      "itemIds": [
+        "423d5368-c6db-8107-9564-d262212572bf",
+        "423d5368-c6db-810f-83fe-f9e181f94631",
+        "423d5368-c6db-817f-86c7-d206856de8b8",
+        "423d5368-c6db-8118-834a-ea3815120d6f",
+        "92c21f0a599070cbd1fc5b214c08d52d"
+      ]
+    },
+    {
+      "id": "sdij-baek-annual",
+      "label": "백건아 통합사회 · 연간 올 패스",
+      "family": "sdij-baek",
+      "academicYear": 2028,
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/551",
+      "itemIds": [
+        "23283b98d994549f1fa6c593eb44a2f6",
+        "bdaacaeaffb13162d5efb8c9deeb8cbe",
+        "0fe9176b543a0202fce51ec2010b5e8c",
+        "89cf9ee98e4a062472ac343fd2a77be0",
+        "423d5368-c6db-811e-91f1-efc7d4335d17",
+        "423d5368-c6db-8139-a9ed-e09e599ed1b9"
+      ]
+    }
+  ]
+}
