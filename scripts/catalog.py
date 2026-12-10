@@ -191,6 +191,13 @@ def apply_row(conn, row, batch_id, reviewed):
         if not isinstance(row["sessions"], list) or len(row["sessions"])>30:
             raise ValueError("Invalid session list")
         payload["sessions"] = [text(session, 180, "session") for session in row["sessions"]]
+    if "otUrl" in row:
+        if kind != "course":
+            raise ValueError("Only a course can have an orientation video")
+        if row["otUrl"] is None:
+            payload.pop("otUrl", None)
+        else:
+            payload["otUrl"] = checked_url(text(row["otUrl"], 2000, "otUrl"), source)
     if "evidenceNote" in row:
         payload["sourceNote"] = text(row["evidenceNote"], 400, "evidenceNote")
     data = (payload["id"],source,key,subject,teacher,title,kind,year,status,
@@ -279,13 +286,13 @@ def export(conn):
     (DATA / "catalog.json").write_text(compact(snapshot)+"\n", encoding="utf-8")
     with (DATA / "verified-courses.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         writer=csv.writer(stream)
-        writer.writerow(["판매처","과목","구분","강사·저자","강좌·교재","학년도","상태","가격","개강·시간","확인일","공식 출처"])
+        writer.writerow(["판매처","과목","구분","강사·저자","강좌·교재","학년도","상태","가격","개강·시간","확인일","공식 출처","공개 OT"])
         for row in (r for r in items if r["verified"]):
             item=json.loads(row["payload"])
             label={"listed":"공식 목록","scheduled":"개강·출간 예정","archived":"판매 종료","archive_pending":"재확인 필요"}[row["status"]]
             writer.writerow(map(csv_cell, [item["store"],SUBJECTS[row["subject"]],"강좌" if item["lecture"] else "교재",
                 item["teacher"],item["name"],row["academic_year"],label,item["price"] or "미확인",
-                " / ".join(item.get("sessions",[])),row["last_seen"],row["evidence"]]))
+                " / ".join(item.get("sessions",[])),row["last_seen"],row["evidence"],item.get("otUrl","")]))
     return len(public), sum(row["verified"] for row in items)
 
 
