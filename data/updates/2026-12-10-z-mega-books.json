@@ -1,0 +1,585 @@
+{
+  "id": "2026-12-10-z-mega-books",
+  "date": "2026-12-10",
+  "coverage": [
+    {
+      "source": "mega",
+      "scope": "12월 공식 교재 입고 일정의 2028학년도 수능 교재",
+      "state": "complete",
+      "url": "https://www.megastudy.net/lecbookSearch/main.asp",
+      "note": "공식 12월 신규 강좌·교재의 교재 목록에 2028학년도로 표시된 상품을 중복 제거했습니다. 개별 교재의 가격이 확인된 경우에만 기록했습니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 강민철의 기출 분석 독서 (3권 SET)",
+      "teacher": "강민철",
+      "sourceKey": "book:30931",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61107&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 24일",
+      "price": "교재 69,000원",
+      "areas": [
+        "독서"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "(통합사회) 2028 NEXtUS 기초 특강_경제, 하나도 모르겠는 사람 손!",
+      "teacher": "NEXtUS",
+      "sourceKey": "book:30897",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61021&itemType=1",
+      "status": "listed",
+      "category": "입문",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "price": "교재 10,000원"
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "(통합사회) 2028 NEXtUS 기초 특강_윤리, 하나도 모르겠는 사람 손!",
+      "teacher": "NEXtUS",
+      "sourceKey": "book:30899",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61022&itemType=1",
+      "status": "listed",
+      "category": "입문",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "price": "교재 12,000원"
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 CHECKMATE 언어",
+      "teacher": "김동욱",
+      "sourceKey": "book:30916",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61084&itemType=1",
+      "status": "listed",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "price": "교재 29,000원",
+      "areas": [
+        "언어"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 CHECKMATE 언어 연필통",
+      "teacher": "김동욱",
+      "sourceKey": "book:30917",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61084&itemType=1",
+      "status": "listed",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "price": "교재 20,000원",
+      "areas": [
+        "언어"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "(통합사회) 2028 NEXtUS 기초 특강_지리, 하나도 모르겠는 사람 손!",
+      "teacher": "NEXtUS",
+      "sourceKey": "book:30898",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61020&itemType=1",
+      "status": "listed",
+      "category": "입문",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "price": "교재 11,000원"
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 무조건 되는 기출 100제 대수",
+      "teacher": "김성은",
+      "sourceKey": "book:30522",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60985&itemType=1",
+      "status": "listed",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "areas": [
+        "대수"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 무조건 되는 기출 100제 미적분1",
+      "teacher": "김성은",
+      "sourceKey": "book:30523",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61030&itemType=1",
+      "status": "listed",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "areas": [
+        "미적분Ⅰ"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 양승진의 개념코드 - 대수",
+      "teacher": "양승진",
+      "sourceKey": "book:30703",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=58185&itemType=1",
+      "status": "listed",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "areas": [
+        "대수"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "2028 매뉴얼 코어",
+      "teacher": "또선생",
+      "sourceKey": "book:30999",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61270&itemType=1",
+      "status": "listed",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "price": "교재 22,000원"
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 양승진의 개념코드 - 미적분Ⅰ",
+      "teacher": "양승진",
+      "sourceKey": "book:30704",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=59075&itemType=1",
+      "status": "listed",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 10일",
+      "areas": [
+        "미적분Ⅰ"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 RNP",
+      "teacher": "이원준",
+      "sourceKey": "book:30643",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60943&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 14일",
+      "price": "교재 20,000원"
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 기출 MEET 바탕",
+      "teacher": "김동욱",
+      "sourceKey": "book:30846",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60937&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 15일",
+      "price": "교재 40,000원"
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "(통합사회) 2028 통합사회는 역시용택신",
+      "teacher": "김용택",
+      "sourceKey": "book:30350",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60693&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 15일"
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 IDEA 워크북 대수",
+      "teacher": "김기현",
+      "sourceKey": "book:30560",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61216&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 16일",
+      "areas": [
+        "대수"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 기출생각집 (4점) 대수",
+      "teacher": "김기현",
+      "sourceKey": "book:30563",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60900&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 16일",
+      "price": "교재 24,000원",
+      "areas": [
+        "대수"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 IDEA 워크북 미적분1",
+      "teacher": "김기현",
+      "sourceKey": "book:30561",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61217&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 16일",
+      "areas": [
+        "미적분Ⅰ"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 기출생각집 (4점) 미적분1",
+      "teacher": "김기현",
+      "sourceKey": "book:30564",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60901&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 16일",
+      "price": "교재 24,000원",
+      "areas": [
+        "미적분Ⅰ"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 수분감 대수",
+      "teacher": "현우진",
+      "sourceKey": "book:30371",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=59518&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 17일",
+      "price": "교재 28,000원",
+      "areas": [
+        "대수"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 수분감 확률과 통계",
+      "teacher": "현우진",
+      "sourceKey": "book:30373",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=59520&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 17일",
+      "price": "교재 28,000원",
+      "areas": [
+        "확률과 통계"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 수분감 미적분Ⅰ",
+      "teacher": "현우진",
+      "sourceKey": "book:30372",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=59519&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 17일",
+      "price": "교재 28,000원",
+      "areas": [
+        "미적분Ⅰ"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 무불개 확률과 통계 step2 계산력",
+      "teacher": "김성은",
+      "sourceKey": "book:30510",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60921&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 21일",
+      "areas": [
+        "확률과 통계"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 무불개 확률과 통계 step3 복복습",
+      "teacher": "김성은",
+      "sourceKey": "book:30511",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60921&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 21일",
+      "areas": [
+        "확률과 통계"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 IDEA 워크북 확률과 통계",
+      "teacher": "김기현",
+      "sourceKey": "book:30562",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60899&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 22일",
+      "areas": [
+        "확률과 통계"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 기출생각집 (4점) 확률과 통계",
+      "teacher": "김기현",
+      "sourceKey": "book:30565",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60902&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 22일",
+      "price": "교재 24,000원",
+      "areas": [
+        "확률과 통계"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 SYNAPSE 대수",
+      "teacher": "현우진",
+      "sourceKey": "book:30375",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60934&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 22일",
+      "areas": [
+        "대수"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 IDEA 확률과 통계",
+      "teacher": "김기현",
+      "sourceKey": "book:30559",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60899&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 22일",
+      "areas": [
+        "확률과 통계"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 뉴런 대수",
+      "teacher": "현우진",
+      "sourceKey": "book:30374",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60934&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 22일",
+      "areas": [
+        "대수"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 SYNAPSE 미적분Ⅰ",
+      "teacher": "현우진",
+      "sourceKey": "book:30377",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60935&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 23일",
+      "areas": [
+        "미적분Ⅰ"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 뉴런 미적분Ⅰ",
+      "teacher": "현우진",
+      "sourceKey": "book:30376",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60935&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 23일",
+      "areas": [
+        "미적분Ⅰ"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "2028 PRIMER(본권+문제편)",
+      "teacher": "한종철",
+      "sourceKey": "book:30910",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61094&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 23일",
+      "price": "교재 52,000원"
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 SYNAPSE 확률과 통계",
+      "teacher": "현우진",
+      "sourceKey": "book:30379",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60936&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 24일",
+      "areas": [
+        "확률과 통계"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 강민철의 기출 분석 문학 (3권 SET)",
+      "teacher": "강민철",
+      "sourceKey": "book:30932",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61108&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 24일",
+      "price": "교재 69,000원",
+      "areas": [
+        "문학"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 뉴런 확률과 통계",
+      "teacher": "현우진",
+      "sourceKey": "book:30378",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60936&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 24일",
+      "areas": [
+        "확률과 통계"
+      ]
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 다상다독 인강민철 풀세트",
+      "teacher": "강민철",
+      "sourceKey": "book:set61112",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61112&itemType=1",
+      "status": "scheduled",
+      "category": "미분류",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 24일",
+      "price": "교재 174,000원"
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 강민철의 기출 분석 화법·작문·언어 (3권 SET)",
+      "teacher": "강민철",
+      "sourceKey": "book:30933",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61109&itemType=1",
+      "status": "scheduled",
+      "category": "기출",
+      "evidenceNote": "공식 교재 일정에 표시된 입고 예정일 12월 24일",
+      "price": "교재 39,000원",
+      "areas": [
+        "화법",
+        "작문",
+        "언어"
+      ]
+    }
+  ]
+}
