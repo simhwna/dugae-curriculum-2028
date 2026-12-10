@@ -1,0 +1,288 @@
+{
+  "id": "2026-12-10-z-etoos-ot",
+  "date": "2026-12-10",
+  "coverage": [
+    {
+      "source": "etoos",
+      "scope": "2028년 12월 신규 수능 강좌 공개 OT",
+      "state": "complete",
+      "url": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-10",
+      "note": "이번 12월 신규 목록에 수록한 2028 강좌 상세에서 공개 OT 버튼을 확인했고, 확인된 직접 재생 주소를 저장했습니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "New 2028 킬픽모의고사[대수]",
+      "teacher": "김성호",
+      "sourceKey": "김성호:New 2028 킬픽모의고사[대수]",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71753",
+      "status": "listed",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 1일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200560/284570_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "[개념] New 2028 킬픽(미적분Ⅰ)-극한과 함수해석",
+      "teacher": "김성호",
+      "sourceKey": "김성호:[개념] New 2028 킬픽(미적분Ⅰ)-극한과 함수해석",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71755",
+      "status": "listed",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 1일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200560/284567_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "New 2028 킬픽모의고사[미적분Ⅰ]",
+      "teacher": "김성호",
+      "sourceKey": "김성호:New 2028 킬픽모의고사[미적분Ⅰ]",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71760",
+      "status": "listed",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 1일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200560/284570_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "New 2028 개념에센스 대수",
+      "teacher": "오르새",
+      "sourceKey": "오르새:New 2028 개념에센스 대수",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71593",
+      "status": "listed",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 1일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200562/284399_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "New 2028 개념에센스 미적분Ⅰ",
+      "teacher": "오르새",
+      "sourceKey": "오르새:New 2028 개념에센스 미적분Ⅰ",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71594",
+      "status": "listed",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 1일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200562/284399_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "New 2028 개념에센스 확률과 통계",
+      "teacher": "오르새",
+      "sourceKey": "오르새:New 2028 개념에센스 확률과 통계",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71595",
+      "status": "listed",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 1일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200562/284399_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "New 2028 더룰 - 제로 [문학]",
+      "teacher": "김민경",
+      "sourceKey": "김민경:New 2028 더룰 - 제로 [문학]",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71792",
+      "status": "listed",
+      "areas": [
+        "문학"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 3일",
+      "otUrl": "https://freevod.etoos.com/qr/01/200535/L71792_00_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "New 2028 더룰 - 제로 [독서]",
+      "teacher": "김민경",
+      "sourceKey": "김민경:New 2028 더룰 - 제로 [독서]",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71709",
+      "status": "listed",
+      "areas": [
+        "독서"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 3일",
+      "otUrl": "https://freevod.etoos.com/qr/01/200535/L71709_00_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "New 2028 수능대비 홍‘S SCIENCE PROTO 통합과학 (기초)",
+      "teacher": "홍인왕",
+      "sourceKey": "L71762",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71762",
+      "status": "listed",
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 7일",
+      "otUrl": "https://freevod.etoos.com/qr/05/200393/L71762_00_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "[유현주X이감] New 2028 이감 올인원 패키지 해설강의 <1호>",
+      "teacher": "유현주",
+      "sourceKey": "L71806",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71806",
+      "status": "listed",
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 8일",
+      "otUrl": "https://freevod.etoos.com/qr/01/200558/L71577_20_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "New 2028 마그나 - 과학·기술 편",
+      "teacher": "김민경",
+      "sourceKey": "김민경:New 2028 마그나 - 과학·기술 편",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71793",
+      "status": "listed",
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 9일",
+      "otUrl": "https://freevod.etoos.com/qr/01/200535/L71793_00_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "New 2028 Volume UP [대수]",
+      "teacher": "권혁진",
+      "sourceKey": "L71721",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71721",
+      "status": "listed",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 9일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200534/L71721_00_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "New 2028 Volume UP [미적분1]",
+      "teacher": "권혁진",
+      "sourceKey": "L71722",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71722",
+      "status": "listed",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 9일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200534/L71722_00_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "New 2028 Volume UP [확률과통계]",
+      "teacher": "권혁진",
+      "sourceKey": "L71723",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71723",
+      "status": "listed",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 9일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200534/L71723_00_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "New 2028 해석:ON [대수]",
+      "teacher": "권혁진",
+      "sourceKey": "L71810",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71810",
+      "status": "listed",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 9일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200534/L71810_00_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "NEW 2028 Targeting – 수능 통합과학 개념완성",
+      "teacher": "박현우",
+      "sourceKey": "박현우:NEW 2028 Targeting – 수능 통합과학 개념완성",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71710",
+      "status": "listed",
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 9일",
+      "otUrl": "https://freevod.etoos.com/qr/05/200529/L71710_00_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "[통합과학] New 2028 통개철",
+      "teacher": "이규철",
+      "sourceKey": "이규철:[통합과학] New 2028 통개철",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71754",
+      "status": "scheduled",
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 16일",
+      "otUrl": "https://freevod.etoos.com/qr/05/200555/284568_ehd.mp4"
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "[개념] New 2028 킬픽(확률과 통계)-경우의 수",
+      "teacher": "김성호",
+      "sourceKey": "L71803",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71803",
+      "status": "scheduled",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 신규 일정에 표시된 개강일 12월 21일",
+      "otUrl": "https://freevod.etoos.com/qr/02/200560/284567_ehd.mp4"
+    }
+  ]
+}
