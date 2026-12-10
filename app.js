@@ -184,7 +184,7 @@ function rail(){
   <section class="panel"><div class="panel-head between"><h2>선택한 교재 <span class="selection-count">${items.length}</span></h2>
   <button class="text-btn" data-action="navigate" data-route="plan" data-all-subjects="true">전체 계획</button></div>
   ${items.length?`<div class="rail-list">${items.map(c=>`<div class="rail-item" data-subject-color="${c.subject}">
-  <div class="rail-item-top">${selectionBox(c,'rail')}<div class="rail-title-block"><button class="rail-name" data-action="detail" data-id="${esc(c.id)}">${esc(c.name)}${c.offerArea?' · '+esc(c.offerArea):''}</button></div></div>
+  <div class="rail-item-top">${selectionBox(c,'rail')}<div class="rail-title-block"><button class="rail-name" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></div></div>
   <div class="rail-item-meta small muted">${[c.teacher,monthsText(c.months)].filter(Boolean).map(esc).join(' · ')}</div></div>`).join('')}</div>${bookCostSummary(items)}`:'<p class="rail-empty">교재를 선택하면 여기에 표시됩니다.</p>'}</section>
   <section class="panel mini-month"><div class="mini-month-top"><h2>${monthLabel(ui.miniMonth,true)}</h2><div class="row">
   <button class="icon-btn" data-action="mini-prev" ${ui.miniMonth===0?'disabled':''} aria-label="이전 달">${icon('left')}</button>

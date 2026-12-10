@@ -244,8 +244,14 @@ function popularity(c){
  return rank<0?0:profile.weight/(rank+1)**.75;
 }
 
+function offerTitle(c){
+ if(!c.offerArea)return c.name;
+ const {name,area}=variantInfo(c);
+ return name+' · '+area;
+}
+
 function selectionBox(c,context='catalog'){
- const label=c.offerArea?c.name+' '+c.offerArea:c.name;
+ const label=offerTitle(c);
  return `<label class="select-check"><input type="checkbox" data-select="${esc(c.id)}" ${c.selected?'checked':''} aria-label="${esc(label)} ${context==='rail'?'선택 해제':'선택'}" data-focus-key="select-${context}-${esc(c.id)}">${icon('check')}</label>`;
 }
 function infoButton(c){
