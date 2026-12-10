@@ -46,38 +46,62 @@ function bookPrices(price){
  });
 }
 
-function selectedBookCost(item){
- if(activeBookPass(item))return {min:0,max:0};
- const listed=item.price.trim();
- const parts=isCourse(item)?bookPrices(listed):listed.split(/\s+[·/]\s+/u);
- const known=parts.filter(part=>/판매가|할인가/u.test(part));
- const candidates=known.length?known:parts;
- const amounts=[];
- let unknown=false;
- for(const part of candidates){
-  if(/교재\s*(?:없음|제공\s*없음|불필요)|(?:교재\s*)?무료\s*$/u.test(part)){amounts.push({min:0,max:0});continue;}
-  const values=[...part.matchAll(/₩\s*([\d,]+)|([\d,]+)\s*원/g)].map(m=>Number((m[1]||m[2]).replaceAll(',','')));
-  if(!values.length||/이전|2027\s*기준|과목별\s*각|제작\s*중/u.test(part)){unknown=true;continue;}
-  if(values.length>1&&!/[–~∼〜]|원\s*-\s*₩?|[\d,]\s*-\s*₩/u.test(part)){unknown=true;continue;}
-  if(values.length>2){unknown=true;continue;}
-  amounts.push({min:Math.min(...values),max:Math.max(...values)});
- }
- if(amounts.length>1&&candidates.some(part=>/전자책|e[ -]?book/iu.test(part)))return {unknown:true};
- return amounts.length?{
-  min:amounts.reduce((sum,p)=>sum+p.min,0),max:amounts.reduce((sum,p)=>sum+p.max,0),unknown
- }:{unknown:true};
+function wholeWon(value){
+ if(!/^\d[\d,]*$/u.test(value))return null;
+ const amount=Number(value.replaceAll(',',''));
+ return Number.isSafeInteger(amount)&&amount>=0?amount:null;
 }
 
-function bookCostSummary(items){
- const total={min:0,max:0,priced:0,unknown:0};
- for(const item of items){
-  const price=selectedBookCost(item);
-  if(price.min!==undefined){total.min+=price.min;total.max+=price.max;total.priced++;}
-  if(price.unknown)total.unknown++;
+function quotedCost(parts){
+ const sale=parts.filter(part=>/판매가|할인가/u.test(part));
+ const options=sale.length?sale:parts;
+ let min=0,max=0,known=0,unknown=false;
+ for(const part of options){
+  if(/이전|2027\s*기준|과목별\s*각|제작\s*중|가격\s*미정|개별\s*미정/u.test(part)){unknown=true;continue;}
+  if(/(?:교재|강좌)\s*(?:없음|제공\s*없음|불필요)|무료\s*$/u.test(part)){known++;continue;}
+  const range=part.match(/(?:[₩￦]\s*)?(\d[\d,]*)\s*원?\s*[–~∼〜-]\s*(?:[₩￦]\s*)?(\d[\d,]*)\s*원?(?!\d)/u);
+  const values=range?range.slice(1):[...part.matchAll(/[₩￦]\s*([\d,]+)|([\d,]+)\s*원/g)].map(m=>m[1]||m[2]);
+  if(!values.length&&wholeWon(part.trim())!==null)values.push(part.trim());
+  const amounts=values.map(wholeWon);
+  if(!amounts.length||amounts.includes(null)||!range&&amounts.length!==1){unknown=true;continue;}
+  min+=Math.min(...amounts);max+=Math.max(...amounts);known++;
  }
+ if(known>1&&options.some(part=>/전자책|e[ -]?book/iu.test(part)))return {unknown:true};
+ return known?{min,max,unknown}:{unknown:true};
+}
+
+function itemCosts(item,applyPasses=true){
+ const price=item.price.trim();
+ const parts=price?price.split(/\s+[·/]\s+/u):[];
+ const lectureParts=parts.filter(part=>/(?:^|\s)(?:강좌|수강료)(?:\s|$)/u.test(part));
+ const bookParts=bookPrices(price);
+ const course=isCourse(item);
+ const free={min:0,max:0};
+ const tuition=course?(applyPasses&&activePass(item)?free:quotedCost(
+  lectureParts.length?lectureParts:bookParts.length?[]:parts
+ )):null;
+ const books=applyPasses&&activeBookPass(item)?free:quotedCost(course?bookParts:parts);
+ return {tuition,books};
+}
+
+function costSummary(items,style='plan'){
+ const tuition={min:0,max:0,known:0,unknown:0};
+ const books={min:0,max:0,known:0,unknown:0};
+ let unpriced=0;
+ for(const item of items){
+  const costs=itemCosts(item);
+  if(costs.tuition?.unknown||costs.books.unknown)unpriced++;
+  for(const [total,part] of [[tuition,costs.tuition],[books,costs.books]]){
+   if(!part)continue;
+   if(part.min!==undefined){total.min+=part.min;total.max+=part.max;total.known++;}
+   if(part.unknown)total.unknown++;
+  }
+ }
+ const sum={min:tuition.min+books.min,max:tuition.max+books.max,
+  known:tuition.known+books.known,unknown:unpriced};
  const won=n=>n.toLocaleString('ko-KR')+'원';
- const value=total.priced?(total.min===total.max?won(total.min):won(total.min)+'–'+won(total.max)):'미정';
- return `<div class="rail-total"><span>교재비 합계</span><strong data-book-total>${value}</strong>${total.unknown?'<small>가격 미정 '+total.unknown+'개</small>':''}</div>`;
+ const price=p=>!p.known&&p.unknown?'미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
+ return `<div class="cost-summary ${style==='rail'?'rail-cost':'plan-cost panel'}"><dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>${unpriced?'<p>가격 미정 '+unpriced+'개</p>':''}</div>`;
 }
 
 function purchasePrice(course){

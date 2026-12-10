@@ -71,7 +71,7 @@ function planImagePages(records,measure){
   rule(ctx,top+47);
  }
  function courseLine(c,includeMonths){
-  const lines=wrappedLines(measure,c.name,includeMonths?630:930,19,600);
+  const lines=wrappedLines(measure,offerTitle(c),includeMonths?630:930,19,600);
   const period=includeMonths?wrappedLines(measure,monthsText(c.months),393,18):[];
   const height=16+Math.max(lines.length,period.length)*25;
   add(height,(ctx,top)=>{
@@ -92,7 +92,7 @@ function planImagePages(records,measure){
  add(39,(ctx,top)=>imageText(ctx,'색이 표시된 칸은 학습할 월입니다. 12월은 2026년, 1월부터 11월까지는 2027년입니다.',IMAGE_MARGIN,top+24,{size:17,color:IMAGE_MUTED}));
  add(48,roadmapHeader);
  records.forEach(c=>{
-  const lines=wrappedLines(measure,c.name,firstCol-30,18,600);
+  const lines=wrappedLines(measure,offerTitle(c),firstCol-30,18,600);
   const height=Math.max(40,17+lines.length*24);
   add(height,(ctx,top)=>{
    lines.forEach((line,i)=>imageText(ctx,line,IMAGE_MARGIN+12,top+24+i*24,{size:18,weight:600}));

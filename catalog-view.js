@@ -245,9 +245,8 @@ function popularity(c){
 }
 
 function offerTitle(c){
- if(!c.offerArea)return c.name;
  const {name,area}=variantInfo(c);
- return name+' · '+area;
+ return area&&(c.offerArea||name!==c.name)?name+' · '+area:c.name;
 }
 
 function selectionBox(c,context='catalog'){
@@ -255,7 +254,7 @@ function selectionBox(c,context='catalog'){
  return `<label class="select-check"><input type="checkbox" data-select="${esc(c.id)}" ${c.selected?'checked':''} aria-label="${esc(label)} ${context==='rail'?'선택 해제':'선택'}" data-focus-key="select-${context}-${esc(c.id)}">${icon('check')}</label>`;
 }
 function infoButton(c){
- return `<button class="icon-btn course-detail-button" data-action="detail" data-id="${esc(c.id)}" data-focus-key="detail-${esc(c.id)}" aria-label="${esc(c.name)} 상세 정보" title="상세 정보">${icon('info')}</button>`;
+ return `<button class="icon-btn course-detail-button" data-action="detail" data-id="${esc(c.id)}" data-focus-key="detail-${esc(c.id)}" aria-label="${esc(offerTitle(c))} 상세 정보" title="상세 정보">${icon('info')}</button>`;
 }
 function listingMeta(c,includeArea=true,includeRelease=true){
  const area=includeArea?displayAreas(c).join(' · '):'';
@@ -263,7 +262,7 @@ function listingMeta(c,includeArea=true,includeRelease=true){
  return `<div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span>${c.teacher?'<span>'+esc(c.teacher)+'</span>':''}${area?'<span>'+esc(area)+'</span>':''}${release?'<span class="release-label">'+esc(release)+'</span>':''}</div>`;
 }
 function catalogRow(c,area=''){
- const title=area||c.name;
+ const title=area||offerTitle(c);
  return `<article class="course-row ${area?'offer-row':''} ${c.selected?'is-selected':''}" data-subject-color="${c.subject}">
   ${selectionBox(c)}
   <div class="course-main"><h3><button class="course-title" data-action="toggle-selection" data-id="${esc(c.id)}" data-focus-key="item-${esc(c.id)}" aria-pressed="${c.selected}">${esc(title)}</button></h3>
@@ -272,7 +271,7 @@ function catalogRow(c,area=''){
  </article>`;
 }
 function catalogGroup(group){
- if(group.offers.length===1)return catalogRow({...group.offers[0].course,name:group.name});
+ if(group.offers.length===1)return catalogRow(group.offers[0].course);
  const first=group.offers[0].course;
  const checked=group.offers.filter(o=>o.course.selected).length;
  return `<details class="catalog-family" data-catalog-family="${esc(group.key)}" data-subject-color="${first.subject}" ${ui.openGroups.has(group.key)?'open':''}>

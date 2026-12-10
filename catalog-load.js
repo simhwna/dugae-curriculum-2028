@@ -20,9 +20,9 @@ async function fetchCatalog(url){
 async function loadCatalog(){
  let cached=null;
  try{cached=JSON.parse(localStorage.getItem(CATALOG_CACHE));}catch{}
- const published=fetchCatalog('./data/catalog.json');
- const live=await fetchCatalog(LIVE_CATALOG);
- const available=[cached,live,await published].filter(validCatalog);
+ const published=await fetchCatalog('./data/catalog.json');
+ const fresh=published||(validCatalog(cached)?null:await fetchCatalog(LIVE_CATALOG));
+ const available=[cached,fresh].filter(validCatalog);
  const newest=available.sort((a,b)=>b.generatedAt.localeCompare(a.generatedAt))[0];
  if(newest){try{localStorage.setItem(CATALOG_CACHE,JSON.stringify(newest));}catch{}}
  return newest||null;
