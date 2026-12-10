@@ -1,0 +1,117 @@
+{
+  "id": "2026-12-10-official-products",
+  "date": "2026-12-10",
+  "coverage": [
+    {
+      "source": "mega",
+      "scope": "메가스터디 개별 강좌 상세 추가 조사",
+      "state": "partial",
+      "url": "https://www.megastudy.net/lecbookSearch/main.asp",
+      "note": "공식 강좌의 표시 금액만 저장했습니다. 제본과 전자책 동시 구매 할인은 별도입니다."
+    },
+    {
+      "source": "books",
+      "scope": "백건아 센세이션 개별 권",
+      "state": "partial",
+      "url": "https://www.sdijbooks.com/books/series/551",
+      "note": "시리즈 상세에서 상·하권 별도 상품과 표시 금액을 확인했습니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60937",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60937&tec_cd=megakdw",
+      "teacher": "김동욱",
+      "name": "2028 수능 국어는 김동욱입니다.",
+      "category": "입문",
+      "price": "강좌 53,000원 / 교재 15,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61221",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61221&tec_cd=kingofmega",
+      "teacher": "김상훈",
+      "name": "2028 문학 개념 매뉴얼",
+      "category": "개념",
+      "price": "강좌 52,000원 / 교재 29,000원",
+      "areas": [
+        "문학"
+      ]
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60927",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60927&tec_cd=kichery",
+      "teacher": "김기철",
+      "name": "2028 문장 해석의 완성",
+      "category": "개념",
+      "price": "강좌 78,000원 / 교재 29,000원",
+      "areas": [
+        "구문",
+        "독해"
+      ]
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60587",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60587&tec_cd=hellohw2",
+      "teacher": "이다지",
+      "name": "2028 통합사회를 관통하는 핵심테마7 다지기",
+      "category": "입문",
+      "price": "강좌 35,000원 / 교재 15,000원",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ]
+    },
+    {
+      "source": "books",
+      "sourceKey": "series:551:vol:상",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/551",
+      "teacher": "백건아 연구팀",
+      "name": "2028 백건아 센세이션 기출문제집 통합사회 상권",
+      "category": "기출",
+      "areas": [
+        "통합사회1"
+      ],
+      "price": "교재 33,000원"
+    },
+    {
+      "source": "books",
+      "sourceKey": "series:551:vol:하",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/551",
+      "teacher": "백건아 연구팀",
+      "name": "2028 백건아 센세이션 기출문제집 통합사회 하권",
+      "category": "기출",
+      "areas": [
+        "통합사회2"
+      ],
+      "price": "교재 33,000원"
+    }
+  ]
+}
