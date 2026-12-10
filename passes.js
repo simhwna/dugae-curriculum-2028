@@ -22,7 +22,7 @@ function activePass(course,owned=state.passes){
 }
 
 function activeBookPass(course,owned=state.passes){
- if(course.lecture)return null;
+ if(course.lecture&&course.store!=='시대인재북스')return null;
  return PASSES.find(pass=>{
   if(!pass.books||!owned.includes(pass.id))return false;
   if(course.coveredPasses?.includes(pass.id))return true;

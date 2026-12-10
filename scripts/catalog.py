@@ -273,7 +273,7 @@ def apply_book_pass(conn, row, reviewed):
         raise ValueError("Invalid book pass item IDs")
     for item_id in set(item_ids):
         item = conn.execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
-        if not item or item["source"] != "books" or item["kind"] != "book" or item["academic_year"] not in (None, 2028):
+        if not item or item["source"] != "books" or item["academic_year"] not in (None, 2028):
             raise ValueError(f"Book pass {key} has an invalid component: {item_id}")
         if present(json.loads(item["payload"]), item["academic_year"], item["status"])["catalogExcluded"]:
             raise ValueError(f"Book pass {key} has an excluded component: {item_id}")
