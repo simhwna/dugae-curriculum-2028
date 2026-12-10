@@ -493,7 +493,7 @@ function normalizeArea(s){
  return s.normalize('NFKC').toLowerCase().replace(/\s+/g,'').replace(/^확통$/,'확률과통계')
   .replace(/(통합사회|통합과학)ii$/,'$12').replace(/(미적분|통합사회|통합과학)[il]$/,'$11');
 }
-function variantInfo(c){
+function variantInfo(c,inferArea=true){
  const areas=OFFER_AREAS[c.subject]||[];
  const matchArea=s=>areas.find(a=>normalizeArea(a)===normalizeArea(s));
  const packageNote=c.name.match(/\s*(\[(?:본교재|교재)\s*\+\s*해설지\])$/u);
@@ -506,16 +506,20 @@ function variantInfo(c){
   return '';
  });
  if(tagged!==name)name=tagged;
- for(const v of [...areas].sort((a,b)=>b.length-a.length)){
-  if(area&&normalizeArea(area)!==normalizeArea(v))continue;
-  if(name.endsWith(' '+v)){area=v;name=name.slice(0,-v.length);break;}
-  if(!name.startsWith(v+'의 ')&&!name.startsWith(v+' '))continue;
-  area=v;
-  name=name.slice(v.length).replace(/^의\s+/,'');
+ const separator=/[\s·_:/–—-]/u;
+ for(const value of [...areas].sort((a,b)=>b.length-a.length)){
+  if(area&&normalizeArea(area)!==normalizeArea(value))continue;
+  const suffixAt=name.length-value.length;
+  if(suffixAt>0&&name.endsWith(value)&&separator.test(name[suffixAt-1])){
+   area=value;name=name.slice(0,suffixAt);break;
+  }
+  if(!name.startsWith(value+'의 ')&&!(name.startsWith(value)&&separator.test(name[value.length]||'')))continue;
+  area=value;
+  name=name.slice(value.length).replace(/^의(?=\s)/u,'').replace(/^[\s·_:/–—-]+/u,'');
   break;
  }
- if(!area&&c.areas.length===1)area=matchArea(c.areas[0])||'';
- const title=name.replace(/\s+/g,' ').trim().replace(/[-·: ]+$/,'');
+ if(inferArea&&!area&&c.areas.length===1)area=matchArea(c.areas[0])||'';
+ const title=name.replace(/\s+/g,' ').trim().replace(/[\s·_:/–—-]+$/u,'');
  return {name:title?[title,packageNote?.[1]].filter(Boolean).join(' '):c.name,area};
 }
 function offersFor(item){
@@ -583,10 +587,10 @@ function joinOffers(records){
   selected:records.some(c=>c.selected),months:uniqueMonths(records.flatMap(c=>c.months))
  };
  if(!course||!book)return common;
- const scope=variantInfo(book).area;
+ const scope=course.areas.length<2?variantInfo(book,false).area:'';
  return {
   ...common,areas:course.areas.length?course.areas:book.areas,
-  offerArea:course.offerArea||variantInfo(course).area||scope,
+  offerArea:variantInfo(course,false).area||scope,
   bookScheduled:book.status==='scheduled',bookReleaseMonth:book.releaseMonth,
  };
 }
@@ -659,8 +663,8 @@ function popularity(c){
 }
 
 function offerTitle(c){
- const {name,area}=variantInfo(c);
- return area&&(c.offerArea||name!==c.name)?name+' · '+area:c.name;
+ const {name,area}=variantInfo(c,false);
+ return area?name+' · '+area:c.name;
 }
 
 function selectionBox(c,context='catalog'){
