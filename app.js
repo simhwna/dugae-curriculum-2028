@@ -191,13 +191,15 @@ function advancedFilters(){
  </div>`;
 }
 function rail(){
- const items=sorted(subjectScope(selected()));
- return `<aside class="selection-rail" aria-label="선택한 교재">
-  <section class="panel"><div class="panel-head between"><h2>${ui.subject==='all'?'선택한 교재':'선택한 '+subjectName(ui.subject)+' 교재'} <span class="selection-count">${items.length}</span></h2>
+ const selectedItems=selected();
+ const items=sorted(subjectScope(selectedItems));
+ return `<aside class="selection-rail" aria-label="선택한 교재와 전체 비용">
+  <div class="panel"><section><div class="panel-head between"><h2>${ui.subject==='all'?'선택한 교재':'선택한 '+subjectName(ui.subject)+' 교재'} <span class="selection-count">${items.length}</span></h2>
   <button class="text-btn" data-action="navigate" data-route="plan" data-all-subjects="true">전체 계획</button></div>
   ${items.length?`<div class="rail-list">${items.map(c=>`<div class="rail-item" data-subject-color="${c.subject}">
   <div class="rail-item-top">${selectionBox(c,'rail')}<div class="rail-title-block"><button class="rail-name" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></div></div>
-  <div class="rail-item-meta small muted">${esc(c.teacher)}</div></div>`).join('')}</div>`:'<p class="rail-empty">교재를 선택하면 여기에 표시됩니다.</p>'}${items.length||state.passes.length?costSummary(items,'rail'):''}</section>
+  <div class="rail-item-meta small muted">${esc(c.teacher)}</div></div>`).join('')}</div>`:'<p class="rail-empty">교재를 선택하면 여기에 표시됩니다.</p>'}</section>
+  ${costSummary(selectedItems,'rail')}</div>
  </aside>`;
 }
 function emptyBlock(title,description,button,cls=''){return `<div class="empty ${cls}"><div class="empty-icon">${icon('book')}</div><h3>${title}</h3><p>${description}</p>${button||''}</div>`;}

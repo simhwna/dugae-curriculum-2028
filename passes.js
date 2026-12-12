@@ -84,16 +84,46 @@ function itemCosts(item,applyPasses=true){
  return {tuition,books};
 }
 
+function costChart(subjectAmounts,passTotal,sum,totalText){
+ const slices=SUBJECTS.map(({id,name})=>({name,amount:subjectAmounts[id],color:'var(--subject-'+id+')'}));
+ if(passTotal.known||passTotal.unknown)slices.push({name:'수강 패스',amount:passTotal.min,color:'var(--chart-pass)'});
+ let start=0;
+ const stops=slices.filter(slice=>slice.amount>0).map(({color,amount})=>{
+  const end=start+amount;
+  const stop=`${color} ${start/sum.min*100}% ${end/sum.min*100}%`;
+  start=end;
+  return stop;
+ });
+ const background=stops.length?`conic-gradient(${stops.join(',')})`:'var(--line)';
+ const formatter=new Intl.NumberFormat('ko-KR',{style:'percent',maximumFractionDigits:1});
+ const legend=slices.map(({name,amount,color})=>{
+  const percent=sum.min?formatter.format(amount/sum.min):'–';
+  return `<li><span class="cost-chart-dot" style="--slice:${color}"></span><span>${name}</span><span>${percent}</span></li>`;
+ }).join('');
+ return `<figure class="rail-cost-section cost-chart">
+  <figcaption>과목별 비용 비율</figcaption>
+  <div class="cost-donut" aria-hidden="true" style="--slices:${background}"><span>총 비용<strong>${totalText}</strong></span></div>
+  <ul class="cost-chart-legend">${legend}</ul>
+  ${sum.max>sum.min?'<p>확인된 최저가 기준</p>':sum.unknown?'<p>확인된 가격 기준</p>':''}
+ </figure>`;
+}
+
 function costSummary(items,style='plan'){
  const tuition={min:0,max:0,known:0,unknown:0};
  const books={min:0,max:0,known:0,unknown:0};
+ const subjectAmounts=Object.fromEntries(SUBJECTS.map(subject=>[subject.id,0]));
  let unpriced=0;
  for(const item of items){
   const costs=itemCosts(item);
   if(costs.tuition?.unknown||costs.books.unknown)unpriced++;
   for(const [total,part] of [[tuition,costs.tuition],[books,costs.books]]){
    if(!part)continue;
-   if(part.min!==undefined){total.min+=part.min;total.max+=part.max;total.known++;}
+   if(part.min!==undefined){
+    total.min+=part.min;
+    total.max+=part.max;
+    total.known++;
+    subjectAmounts[item.subject]+=part.min;
+   }
    if(part.unknown)total.unknown++;
   }
  }
@@ -112,10 +142,15 @@ function costSummary(items,style='plan'){
   const cost=state.passCosts[pass.id];
   return `<div><span>${esc(pass.label)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,style)}</span></div>`;
  }).join('');
- return `<div class="cost-summary ${style==='rail'?'rail-cost':'plan-cost panel'}">
-  <dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>
-  ${rows?`<div class="pass-cost-breakdown">${rows}</div>`:''}
-  ${sum.unknown?`<p>가격 미정 ${sum.unknown}개</p>`:''}
+ const stats=`<dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>`;
+ const unknown=sum.unknown?`<p>가격 미정 ${sum.unknown}개</p>`:'';
+ if(style==='rail'){
+  return `<section class="rail-cost-section"><h2>선택한 패스</h2>${rows?`<div class="pass-cost-breakdown">${rows}</div>`:'<p>선택한 패스 없음</p>'}</section>
+   <section class="rail-cost-section cost-summary"><h2>전체 비용</h2>${stats}${unknown}</section>
+   ${costChart(subjectAmounts,passTotal,sum,price(sum))}`;
+ }
+ return `<div class="cost-summary plan-cost panel">${stats}
+  ${rows?`<div class="pass-cost-breakdown">${rows}</div>`:''}${unknown}
  </div>`;
 }
 

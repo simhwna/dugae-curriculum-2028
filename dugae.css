@@ -4,13 +4,15 @@
   --line:#e7e4e0; --strong-line:#c2bbb3; --accent:#c76624; --accent-ink:#9e4813;
   --accent-soft:#fcebdd; --green:#417b65; --green-soft:#edf5ee; --r:8px;
   --sidebar:206px; --icon:#514e4a; font-synthesis:none; color-scheme:light;
+  --subject-ko:#9a6b1e; --subject-ma:#417b65; --subject-en:#b74440;
+  --subject-so:#805b96; --subject-sc:#327a96; --chart-pass:#77736e;
 }
 [data-subject-color] { --subject:#544f49; --subject-soft:#f3f1ee; }
-[data-subject-color="ko"] { --subject:#9a6b1e; --subject-soft:#fcf3da; }
-[data-subject-color="ma"] { --subject:#417b65; --subject-soft:#edf5ef; }
-[data-subject-color="en"] { --subject:#b74440; --subject-soft:#fbeeed; }
-[data-subject-color="so"] { --subject:#805b96; --subject-soft:#f2eaf8; }
-[data-subject-color="sc"] { --subject:#327a96; --subject-soft:#eaf4f8; }
+[data-subject-color="ko"] { --subject:var(--subject-ko); --subject-soft:#fcf3da; }
+[data-subject-color="ma"] { --subject:var(--subject-ma); --subject-soft:#edf5ef; }
+[data-subject-color="en"] { --subject:var(--subject-en); --subject-soft:#fbeeed; }
+[data-subject-color="so"] { --subject:var(--subject-so); --subject-soft:#f2eaf8; }
+[data-subject-color="sc"] { --subject:var(--subject-sc); --subject-soft:#eaf4f8; }
 svg { color:var(--icon); }
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible { outline-width:2px; }
 .btn.primary { color:#29221c; background:#f5c6a2; border-color:#e8b890; }
@@ -110,7 +112,56 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .cost-summary dd { margin:0; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:630; }
 .cost-summary .cost-estimate { color:var(--accent-ink); }
 .cost-summary p { margin:5px 0 0; color:var(--muted); font-size:13px; text-align:right; }
-.rail-cost { border-top:1px solid var(--line); }
+.selection-rail { display:grid; grid-template-columns:minmax(0,1fr); }
+.rail-cost-section { margin:0; padding:13px 16px; border-top:1px solid var(--line); }
+.rail-cost-section h2,.cost-chart figcaption { margin:0 0 8px; font-size:16px; font-weight:670; }
+.rail-cost-section p { color:var(--muted); font-size:13px; }
+.rail-cost-section .cost-estimate { flex-wrap:wrap; }
+.rail-cost-section .pass-cost-breakdown { margin:0; padding:0; border:0; font-size:14px; }
+.rail-cost-section .pass-cost-breakdown > div { align-items:center; }
+.rail-cost-section .pass-cost-breakdown > div > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.cost-donut {
+ display:grid;
+ place-items:center;
+ width:min(100%,168px);
+ aspect-ratio:1;
+ margin:10px auto 14px;
+ border-radius:50%;
+ background:var(--slices);
+}
+.cost-donut > span {
+ display:grid;
+ align-content:center;
+ width:75%;
+ height:75%;
+ padding:6px;
+ border-radius:50%;
+ background:var(--surface);
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.35;
+ text-align:center;
+}
+.cost-donut strong {
+ display:block;
+ color:var(--ink);
+ font-size:14px;
+ font-variant-numeric:tabular-nums;
+ overflow-wrap:anywhere;
+}
+.cost-chart-legend {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:5px 12px;
+ margin:0;
+ padding:0;
+ list-style:none;
+ font-size:12px;
+}
+.cost-chart-legend li { display:grid; grid-template-columns:8px minmax(0,1fr) auto; align-items:center; gap:5px; }
+.cost-chart-legend li > :last-child { font-variant-numeric:tabular-nums; }
+.cost-chart-dot { width:8px; height:8px; border-radius:50%; background:var(--slice); }
+.cost-chart p { margin:7px 0 0; text-align:right; }
 .plan-cost { margin-bottom:16px; }
 .plan-cost dl { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px 20px; }
 .plan-cost dl > div { flex-wrap:wrap; }

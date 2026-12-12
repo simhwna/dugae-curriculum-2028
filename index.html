@@ -81,13 +81,15 @@ dialog .toast{position:static;transform:none;align-self:stretch;width:auto;max-w
   --line:#e7e4e0; --strong-line:#c2bbb3; --accent:#c76624; --accent-ink:#9e4813;
   --accent-soft:#fcebdd; --green:#417b65; --green-soft:#edf5ee; --r:8px;
   --sidebar:206px; --icon:#514e4a; font-synthesis:none; color-scheme:light;
+  --subject-ko:#9a6b1e; --subject-ma:#417b65; --subject-en:#b74440;
+  --subject-so:#805b96; --subject-sc:#327a96; --chart-pass:#77736e;
 }
 [data-subject-color] { --subject:#544f49; --subject-soft:#f3f1ee; }
-[data-subject-color="ko"] { --subject:#9a6b1e; --subject-soft:#fcf3da; }
-[data-subject-color="ma"] { --subject:#417b65; --subject-soft:#edf5ef; }
-[data-subject-color="en"] { --subject:#b74440; --subject-soft:#fbeeed; }
-[data-subject-color="so"] { --subject:#805b96; --subject-soft:#f2eaf8; }
-[data-subject-color="sc"] { --subject:#327a96; --subject-soft:#eaf4f8; }
+[data-subject-color="ko"] { --subject:var(--subject-ko); --subject-soft:#fcf3da; }
+[data-subject-color="ma"] { --subject:var(--subject-ma); --subject-soft:#edf5ef; }
+[data-subject-color="en"] { --subject:var(--subject-en); --subject-soft:#fbeeed; }
+[data-subject-color="so"] { --subject:var(--subject-so); --subject-soft:#f2eaf8; }
+[data-subject-color="sc"] { --subject:var(--subject-sc); --subject-soft:#eaf4f8; }
 svg { color:var(--icon); }
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible { outline-width:2px; }
 .btn.primary { color:#29221c; background:#f5c6a2; border-color:#e8b890; }
@@ -187,7 +189,56 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .cost-summary dd { margin:0; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:630; }
 .cost-summary .cost-estimate { color:var(--accent-ink); }
 .cost-summary p { margin:5px 0 0; color:var(--muted); font-size:13px; text-align:right; }
-.rail-cost { border-top:1px solid var(--line); }
+.selection-rail { display:grid; grid-template-columns:minmax(0,1fr); }
+.rail-cost-section { margin:0; padding:13px 16px; border-top:1px solid var(--line); }
+.rail-cost-section h2,.cost-chart figcaption { margin:0 0 8px; font-size:16px; font-weight:670; }
+.rail-cost-section p { color:var(--muted); font-size:13px; }
+.rail-cost-section .cost-estimate { flex-wrap:wrap; }
+.rail-cost-section .pass-cost-breakdown { margin:0; padding:0; border:0; font-size:14px; }
+.rail-cost-section .pass-cost-breakdown > div { align-items:center; }
+.rail-cost-section .pass-cost-breakdown > div > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.cost-donut {
+ display:grid;
+ place-items:center;
+ width:min(100%,168px);
+ aspect-ratio:1;
+ margin:10px auto 14px;
+ border-radius:50%;
+ background:var(--slices);
+}
+.cost-donut > span {
+ display:grid;
+ align-content:center;
+ width:75%;
+ height:75%;
+ padding:6px;
+ border-radius:50%;
+ background:var(--surface);
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.35;
+ text-align:center;
+}
+.cost-donut strong {
+ display:block;
+ color:var(--ink);
+ font-size:14px;
+ font-variant-numeric:tabular-nums;
+ overflow-wrap:anywhere;
+}
+.cost-chart-legend {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:5px 12px;
+ margin:0;
+ padding:0;
+ list-style:none;
+ font-size:12px;
+}
+.cost-chart-legend li { display:grid; grid-template-columns:8px minmax(0,1fr) auto; align-items:center; gap:5px; }
+.cost-chart-legend li > :last-child { font-variant-numeric:tabular-nums; }
+.cost-chart-dot { width:8px; height:8px; border-radius:50%; background:var(--slice); }
+.cost-chart p { margin:7px 0 0; text-align:right; }
 .plan-cost { margin-bottom:16px; }
 .plan-cost dl { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px 20px; }
 .plan-cost dl > div { flex-wrap:wrap; }
@@ -899,16 +950,46 @@ function itemCosts(item,applyPasses=true){
  return {tuition,books};
 }
 
+function costChart(subjectAmounts,passTotal,sum,totalText){
+ const slices=SUBJECTS.map(({id,name})=>({name,amount:subjectAmounts[id],color:'var(--subject-'+id+')'}));
+ if(passTotal.known||passTotal.unknown)slices.push({name:'수강 패스',amount:passTotal.min,color:'var(--chart-pass)'});
+ let start=0;
+ const stops=slices.filter(slice=>slice.amount>0).map(({color,amount})=>{
+  const end=start+amount;
+  const stop=`${color} ${start/sum.min*100}% ${end/sum.min*100}%`;
+  start=end;
+  return stop;
+ });
+ const background=stops.length?`conic-gradient(${stops.join(',')})`:'var(--line)';
+ const formatter=new Intl.NumberFormat('ko-KR',{style:'percent',maximumFractionDigits:1});
+ const legend=slices.map(({name,amount,color})=>{
+  const percent=sum.min?formatter.format(amount/sum.min):'–';
+  return `<li><span class="cost-chart-dot" style="--slice:${color}"></span><span>${name}</span><span>${percent}</span></li>`;
+ }).join('');
+ return `<figure class="rail-cost-section cost-chart">
+  <figcaption>과목별 비용 비율</figcaption>
+  <div class="cost-donut" aria-hidden="true" style="--slices:${background}"><span>총 비용<strong>${totalText}</strong></span></div>
+  <ul class="cost-chart-legend">${legend}</ul>
+  ${sum.max>sum.min?'<p>확인된 최저가 기준</p>':sum.unknown?'<p>확인된 가격 기준</p>':''}
+ </figure>`;
+}
+
 function costSummary(items,style='plan'){
  const tuition={min:0,max:0,known:0,unknown:0};
  const books={min:0,max:0,known:0,unknown:0};
+ const subjectAmounts=Object.fromEntries(SUBJECTS.map(subject=>[subject.id,0]));
  let unpriced=0;
  for(const item of items){
   const costs=itemCosts(item);
   if(costs.tuition?.unknown||costs.books.unknown)unpriced++;
   for(const [total,part] of [[tuition,costs.tuition],[books,costs.books]]){
    if(!part)continue;
-   if(part.min!==undefined){total.min+=part.min;total.max+=part.max;total.known++;}
+   if(part.min!==undefined){
+    total.min+=part.min;
+    total.max+=part.max;
+    total.known++;
+    subjectAmounts[item.subject]+=part.min;
+   }
    if(part.unknown)total.unknown++;
   }
  }
@@ -927,10 +1008,15 @@ function costSummary(items,style='plan'){
   const cost=state.passCosts[pass.id];
   return `<div><span>${esc(pass.label)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,style)}</span></div>`;
  }).join('');
- return `<div class="cost-summary ${style==='rail'?'rail-cost':'plan-cost panel'}">
-  <dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>
-  ${rows?`<div class="pass-cost-breakdown">${rows}</div>`:''}
-  ${sum.unknown?`<p>가격 미정 ${sum.unknown}개</p>`:''}
+ const stats=`<dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>`;
+ const unknown=sum.unknown?`<p>가격 미정 ${sum.unknown}개</p>`:'';
+ if(style==='rail'){
+  return `<section class="rail-cost-section"><h2>선택한 패스</h2>${rows?`<div class="pass-cost-breakdown">${rows}</div>`:'<p>선택한 패스 없음</p>'}</section>
+   <section class="rail-cost-section cost-summary"><h2>전체 비용</h2>${stats}${unknown}</section>
+   ${costChart(subjectAmounts,passTotal,sum,price(sum))}`;
+ }
+ return `<div class="cost-summary plan-cost panel">${stats}
+  ${rows?`<div class="pass-cost-breakdown">${rows}</div>`:''}${unknown}
  </div>`;
 }
 
@@ -1193,13 +1279,15 @@ function advancedFilters(){
  </div>`;
 }
 function rail(){
- const items=sorted(subjectScope(selected()));
- return `<aside class="selection-rail" aria-label="선택한 교재">
-  <section class="panel"><div class="panel-head between"><h2>${ui.subject==='all'?'선택한 교재':'선택한 '+subjectName(ui.subject)+' 교재'} <span class="selection-count">${items.length}</span></h2>
+ const selectedItems=selected();
+ const items=sorted(subjectScope(selectedItems));
+ return `<aside class="selection-rail" aria-label="선택한 교재와 전체 비용">
+  <div class="panel"><section><div class="panel-head between"><h2>${ui.subject==='all'?'선택한 교재':'선택한 '+subjectName(ui.subject)+' 교재'} <span class="selection-count">${items.length}</span></h2>
   <button class="text-btn" data-action="navigate" data-route="plan" data-all-subjects="true">전체 계획</button></div>
   ${items.length?`<div class="rail-list">${items.map(c=>`<div class="rail-item" data-subject-color="${c.subject}">
   <div class="rail-item-top">${selectionBox(c,'rail')}<div class="rail-title-block"><button class="rail-name" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></div></div>
-  <div class="rail-item-meta small muted">${esc(c.teacher)}</div></div>`).join('')}</div>`:'<p class="rail-empty">교재를 선택하면 여기에 표시됩니다.</p>'}${items.length||state.passes.length?costSummary(items,'rail'):''}</section>
+  <div class="rail-item-meta small muted">${esc(c.teacher)}</div></div>`).join('')}</div>`:'<p class="rail-empty">교재를 선택하면 여기에 표시됩니다.</p>'}</section>
+  ${costSummary(selectedItems,'rail')}</div>
  </aside>`;
 }
 function emptyBlock(title,description,button,cls=''){return `<div class="empty ${cls}"><div class="empty-icon">${icon('book')}</div><h3>${title}</h3><p>${description}</p>${button||''}</div>`;}
