@@ -1,0 +1,556 @@
+{
+  "id": "2026-12-13-zz-linked-books-and-series",
+  "date": "2026-12-13",
+  "coverage": [
+    {
+      "source": "ebs",
+      "scope": "2028 수능특강·수능완성 연계 교재 5과목 계획",
+      "state": "partial",
+      "url": "https://book.ebs.co.kr/roadmap/high",
+      "note": "2028 수능특강 1월 말 발행 예고 및 새 수능완성 예고를 확인. 2027년 고교 교재 로드맵 두 시리즈가 전 영역에 해당. 권별 상품·가격·수능완성 출간일은 미공개. 한국사는 제외."
+    },
+    {
+      "source": "sangsang",
+      "scope": "2028 연간패스 이매진 1~8호",
+      "state": "partial",
+      "url": "https://imaginecne.com/goods/goods_view?no=14",
+      "note": "3월부터 10월까지의 공식 교재 호수별 일정을 확인. 월간 연계 교재를 EBS 및 N제/주간지 양쪽에서 제공. 모의고사는 제외."
+    },
+    {
+      "source": "etoos",
+      "scope": "공통수학 꼭잡공 개별 강좌 및 주교재",
+      "state": "partial",
+      "url": "https://www12.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71657",
+      "note": "공식 고1 공통수학 적용 범위와 2028 강좌·교재 가격 확인."
+    }
+  ],
+  "items": [
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-teukgang:ko",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "수능특강",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=4&pageNo=16&postId=30005491755&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "EBS",
+      "areas": [
+        "독서",
+        "문학",
+        "화법과 작문",
+        "언어"
+      ],
+      "filterAreas": [
+        "독서와 작문",
+        "문학",
+        "화법과 언어"
+      ],
+      "releaseOn": "2027-01",
+      "hasLectures": true,
+      "price": "강좌 무료 / 교재 가격 미정",
+      "evidenceNote": "2028 대비 공식 연계 교재 시리즈. 2027년 1월 말 발행 예고 및 무료 EBSi 강의 안내. 개별 권 명칭과 가격 미공개."
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-wanseong:ko",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "수능완성",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=10&pageNo=2&postId=30005668584&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "EBS",
+      "areas": [
+        "독서",
+        "문학",
+        "화법과 작문",
+        "언어"
+      ],
+      "filterAreas": [
+        "독서와 작문",
+        "문학",
+        "화법과 언어"
+      ],
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 대비 공식 출간 예고와 2027년 전 영역 시리즈 로드맵 확인. 개별 권, 가격과 발행일 미공개."
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-teukgang:ma",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "수능특강",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=4&pageNo=16&postId=30005491755&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "개념/기초",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "filterAreas": [
+        "대수",
+        "미적분1",
+        "확률과 통계"
+      ],
+      "releaseOn": "2027-01",
+      "hasLectures": true,
+      "price": "강좌 무료 / 교재 가격 미정",
+      "evidenceNote": "2028 대비 공식 연계 교재 시리즈. 2027년 1월 말 발행 예고 및 무료 EBSi 강의 안내. 개별 권 명칭과 가격 미공개."
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-wanseong:ma",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "수능완성",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=10&pageNo=2&postId=30005668584&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "filterAreas": [
+        "대수",
+        "미적분1",
+        "확률과 통계"
+      ],
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 대비 공식 출간 예고와 2027년 전 영역 시리즈 로드맵 확인. 개별 권, 가격과 발행일 미공개."
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-teukgang:en",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "수능특강",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=4&pageNo=16&postId=30005491755&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "EBS",
+      "areas": [
+        "듣기",
+        "독해",
+        "어휘"
+      ],
+      "filterAreas": [
+        "듣기",
+        "독해",
+        "어휘"
+      ],
+      "releaseOn": "2027-01",
+      "hasLectures": true,
+      "price": "강좌 무료 / 교재 가격 미정",
+      "evidenceNote": "2028 대비 공식 연계 교재 시리즈. 2027년 1월 말 발행 예고 및 무료 EBSi 강의 안내. 개별 권 명칭과 가격 미공개."
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-wanseong:en",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "수능완성",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=10&pageNo=2&postId=30005668584&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "EBS",
+      "areas": [
+        "듣기",
+        "독해",
+        "어휘"
+      ],
+      "filterAreas": [
+        "듣기",
+        "독해",
+        "어휘"
+      ],
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 대비 공식 출간 예고와 2027년 전 영역 시리즈 로드맵 확인. 개별 권, 가격과 발행일 미공개."
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-teukgang:so",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "수능특강",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=4&pageNo=16&postId=30005491755&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "개념/기초",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "filterAreas": [
+        "윤리",
+        "지리",
+        "경제",
+        "법/사회"
+      ],
+      "releaseOn": "2027-01",
+      "hasLectures": true,
+      "price": "강좌 무료 / 교재 가격 미정",
+      "evidenceNote": "2028 대비 공식 연계 교재 시리즈. 2027년 1월 말 발행 예고 및 무료 EBSi 강의 안내. 개별 권 명칭과 가격 미공개."
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-wanseong:so",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "수능완성",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=10&pageNo=2&postId=30005668584&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "N제",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "filterAreas": [
+        "윤리",
+        "지리",
+        "경제",
+        "법/사회"
+      ],
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 대비 공식 출간 예고와 2027년 전 영역 시리즈 로드맵 확인. 개별 권, 가격과 발행일 미공개."
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-teukgang:sc",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "수능특강",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=4&pageNo=16&postId=30005491755&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "개념/기초",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "filterAreas": [
+        "물리",
+        "화학",
+        "생명과학",
+        "지구과학"
+      ],
+      "releaseOn": "2027-01",
+      "hasLectures": true,
+      "price": "강좌 무료 / 교재 가격 미정",
+      "evidenceNote": "2028 대비 공식 연계 교재 시리즈. 2027년 1월 말 발행 예고 및 무료 EBSi 강의 안내. 개별 권 명칭과 가격 미공개."
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-wanseong:sc",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "수능완성",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=10&pageNo=2&postId=30005668584&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "filterAreas": [
+        "물리",
+        "화학",
+        "생명과학",
+        "지구과학"
+      ],
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 대비 공식 출간 예고와 2027년 전 영역 시리즈 로드맵 확인. 개별 권, 가격과 발행일 미공개."
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "teacher": "상상국어평가연구소",
+      "evidenceUrl": "https://imaginecne.com/goods/goods_view?no=14",
+      "category": "EBS",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ],
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "coveredPasses": [
+        "sangsang"
+      ],
+      "sourceKey": "annual-pass:imagine-ebs",
+      "name": "이매진",
+      "status": "listed",
+      "hideFromBrowse": true,
+      "price": "개별 가격 미정",
+      "evidenceNote": "기존 전체 묶음과 계획을 보존하고 탐색에서는 아래 개별 호수로 제공."
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "teacher": "상상국어평가연구소",
+      "evidenceUrl": "https://imaginecne.com/goods/goods_view?no=14",
+      "category": "EBS",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ],
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "coveredPasses": [
+        "sangsang"
+      ],
+      "sourceKey": "pass:2028:imagine:1",
+      "name": "이매진 1호",
+      "status": "scheduled",
+      "releaseOn": "2027-03",
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 상상 PASS 공식 연간 일정에 안내된 개별 호수. 연간 패스 구성품으로 단권 판매가는 미확인."
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "teacher": "상상국어평가연구소",
+      "evidenceUrl": "https://imaginecne.com/goods/goods_view?no=14",
+      "category": "EBS",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ],
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "coveredPasses": [
+        "sangsang"
+      ],
+      "sourceKey": "pass:2028:imagine:2",
+      "name": "이매진 2호",
+      "status": "scheduled",
+      "releaseOn": "2027-04",
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 상상 PASS 공식 연간 일정에 안내된 개별 호수. 연간 패스 구성품으로 단권 판매가는 미확인."
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "teacher": "상상국어평가연구소",
+      "evidenceUrl": "https://imaginecne.com/goods/goods_view?no=14",
+      "category": "EBS",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ],
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "coveredPasses": [
+        "sangsang"
+      ],
+      "sourceKey": "pass:2028:imagine:3",
+      "name": "이매진 3호",
+      "status": "scheduled",
+      "releaseOn": "2027-05",
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 상상 PASS 공식 연간 일정에 안내된 개별 호수. 연간 패스 구성품으로 단권 판매가는 미확인."
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "teacher": "상상국어평가연구소",
+      "evidenceUrl": "https://imaginecne.com/goods/goods_view?no=14",
+      "category": "EBS",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ],
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "coveredPasses": [
+        "sangsang"
+      ],
+      "sourceKey": "pass:2028:imagine:4",
+      "name": "이매진 4호",
+      "status": "scheduled",
+      "releaseOn": "2027-06",
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 상상 PASS 공식 연간 일정에 안내된 개별 호수. 연간 패스 구성품으로 단권 판매가는 미확인."
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "teacher": "상상국어평가연구소",
+      "evidenceUrl": "https://imaginecne.com/goods/goods_view?no=14",
+      "category": "EBS",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ],
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "coveredPasses": [
+        "sangsang"
+      ],
+      "sourceKey": "pass:2028:imagine:5",
+      "name": "이매진 5호",
+      "status": "scheduled",
+      "releaseOn": "2027-07",
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 상상 PASS 공식 연간 일정에 안내된 개별 호수. 연간 패스 구성품으로 단권 판매가는 미확인."
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "teacher": "상상국어평가연구소",
+      "evidenceUrl": "https://imaginecne.com/goods/goods_view?no=14",
+      "category": "EBS",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ],
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "coveredPasses": [
+        "sangsang"
+      ],
+      "sourceKey": "pass:2028:imagine:6",
+      "name": "이매진 6호",
+      "status": "scheduled",
+      "releaseOn": "2027-08",
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 상상 PASS 공식 연간 일정에 안내된 개별 호수. 연간 패스 구성품으로 단권 판매가는 미확인."
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "teacher": "상상국어평가연구소",
+      "evidenceUrl": "https://imaginecne.com/goods/goods_view?no=14",
+      "category": "EBS",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ],
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "coveredPasses": [
+        "sangsang"
+      ],
+      "sourceKey": "pass:2028:imagine:7",
+      "name": "이매진 7호",
+      "status": "scheduled",
+      "releaseOn": "2027-09",
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 상상 PASS 공식 연간 일정에 안내된 개별 호수. 연간 패스 구성품으로 단권 판매가는 미확인."
+    },
+    {
+      "source": "sangsang",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "teacher": "상상국어평가연구소",
+      "evidenceUrl": "https://imaginecne.com/goods/goods_view?no=14",
+      "category": "EBS",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ],
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "coveredPasses": [
+        "sangsang"
+      ],
+      "sourceKey": "pass:2028:imagine:8",
+      "name": "이매진 8호",
+      "status": "scheduled",
+      "releaseOn": "2027-10",
+      "price": "개별 가격 미정",
+      "evidenceNote": "2028 상상 PASS 공식 연간 일정에 안내된 개별 호수. 연간 패스 구성품으로 단권 판매가는 미확인."
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "name": "꼭잡공",
+      "teacher": "최하나",
+      "status": "listed",
+      "category": "개념/기초",
+      "areas": [
+        "공통수학"
+      ],
+      "filterAreas": [
+        "공통수학"
+      ],
+      "sourceKey": "최하나:NEW 2028 꼭잡공 - 수능까지 꼭 잡는 공통수학",
+      "kind": "course",
+      "evidenceUrl": "https://www12.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71657",
+      "price": "강좌 64,000원 / 교재 26,000원",
+      "lessonCount": 16,
+      "evidenceNote": "고1 공통수학 중 수능에 필요한 범위. 공식 강좌의 수강료와 주교재 가격 확인."
+    },
+    {
+      "source": "etoos",
+      "academicYear": 2028,
+      "subject": "ma",
+      "name": "꼭잡공",
+      "teacher": "최하나",
+      "status": "listed",
+      "category": "개념/기초",
+      "areas": [
+        "공통수학"
+      ],
+      "filterAreas": [
+        "공통수학"
+      ],
+      "sourceKey": "B35073",
+      "kind": "book",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35073",
+      "price": "교재 26,000원",
+      "evidenceNote": "이투스 공식 2028 꼭잡공 본교재. 고1 공통수학을 16강 분량으로 정리."
+    }
+  ]
+}

@@ -11,14 +11,14 @@ CATEGORIES = {
 }
 FILTER_AREAS = {
     "ko": ["독서와 작문", "문학", "화법과 언어"],
-    "ma": ["대수", "미적분1", "확률과 통계"],
+    "ma": ["대수", "미적분1", "확률과 통계", "공통수학", "중학수학"],
     "en": ["듣기", "독해", "어휘"],
     "so": ["윤리", "지리", "경제", "법/사회"],
     "sc": ["물리", "화학", "생명과학", "지구과학"],
 }
 AREA_PATTERNS = {
     "ko": [r"독서|비문학|작문|독해", r"문학|시가|소설|운문|산문", r"화법|언어|언매|문법|어휘"],
-    "ma": [r"대수|공통\s*수학|수학\s*[1Ⅰ](?!\d)|지수|로그|삼각함수|수열",
+    "ma": [r"대수|수학\s*[1Ⅰ](?!\d)|지수|로그|삼각함수|수열",
            r"미적분\s*[1ⅠIl](?![1ⅠIl\d])|수학\s*[2Ⅱ](?!\d)|극한|미분|적분|연속",
            r"확률\s*과\s*통계|확통|경우의\s*수|확률분포|통계"],
     "en": [r"듣기|청해|LISTEN", r"독해|문법|어법|구문|해석|문장|GRAMMAR", r"어휘|단어|보카|VOCA|숙어|워드마스터"],
@@ -44,11 +44,20 @@ MOCK = re.compile(r"모의\s*고사|하프\s*모고|(?:^|[\s\[(/])실모(?:$|[\s
 ONE_OFF = re.compile(r"일회성|1회\s*완성|한\s*번에\s*끝내는\s*특강|단발|예시\s*문항.{0,18}(?:분석|해설)|수능\s*언박싱|수능\s*총평|무료\s*특강", re.I)
 
 
+
+MATH_PREP = {
+    "공통수학": re.compile(r"공통\s*수학\s*(?:[12ⅠⅡ]|I{1,2})?|고\s*1(?:\s*수학)?|꼭잡공", re.I),
+    "중학수학": re.compile(r"중학\s*(?:수학|도형)?|중등\s*수학|NOBAE\s*도형", re.I),
+}
+PASS_PRICE_NOTE = re.compile(r"(?:^|\s+[·/]\s+)(?:메가|대성|이투스)\s*패스\s*(?:포함|적용)(?=$|\s+[·/]\s+)")
+
 def category_for(item):
     subject = item.get("subject")
     name = item.get("name", "")
     original = item.get("category", "")
     info = f"{name} {original}"
+    if item.get("store") == "EBS" and subject in {"ma", "so", "sc"}:
+        return "N제" if re.search(r"수능\s*완성", name) else "개념/기초"
     if subject == "ko":
         if EBS.search(info):
             return "EBS"
@@ -81,6 +90,30 @@ def category_for(item):
     return original
 
 
+def categories_for(item, primary):
+    subject = item.get("subject")
+    allowed = CATEGORIES.get(subject, [])
+    labels = set(item.get("categories", []))
+    labels.add(primary)
+    if subject == "ko" and not item.get("lecture"):
+        name = item.get("name", "")
+        store = item.get("store", "")
+        if (
+            store == "상상" and re.search(r"이매진", name)
+            or store == "이감" and "프리뷰" not in name and re.search(r"월간\s*간쓸개", name)
+            or EBS.search(name) and PRACTICE.search(name)
+        ):
+            labels.update(("EBS", "N제/주간지"))
+    return [label for label in allowed if label in labels]
+
+
+def clean_catalog_price(price):
+    filtered = PASS_PRICE_NOTE.sub("", price)
+    if price == filtered:
+        return price
+    return re.sub(r"^\s*[·/]\s*", "", filtered).strip() or "개별 가격 미정"
+
+
 def normalized_title(title):
     cleaned = EXAM_YEAR.sub("", title)
     cleaned = re.sub(r"\[\s*\]|\(\s*\)", "", cleaned)
@@ -109,7 +142,20 @@ def filter_areas(item, category):
     subject = item.get("subject")
     options = FILTER_AREAS.get(subject, [])
     source = " ".join([item["name"], *item.get("areas", [])])
-    explicit = item.get("filterAreas")
+    explicit = item.get("filterAreas", [])
+    if subject == "ma":
+        if item.get("teacher") == "정승제":
+            if re.search(r"수능에\s*꼭\s*필요한", item["name"]):
+                return ["공통수학"]
+            if re.search(r"도형\s*특강", item["name"]):
+                return ["중학수학"]
+        prep = [area for area, pattern in MATH_PREP.items() if area in explicit or pattern.search(source)]
+        if prep:
+            core_source = " ".join(item.get("areas", []))
+            for pattern in MATH_PREP.values():
+                core_source = pattern.sub("", core_source)
+            core = [options[i] for i, pattern in enumerate(AREA_PATTERNS["ma"]) if re.search(pattern, core_source)]
+            return core + prep
     if explicit:
         return [area for area in options if area in explicit]
     matches = [i for i, regex in enumerate(AREA_PATTERNS.get(subject, [])) if re.search(regex, source, re.I)]
@@ -117,8 +163,8 @@ def filter_areas(item, category):
         return [options[i] for i in matches]
     if subject == "en":
         return {"듣기": ["듣기"], "단어": ["어휘"], "기출": options, "EBS": options}.get(category, ["독해"])
-    if subject == "ma" and re.search(r"공통수학", source):
-        return ["대수"]
+    if subject == "ma":
+        return [area for area in options if area not in MATH_PREP]
     if subject == "so" and re.search(r"통합사회\s*[1Ⅰ](?![2Ⅱ])", source):
         return ["윤리", "지리", "법/사회"]
     return options
@@ -171,6 +217,8 @@ def release_month(item, status):
 
 
 def present(item, academic_year, status):
+    if item.get("store") == "상상" and re.fullmatch(r"(?:월간\s*)?이매진(?:\s+EBS)?", normalized_title(item["name"])):
+        item = {**item, "name": "이매진", "lecture": False, "areas": ["독서", "문학"]}
     category = category_for(item)
     area = item.get("areas", [])
     name = item["name"]
@@ -181,6 +229,8 @@ def present(item, academic_year, status):
         "name": short_title(item["name"], item.get("subject")),
         "teacher": canonical_author(item["teacher"]),
         "category": category,
+        "categories": categories_for(item, category),
+        "price": clean_catalog_price(item.get("price", "")),
         "filterAreas": filter_areas(item, category),
         "catalogExcluded": exclusion(item, academic_year),
         "releaseMonth": release_month(item, status),

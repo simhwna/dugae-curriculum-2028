@@ -12,11 +12,16 @@ const VENDOR_ICONS={
  '이투스':'https://img.etoos.com/enp/front/main/icons/favicon.ico',
  '시대인재북스':'https://img.sdij.com/common/favicon.png',
  '시대인재C':'https://img.sdij.com/common/favicon.png',
+ '이감':'https://www.yigam.co.kr/favicon-152.png',
+ '바탕':'https://www.battant.net/img/common/favicon.ico',
+ '한수':'https://ihansu.co.kr/web/upload/favicon-8b4cc673ad9fe0e667c7d52b61b68549.ico',
+ '상상':'https://imaginecne.com/upload/conf/imaginecne3.ico',
+ 'EBS':'https://static.ebs.co.kr/www/favicon/favicon.ico',
  '시대인재 라이브':'https://www.sdijon.com/assets/images/shortcut-180.png'
 };
 const CATALOG_PAGE_SIZE=50;
 const FILTER_AREAS=CATALOG.filterAreas||{
- ko:['독서와 작문','문학','화법과 언어'],ma:['대수','미적분1','확률과 통계'],
+ ko:['독서와 작문','문학','화법과 언어'],ma:['대수','미적분1','확률과 통계','공통수학','중학수학'],
  en:['듣기','독해','어휘'],so:['윤리','지리','경제','법/사회'],sc:['물리','화학','생명과학','지구과학']
 };
 const PROVIDER_ORDER={
@@ -40,7 +45,7 @@ const PROVIDER_ORDER={
 };
 const OFFER_AREAS={
  ko:['화법·작문·언어','독서와 작문','화법과 언어','화법과 작문','언어와 매체','독서','비문학','문학','화법','작문','언어','문법','어휘'],
- ma:['대수','미적분Ⅰ','미적분I','미적분1','미적분l','확률과 통계','확통','공통수학1','공통수학2'],
+ ma:['대수','미적분Ⅰ','미적분I','미적분1','미적분l','확률과 통계','확통','공통수학1','공통수학2','공통수학','중학수학'],
  en:['듣기','영어 듣기','단어','어휘','문법','어법','독해','구문'],
  so:['통합사회Ⅰ','통합사회Ⅱ','통합사회1','통합사회2'],
  sc:['통합과학Ⅰ','통합과학Ⅱ','통합과학1','통합과학2']
@@ -58,8 +63,18 @@ function catalogCategory(c){
  const order=SUBJECT_CATEGORIES[c.subject];
  return order.includes(c.category)?c.category:c.subject==='en'?'독해':order[0];
 }
+function catalogCategories(c){
+ return unique([c.category,...(c.categories||[])]);
+}
 function displayAreas(c){
- return c.filterAreas?.length?c.filterAreas:FILTER_AREAS[c.subject];
+ const options=FILTER_AREAS[c.subject];
+ const explicit=(c.filterAreas?.length?c.filterAreas:c.id.startsWith('custom-')?c.areas:[]).filter(area=>options.includes(area));
+ if(explicit.length)return explicit;
+ return c.subject==='ma'?options.filter(area=>!['공통수학','중학수학'].includes(area)):options;
+}
+function cleanCatalogPrice(price){
+ const clean=price.replace(/(?:^|\s+[·/]\s+)(?:메가|대성|이투스)\s*패스\s*(?:포함|적용)(?=$|\s+[·/]\s+)/gu,'');
+ return clean===price?price:clean.replace(/^\s*[·/]\s*/u,'').trim()||'개별 가격 미정';
 }
 function isCourse(c){return c.hasLectures??c.lecture;}
 function plannedDate(date,month){
@@ -79,9 +94,9 @@ function releaseText(c){
  if(c.status==='scheduled'&&bookDate===plannedDate(c.releaseOn,c.releaseMonth))return main;
  return [main,bookDate?'교재 '+bookDate+' 출시 예정':'교재 미출시'].filter(Boolean).join(' · ');
 }
-function vendorMark(store){
+function vendorMark(store,announce=true){
  const source=Object.hasOwn(VENDOR_ICONS,store)?VENDOR_ICONS[store]:null;
- return source?`<img class="vendor-icon" src="${source}" alt="${esc(store)}" title="${esc(store)}" width="18" height="18" referrerpolicy="no-referrer">`:esc(store);
+ return source?`<img class="vendor-icon" src="${source}" alt="${announce?esc(store):''}" title="${esc(store)}" width="18" height="18" referrerpolicy="no-referrer">`:esc(store);
 }
 function normalizeArea(s){
  return s.normalize('NFKC').toLowerCase().replace(/\s+/g,'').replace(/^확통$/,'확률과통계')
@@ -177,6 +192,7 @@ function joinOffers(records){
  const price=addedBook?[lecturePrice,/^(?:교재|워크북)/u.test(bookPrice)?bookPrice:'교재 '+bookPrice].filter(Boolean).join(' / '):primary.price;
  const common={
   ...primary,price,sourceIds:unique(records.flatMap(c=>c.sourceIds||[c.id])),
+  categories:unique(records.flatMap(catalogCategories)),
   priceLinks:unique(records.flatMap(c=>c.priceLinks||[])),
   coveredPasses:unique(records.flatMap(c=>c.coveredPasses||[])),
   otUrl:records.find(c=>c.otUrl)?.otUrl,
@@ -229,9 +245,11 @@ const catalogItems=catalogOffers();
 const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
 
 function catalogVariant(course){
- const numbered=course.name.match(/\s*((?:시즌|시리즈|시기|권|편|STEP|PART)\s*\d+|\d+\s*(?:편|권)|[①-⑳]|[상중하]\s*권)$/iu);
- const variant=variantInfo(numbered?{...course,name:course.name.slice(0,numbered.index).trim()}:course);
- const edition=numbered?.[1]||'';
+ const initial=variantInfo(course);
+ const numbered=initial.name.match(/(?:\s+|(?=[①-⑳]))((?:시즌|시리즈|시기|권|편|STEP|PART|Vol\.?)\s*\d+(?:\s+\d+\s*호)?|\d{1,2}\s*(?:호|편|권)|[①-⑳]|[상중하]\s*권|프리뷰|Preview|\d{1,2})$/iu);
+ const variant=numbered?variantInfo({...course,name:initial.name.slice(0,numbered.index).trim(),offerArea:initial.area}):initial;
+ const token=numbered?.[1]||'';
+ const edition=/^\d{1,2}$/u.test(token)&&/월간/u.test(variant.name)?Number(token)+'호':token;
  return {...variant,edition,label:[variant.area,edition].filter(Boolean).join(' · ')};
 }
 
@@ -244,7 +262,8 @@ function catalogGroups(records){
   const offers=family.map(course=>({course,...catalogVariant(course)}));
   offers.sort((a,b)=>{
    const order=OFFER_AREAS[a.course.subject]||[];
-   return order.findIndex(x=>normalizeArea(x)===normalizeArea(a.area))
+   return Number(/프리뷰|preview/i.test(b.edition))-Number(/프리뷰|preview/i.test(a.edition))
+    ||order.findIndex(x=>normalizeArea(x)===normalizeArea(a.area))
     -order.findIndex(x=>normalizeArea(x)===normalizeArea(b.area))
     ||a.edition.normalize('NFKC').localeCompare(b.edition.normalize('NFKC'),'ko',{numeric:true});
   });
@@ -280,11 +299,11 @@ function lectureDetails(course){
  return `<section class="detail-section lecture-info"><h3>강의 특징과 시간</h3>${info?.summary?`<p>${esc(info.summary)}</p>`:''}${runtime?`<p class="lecture-runtime">${esc(runtime)}${average?` · 회당 약 ${esc(average)}`:''}${info?.completed?' · 완강':''}</p>`:''}${info?.sourceUrl&&safeURL(info.sourceUrl)?`<a class="price-source" href="${esc(info.sourceUrl)}" target="_blank" rel="noopener noreferrer">강의 정보 출처 ${icon('external')}</a>`:''}</section>`;
 }
 
-function sortRecords(records){
+function sortRecords(records,byCategory=true){
  const subjectIndex=id=>SUBJECTS.findIndex(s=>s.id===id);
  const catIndex=c=>SUBJECT_CATEGORIES[c.subject].indexOf(c.category);
  return [...records].sort((a,b)=>subjectIndex(a.subject)-subjectIndex(b.subject)
-  ||catIndex(a)-catIndex(b)||popularity(b)-popularity(a)||a.teacher.localeCompare(b.teacher,'ko')||a.name.localeCompare(b.name,'ko',{numeric:true}));
+  ||(byCategory?catIndex(a)-catIndex(b):0)||popularity(b)-popularity(a)||a.teacher.localeCompare(b.teacher,'ko')||a.name.localeCompare(b.name,'ko',{numeric:true}));
 }
 function popularity(c){
  const profile=PROVIDER_ORDER[c.store];

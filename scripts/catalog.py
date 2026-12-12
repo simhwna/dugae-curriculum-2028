@@ -21,6 +21,7 @@ SOURCES = {
     "mega": ("메가스터디", "https://www.megastudy.net/lecbookSearch/main.asp", ("megastudy.net", "megastudy.co.kr")),
     "daesung": ("대성마이맥", "https://www.mimacstudy.com/main/main.ds", ("mimacstudy.com",)),
     "etoos": ("이투스", "https://www.etoos.com/lecture/TotalLecture.asp", ("etoos.com",)),
+    "ebs": ("EBS", "https://book.ebs.co.kr/roadmap/high", ("ebs.co.kr", "ebsi.co.kr")),
     "books": ("시대인재북스", "https://www.sdijbooks.com/books/main", ("sdijbooks.com",)),
     "sdijc": ("시대인재C", "https://contents.sdij.com/", ("contents.sdij.com", "sdijc.com")),
     "sdijlive": ("시대인재 라이브", "https://www.sdijon.com/course/curriculum", ("sdijon.com", "sdij.com")),
@@ -191,6 +192,15 @@ def apply_row(conn, row, batch_id, reviewed):
     payload.update(name=title, subject=subject, teacher=teacher, store=SOURCES[source][0], lecture=kind=="course")
     if "category" in row or "category" not in payload:
         payload["category"] = text(row.get("category","미분류"), 120, "category")
+    if "categories" in row:
+        categories = row["categories"]
+        if not isinstance(categories, list) or any(label not in CATEGORIES.get(subject, []) for label in categories):
+            raise ValueError("Invalid catalog category")
+        payload["categories"] = list(dict.fromkeys(categories))
+    if "hideFromBrowse" in row:
+        if type(row["hideFromBrowse"]) is not bool:
+            raise ValueError("Invalid catalog visibility")
+        payload["hiddenSeries"] = row["hideFromBrowse"]
     if "areas" in row:
         areas = row["areas"]
         if not isinstance(areas, list) or len(areas)>20:

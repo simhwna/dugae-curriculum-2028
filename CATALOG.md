@@ -9,6 +9,7 @@
 | mega | [메가스터디 강좌·교재 찾기](https://www.megastudy.net/lecbookSearch/main.asp) | 고3·N수 강좌 검색과 강사별 상품 상세 및 일정 |
 | daesung | [대성마이맥](https://m.mimacstudy.com/main/main.ds) | 예비 고3·N수 강좌 검색, 신규 강좌·교재, 과목별 강좌와 상세 |
 | etoos | [이투스 신규 수능 강좌](https://www6.etoos.com/lecture/promotion/2024/01/lecture/?areacd=0001&pview=tab&tabnum=1) | 국어 0001, 영어 0002, 수학 0003, 사회 0004, 과학 0005 및 강사별 강좌 |
+| ebs | [EBS 고교 교재 로드맵](https://book.ebs.co.kr/roadmap/high) | 공식 수능특강·수능완성 개별 권, 가격, 2028 대비 출간 상태. 한국사 제외. 개별 권 발표 전에는 확인된 시리즈만 과목별로 기록 |
 | books | [시대인재북스 도서](https://www.sdijbooks.com/books/main) | 2028 도서 시리즈와 개별 상품, 판매·출시 예고된 교재패스 및 등급별 구성 |
 | sdijc | [시대인재C](https://contents.sdij.com/) | 공식 교재 및 출시 예고에서 2028 수능 대비로 확인된 비모의고사 도서 |
 | sdijlive | [시대인재 라이브 개설강좌](https://www.sdijon.com/course/curriculum) | 공개 고3 시간표 및 수강 신청 상세 |
@@ -29,11 +30,11 @@
 7. 모의고사와 그 해설, 일회성 특강, 3강 이하 강좌, 일반 서점에서만 판매되는 교재는 모으지 않습니다. 일회성과 강의 수는 상품 상세나 공식 목록에서 확인합니다. 판매처가 예정일이나 강의 제공을 명시한 경우 `releaseOn`과 `hasLectures`를 기록합니다. 일까지 확인한 일정은 `YYYY-MM-DD`, 월까지 제시된 일정은 `YYYY-MM`을 사용합니다. 강좌 표의 시작 월은 개강 예정이며 교재 입고표의 날짜는 교재 출시 예정입니다. 교재 일정을 강좌에 그대로 복사하지 않습니다. 별도 구매 대상이 아닌 모의고사 부록도 수록하지 않습니다. 3강 이하의 판단 근거가 되는 확인된 유료 본강 수는 `lessonCount`에 저장합니다. 교재 패스에서 추가 교재비 없이 제공되는 구성품만 `coveredPasses`에 표시합니다. 제품명이 비슷해도 패스 구성품인지 확실하지 않으면 생략합니다.
 8. GitHub Actions 실행 결과와 카탈로그 반영 여부를 확인합니다. 오류 시 검증 전 상태를 유지하고 사용자에게 누락 범위와 원인을 알립니다.
 
-사이트는 같은 판매처·과목·강사·영역의 동일 상품을 한 줄로 표시합니다. 강좌와 연계 교재에 각각 공식 상품이나 결제 페이지가 있으면 두 원본 식별자와 증거 링크를 보존합니다. 별도 상품 ID나 구성 차이가 확인되면 개별 항목으로 유지합니다.
+사이트는 같은 판매처·과목·강사·영역의 동일 상품을 한 줄로 표시합니다. 월간지의 호수, 시즌, 프리뷰는 실제 구성별 원본 ID를 유지하며 한 시리즈 이름 아래 표시합니다. 기존 시리즈 단위 항목을 개별 호수로 대체할 때는 이전 항목의 ID를 유지하고 `hideFromBrowse: true`를 기록해 기존 계획은 그대로 둘 수 있습니다. 상품이 실제로 여러 분류에 해당하면 `categories`에 화면 분류명을 함께 기록해 각 분류에서 조회할 수 있게 합니다. 공통수학과 중학수학 교재는 수능 직접 출제 범위와 구분해 해당 영역으로 표시합니다. 강좌와 연계 교재에 각각 공식 상품이나 결제 페이지가 있으면 두 원본 식별자와 증거 링크를 보존합니다. 별도 상품 ID나 구성 차이가 확인되면 개별 항목으로 유지합니다.
 
 시대인재북스의 교재패스는 같은 입력 파일의 선택 필드인 `bookPasses`에 추가할 수 있습니다. 각 패스에 고정 `id`, 화면 `label`, 상호 배타적 등급에 사용하는 `family`, `academicYear: 2028`, `status`, 공식 `evidenceUrl`을 기록합니다. 새 패스에는 `sdij-`로 시작하는 ID를 사용하고 이해원 교재패스의 새 등급에는 `haewon-`을 사용합니다. `itemIds`에는 확인된 비모의고사 구성품의 시대인재북스 카탈로그 ID만 넣습니다. 신규 도서를 같은 배치에 넣을 때 상품 ID는 `books:sourceKey` 문자열의 SHA-256 앞 32자리입니다. 구성이 재확인되지 않았을 때는 `itemIds`를 생략해 이전 값을 유지합니다. 판매 종료는 공식 근거와 `closureConfirmed: true`가 있는 경우에만 기록합니다. 카탈로그 스냅샷에 저장된 패스는 별도 화면 수정 없이 수강 패스의 기타 목록에 표시됩니다.
 
-`items`의 필드는 `source`, `sourceKey`, `academicYear`, `subject`, `kind`, `name`, `teacher`, `status`, `evidenceUrl`입니다. 선택 필드는 `existingId`, `category`, `areas`, `price`, `sessions`, `evidenceNote`, `closureConfirmed`입니다. 과목은 `ko`, `ma`, `en`, `so`, `sc`, `hi`, `other`입니다. 플래너는 기존 5개 과목을 표시하며 검증 CSV에는 확인한 한국사 등도 수록합니다. 새 항목은 사용자 선택을 변경하지 않습니다.
+`items`의 필드는 `source`, `sourceKey`, `academicYear`, `subject`, `kind`, `name`, `teacher`, `status`, `evidenceUrl`입니다. 선택 필드는 `existingId`, `category`, `categories`, `areas`, `price`, `sessions`, `evidenceNote`, `closureConfirmed`입니다. 과목은 `ko`, `ma`, `en`, `so`, `sc`, `hi`, `other`입니다. 플래너는 기존 5개 과목을 표시하며 검증 CSV에는 확인한 한국사 등도 수록합니다. 새 항목은 사용자 선택을 변경하지 않습니다.
 
 로컬 반영은 `python3 scripts/catalog.py`로 실행합니다. 초기 재구축에는 `--seed catalog.json`을 함께 사용합니다. 변경 파일과 스냅샷은 같은 공개 저장소에서 버전 관리됩니다.
 

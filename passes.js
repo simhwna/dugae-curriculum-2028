@@ -2,10 +2,10 @@ const PASSES=[
  {id:'mega',label:'메가패스',store:'메가스터디',source:'https://www.megastudy.net/tpass/2026/1007_ps35172/main.asp'},
  {id:'daesung',label:'대성패스',store:'대성마이맥',source:'https://m.mimacstudy.com/ex/prod/2026/afp1119/328618_indexfull.ds'},
  {id:'etoos',label:'이투스패스',store:'이투스',source:'https://www8.etoos.com/lecture/promotion/2027/01/2027ets/Default.asp'},
- {id:'yigam',label:'이감 연간 패스',books:true,source:'https://www.yigam.co.kr/shop/item.php?it_id=1795420344'},
- {id:'sangsang',label:'상상 연간 패스',books:true,source:'https://imaginecne.com/store/'},
- {id:'hansu',label:'한수 연간 패스',books:true,source:'https://www.ihansu.com/'},
- {id:'batang',label:'바탕 연간 패스',books:true,source:'https://www.megastudy.net/event/2020/1218_test/main.asp'},
+ {id:'yigam',store:'이감',label:'이감 연간 패스',books:true,source:'https://www.yigam.co.kr/shop/item.php?it_id=1795420344'},
+ {id:'sangsang',store:'상상',label:'상상 연간 패스',books:true,source:'https://imaginecne.com/store/'},
+ {id:'hansu',store:'한수',label:'한수 연간 패스',books:true,source:'https://www.ihansu.com/'},
+ {id:'batang',store:'바탕',label:'바탕 연간 패스',books:true,source:'https://www.megastudy.net/event/2020/1218_test/main.asp'},
  ...[
   ['premium','프리미엄'],['signature','시그니처'],['standard','스탠다드']
  ].map(([id,label])=>({id:'haewon-'+id,label:'이해원 교재패스 · '+label,books:true,
@@ -140,7 +140,7 @@ function costSummary(items,style='plan'){
  const price=p=>!p.known&&p.unknown?'미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
  const rows=selectedPasses.map(pass=>{
   const cost=state.passCosts[pass.id];
-  return `<div><span>${esc(pass.label)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,style)}</span></div>`;
+  return `<div><span class="pass-cost-label">${passLabel(pass)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,style)}</span></div>`;
  }).join('');
  const stats=`<dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>`;
  const unknown=sum.unknown?`<p>가격 미정 ${sum.unknown}개</p>`:'';
@@ -164,7 +164,7 @@ function purchasePrice(course){
 
 function catalogPrice(course){
  const book=activeBookPass(course);
- if(book)return '<span class="pass-zero">교재 ₩0</span><span class="pass-book">패스 포함</span>';
+ if(book)return '<span class="pass-zero">교재 ₩0</span>';
  const pricing=purchasePrice(course);
  if(!pricing)return esc(priceBrief(course));
  return `<span class="pass-zero">강좌 ₩0</span>${pricing.bookSummary?`<span class="pass-book">${esc(pricing.bookSummary)}</span>`:''}`;
@@ -172,9 +172,9 @@ function catalogPrice(course){
 
 function fullPrices(course){
  const book=activeBookPass(course);
- if(book)return `<p class="price-with-pass"><span class="pass-zero">교재 ₩0</span><span class="badge orange">${esc(book.label)} 포함</span></p>`;
+ if(book)return `<p class="price-with-pass"><span class="pass-zero">교재 ₩0</span></p>`;
  const pricing=purchasePrice(course);
- if(pricing)return `<p class="price-with-pass"><span class="pass-zero">강좌 ₩0</span><span class="badge orange">${esc(pricing.pass.label)} 적용</span></p>
+ if(pricing)return `<p class="price-with-pass"><span class="pass-zero">강좌 ₩0</span></p>
   ${pricing.books.map(book=>`<p>${esc(book)}</p>`).join('')}`;
  return (course.price.trim()||'가격 미정').split(/\s+\/\s+/u).map(part=>`<p>${esc(part)}</p>`).join('');
 }
@@ -188,13 +188,19 @@ function passPriceEdit(pass,scope){
  return `<button type="button" class="icon-btn pass-price-edit" data-action="pass-price" data-id="${esc(pass.id)}" data-focus-key="price-${scope}-${esc(pass.id)}" aria-label="${label}" title="${label}">${icon('edit')}</button>`;
 }
 
+function passLabel(pass){
+ const replaceName=pass.books&&pass.label.startsWith(pass.store+' ')&&VENDOR_ICONS[pass.store];
+ const name=replaceName?pass.label.slice(pass.store.length+1):pass.label;
+ return `${VENDOR_ICONS[pass.store]?vendorMark(pass.store,Boolean(replaceName)):''}<span>${esc(name)}</span>`;
+}
+
 function passControls(){
  const count=state.passes.length;
  const choices=passes=>passes.map(pass=>{
   const owned=state.passes.includes(pass.id);
   const source=pass.books&&pass.source?`<a class="pass-source" href="${esc(pass.source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(pass.label)} 구성 보기">${icon('external')}</a>`:'';
   return `<div class="pass-choice"><label><input type="checkbox" data-pass="${esc(pass.id)}" data-focus-key="pass-${esc(pass.id)}" ${owned?'checked':''}>
-   ${pass.store&&VENDOR_ICONS[pass.store]?`<img class="vendor-icon" src="${VENDOR_ICONS[pass.store]}" width="18" height="18" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(pass.label)}</span></label>
+   ${passLabel(pass)}</label>
    ${owned?passPriceEdit(pass,'control'):source}</div>`;
  }).join('');
  return `<details class="pass-settings" id="pass-settings" ${ui.passControlsOpen?'open':''}>
