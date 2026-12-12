@@ -162,11 +162,16 @@ function purchasePrice(course){
  return {pass,books,bookSummary};
 }
 
+function priceParts(course){
+ const price=course.price.trim()||'가격 미정';
+ return price.split(/\s+\/\s+|\s+·\s+(?=(?:강좌|수강료|주교재|부교재|교재|전자책|e[ -]?book|워크북)(?=\s|[:₩￦]|$))/iu);
+}
+
 function catalogPrice(course){
  const book=activeBookPass(course);
  if(book)return '<span class="pass-zero">교재 ₩0</span>';
  const pricing=purchasePrice(course);
- if(!pricing)return esc(priceBrief(course));
+ if(!pricing)return priceParts(course).map(part=>`<span>${esc(part)}</span>`).join('');
  return `<span class="pass-zero">강좌 ₩0</span>${pricing.bookSummary?`<span class="pass-book">${esc(pricing.bookSummary)}</span>`:''}`;
 }
 
@@ -176,7 +181,7 @@ function fullPrices(course){
  const pricing=purchasePrice(course);
  if(pricing)return `<p class="price-with-pass"><span class="pass-zero">강좌 ₩0</span></p>
   ${pricing.books.map(book=>`<p>${esc(book)}</p>`).join('')}`;
- return (course.price.trim()||'가격 미정').split(/\s+\/\s+/u).map(part=>`<p>${esc(part)}</p>`).join('');
+ return priceParts(course).map(part=>`<p>${esc(part)}</p>`).join('');
 }
 
 function defaultPassPrice(quote){

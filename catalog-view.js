@@ -320,22 +320,21 @@ function selectionBox(c,context='catalog'){
  const label=offerTitle(c);
  return `<label class="select-check"><input type="checkbox" data-select="${esc(c.id)}" ${c.selected?'checked':''} aria-label="${esc(label)} ${context==='rail'?'선택 해제':'선택'}" data-focus-key="select-${context}-${esc(c.id)}">${icon('check')}</label>`;
 }
-function infoButton(c){
- return `<button class="icon-btn course-detail-button" data-action="detail" data-id="${esc(c.id)}" data-focus-key="detail-${esc(c.id)}" aria-label="${esc(offerTitle(c))} 상세 정보" title="상세 정보">${icon('info')}</button>`;
-}
 function listingMeta(c,includeArea=true,includeRelease=true){
  const area=includeArea?displayAreas(c).join(' · '):'';
  const release=includeRelease?releaseText(c):'';
  const runtime=includeArea?lectureRuntime(c):'';
- return `<div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span>${c.teacher?'<span>'+esc(c.teacher)+'</span>':''}${area?'<span>'+esc(area)+'</span>':''}${runtime?'<span class="lecture-runtime">'+esc(runtime)+'</span>':''}${release?'<span class="release-label">'+esc(release)+'</span>':''}</div>`;
+ return `<span class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span>${c.teacher?'<span>'+esc(c.teacher)+'</span>':''}${area?'<span>'+esc(area)+'</span>':''}${runtime?'<span class="lecture-runtime">'+esc(runtime)+'</span>':''}${release?'<span class="release-label">'+esc(release)+'</span>':''}</span>`;
 }
 function catalogRow(c,area=''){
  const title=area||offerTitle(c);
  return `<article class="course-row ${area?'offer-row':''} ${c.selected?'is-selected':''}" data-subject-color="${c.subject}">
   ${selectionBox(c)}
-  <div class="course-main"><h3><button class="course-title" data-action="toggle-selection" data-id="${esc(c.id)}" data-focus-key="item-${esc(c.id)}" aria-pressed="${c.selected}">${esc(title)}</button></h3>
-   ${area?[lectureRuntime(c),releaseText(c)].filter(Boolean).map(value=>'<p class="offer-extra">'+esc(value)+'</p>').join(''):listingMeta(c)}</div>
-  <span class="course-price">${catalogPrice(c)}</span>${infoButton(c)}
+  <button type="button" class="course-detail-trigger" data-action="detail" data-id="${esc(c.id)}" data-focus-key="detail-${esc(c.id)}" aria-label="${esc(offerTitle(c))} 상세 정보">
+   <span class="course-main"><span class="course-title">${esc(title)}</span>
+    ${area?[lectureRuntime(c),releaseText(c)].filter(Boolean).map(value=>'<span class="offer-extra">'+esc(value)+'</span>').join(''):listingMeta(c)}</span>
+   <span class="course-price">${catalogPrice(c)}</span>
+  </button>
  </article>`;
 }
 function catalogGroup(group){

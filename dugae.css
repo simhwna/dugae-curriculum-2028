@@ -61,17 +61,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .loading-preview > div:nth-child(2)::before { width:58%; }
 .catalog-list { border-radius:7px; }
 .group-heading { background:#f7f6f4; padding:8px 14px; }
-.course-row { grid-template-columns:34px minmax(0,1fr) minmax(92px,25%) 32px; gap:8px; align-items:center; min-height:60px; padding:8px 11px 8px 7px; }
-.course-row h3 { font-weight:inherit; }
-.course-row .course-title { font-size:15px; min-height:29px; padding:0; }
+.course-row { grid-template-columns:42px minmax(0,1fr); gap:0; align-items:stretch; min-height:60px; padding:0; }
+.course-detail-trigger {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(92px,25%);
+ align-items:center;
+ gap:6px 12px;
+ min-width:0;
+ padding:8px 13px 8px 0;
+ text-align:left;
+}
+.course-detail-trigger:focus-visible { outline-offset:-2px; }
+.course-detail-trigger:hover .course-title { color:var(--accent-ink); }
+.course-row .course-title { font-size:15px; min-height:25px; padding:0; }
 .course-meta { display:flex; align-items:center; flex-wrap:wrap; gap:3px 8px; font-size:13px; margin:0; color:var(--muted); }
 .course-row.is-selected { background:var(--subject-soft); }
-.course-row .select-check { width:34px; margin:0; }
+.course-row .select-check { width:100%; height:100%; min-height:44px; margin:0; cursor:pointer; }
 .select-check input:checked { background:var(--subject,#c76624); border-color:var(--subject,#c76624); }
 .select-check svg { inset:50% auto auto 50%; width:14px; height:14px; transform:translate(-50%,-50%); color:#fff; }
-.course-price { font-size:13px; color:var(--muted); text-align:right; overflow-wrap:anywhere; }
-.course-detail-button { width:32px; height:34px; }
-.course-detail-button svg { width:17px; height:17px; }
+.course-price,.plan-card .price-preview { display:flex; flex-direction:column; gap:2px; }
+.course-price {
+ align-items:flex-end;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.35;
+ text-align:right;
+ overflow-wrap:anywhere;
+}
+.course-price > span { max-width:100%; }
+.offer-extra { display:block; }
 .vendor-icon { display:block; border-radius:3px; object-fit:contain; }
 .catalog-vendor { display:inline-flex; align-items:center; }
 .release-label { font-size:12px; color:var(--accent-ink); white-space:nowrap; }
@@ -196,7 +214,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .timeline-cell.chosen:hover { background:var(--subject-soft); outline-offset:-2px; }
 .timeline-cell.chosen .month-mark { color:var(--subject); }
 .timeline-cell.chosen .month-mark svg { color:var(--icon); }
-.plan-card { border-left:3px solid var(--subject); }
+.plan-group > .panel { border-left:3px solid var(--subject); }
+.plan-card {
+ grid-template-columns:minmax(0,1fr) minmax(96px,160px) 36px;
+ gap:5px 12px;
+ padding:7px 12px;
+}
+.plan-card .course-title { min-height:24px; font-size:16px; line-height:1.35; }
+.plan-card .course-meta { font-size:12px; gap:2px 7px; line-height:1.35; }
+.plan-card .price-preview {
+ align-items:flex-start;
+ min-height:0;
+ margin-top:3px;
+ font-size:13px;
+ line-height:1.3;
+}
+.plan-card .month-pill { margin:0; min-height:32px; font-size:13px; line-height:1.3; }
+.plan-card > .icon-btn { width:36px; min-width:36px; height:36px; }
+.detail-select-label { display:flex; align-items:center; gap:8px; min-height:38px; padding:4px; font-size:14px; cursor:pointer; }
+.detail-select-label input { width:17px; height:17px; margin:0; accent-color:var(--subject); }
 .month-subject .subject-marker { background:var(--subject); }
 .account-panel {
  inset:68px 24px auto auto; margin:0; position:fixed; width:min(326px,calc(100vw - 24px));
@@ -287,7 +323,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .catalog-pane .pass-settings { margin-top:9px; margin-bottom:1px; }
 .pass-zero { color:var(--accent-ink); font-weight:670; }
 .pass-book { display:inline-block; color:var(--muted); }
-.course-price .pass-book { display:block; }
 .price-with-pass { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 @media(max-width:1190px) { .subject-tabs { overflow-x:auto; } }
 @media(max-width:990px) { .library-grid { grid-template-columns:1fr; } .month-selector { grid-template-columns:repeat(6,minmax(0,1fr)); } }
@@ -302,9 +337,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .topbar .btn svg { width:16px; height:16px; }
  .content { padding-top:20px; }
  .subject-tab { gap:5px; }
- .course-row { grid-template-columns:34px minmax(0,1fr) 30px; gap:3px 7px; padding:8px 8px 8px 6px; }
- .course-price { grid-column:2; text-align:left; }
- .course-detail-button { grid-column:3; grid-row:1 / span 2; }
+ .course-row { grid-template-columns:38px minmax(0,1fr); }
+ .course-detail-trigger { grid-template-columns:minmax(0,1fr); gap:3px; padding:7px 10px 7px 0; }
+ .course-price { align-items:flex-start; text-align:left; }
+ .plan-card { grid-template-columns:minmax(0,1fr) minmax(65px,92px) 34px; gap:6px; padding-inline:9px; }
+ .plan-card .plan-period { grid-column:2; grid-row:1; }
+ .plan-card .month-pill { min-height:30px; max-width:100%; font-size:12px; overflow-wrap:anywhere; }
+ .plan-card > .icon-btn { grid-column:3; grid-row:1; align-self:center; width:34px; min-width:34px; }
  .catalog-family summary { padding-inline:6px 8px; }
  .catalog-offers { margin-left:17px; }
  .course-row .course-meta { white-space:normal; line-height:1.45; }
