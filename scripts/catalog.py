@@ -9,7 +9,7 @@ from contextlib import closing
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
-from catalog_policy import CATEGORIES, FILTER_AREAS, present
+from catalog_policy import CATEGORIES, FILTER_AREAS, category_label, present
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -191,10 +191,12 @@ def apply_row(conn, row, batch_id, reviewed):
     before = dict(current) if current else None
     payload.update(name=title, subject=subject, teacher=teacher, store=SOURCES[source][0], lecture=kind=="course")
     if "category" in row or "category" not in payload:
-        payload["category"] = text(row.get("category","미분류"), 120, "category")
+        payload["category"] = category_label(text(row.get("category","미분류"), 120, "category"))
     if "categories" in row:
-        categories = row["categories"]
-        if not isinstance(categories, list) or any(label not in CATEGORIES.get(subject, []) for label in categories):
+        if not isinstance(row["categories"], list):
+            raise ValueError("Invalid catalog category")
+        categories = [category_label(label) for label in row["categories"]]
+        if any(label not in CATEGORIES.get(subject, []) for label in categories):
             raise ValueError("Invalid catalog category")
         payload["categories"] = list(dict.fromkeys(categories))
     if "hideFromBrowse" in row:

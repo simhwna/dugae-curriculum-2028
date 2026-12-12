@@ -1,10 +1,10 @@
-const SUBJECT_CATEGORIES=CATALOG.categories||{
+const SUBJECT_CATEGORIES=Object.fromEntries(Object.entries(CATALOG.categories||{
  ko:['개념/기초','기출','EBS','N제/주간지','파이널'],
  ma:['개념/기초','실전 개념/스킬','기출','N제'],
  en:['기출','EBS','듣기','단어','문법','독해'],
- so:['개념/기초','실전개념/스킬','기출','N제'],
- sc:['개념/기초','실전개념/스킬','기출','N제']
-};
+ so:['개념/기초','실전 개념/스킬','기출','N제'],
+ sc:['개념/기초','실전 개념/스킬','기출','N제']
+}).map(([subject,categories])=>[subject,categories.map(categoryLabel)]));
 const VENDOR_ICONS={
  '메가스터디':'./vendor-megastudy.png',
  '대성마이맥':'https://cdnimg.mimacstudy.com/FRONT/icon/favicon.ico',
@@ -59,12 +59,16 @@ function cleanTitle(value){
 function displayTeacher(value){
  return /^강은양(?:\s*[（(]?\s*KEY\s*국어\s*연구소\s*[）)]?)?$/i.test(value.trim())?'강은양':value;
 }
+function categoryLabel(label){
+ return label==='실전개념/스킬'?'실전 개념/스킬':label;
+}
 function catalogCategory(c){
  const order=SUBJECT_CATEGORIES[c.subject];
- return order.includes(c.category)?c.category:c.subject==='en'?'독해':order[0];
+ const category=categoryLabel(c.category);
+ return order.includes(category)?category:c.subject==='en'?'독해':order[0];
 }
 function catalogCategories(c){
- return unique([c.category,...(c.categories||[])]);
+ return unique([c.category,...(c.categories||[])].map(categoryLabel));
 }
 function displayAreas(c){
  const options=FILTER_AREAS[c.subject];
@@ -299,11 +303,20 @@ function lectureDetails(course){
  return `<section class="detail-section lecture-info"><h3>강의 특징과 시간</h3>${info?.summary?`<p>${esc(info.summary)}</p>`:''}${runtime?`<p class="lecture-runtime">${esc(runtime)}${average?` · 회당 약 ${esc(average)}`:''}${info?.completed?' · 완강':''}</p>`:''}${info?.sourceUrl&&safeURL(info.sourceUrl)?`<a class="price-source" href="${esc(info.sourceUrl)}" target="_blank" rel="noopener noreferrer">강의 정보 출처 ${icon('external')}</a>`:''}</section>`;
 }
 
-function sortRecords(records,byCategory=true){
+function linkedBookRank(course,category){
+ const linkedCategory=course.subject==='ko'||course.subject==='en'?'EBS':'N제';
+ if(category!==linkedCategory||course.store!=='EBS'||course.lecture)return 2;
+ if(/^수능\s*특강(?:\s|$)/.test(course.name))return 0;
+ if(/^수능\s*완성(?:\s|$)/.test(course.name))return 1;
+ return 2;
+}
+
+function sortRecords(records,byCategory=true,activeCategory=''){
  const subjectIndex=id=>SUBJECTS.findIndex(s=>s.id===id);
  const catIndex=c=>SUBJECT_CATEGORIES[c.subject].indexOf(c.category);
  return [...records].sort((a,b)=>subjectIndex(a.subject)-subjectIndex(b.subject)
-  ||(byCategory?catIndex(a)-catIndex(b):0)||popularity(b)-popularity(a)||a.teacher.localeCompare(b.teacher,'ko')||a.name.localeCompare(b.name,'ko',{numeric:true}));
+  ||(byCategory?catIndex(a)-catIndex(b):0)||linkedBookRank(a,activeCategory)-linkedBookRank(b,activeCategory)
+  ||popularity(b)-popularity(a)||a.teacher.localeCompare(b.teacher,'ko')||a.name.localeCompare(b.name,'ko',{numeric:true}));
 }
 function popularity(c){
  const profile=PROVIDER_ORDER[c.store];

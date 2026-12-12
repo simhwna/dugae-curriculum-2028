@@ -108,7 +108,7 @@ function browsable(){return all().filter(c=>c.status!=='archived'&&!c.catalogExc
 function selected(){return all().filter(c=>c.selected);}
 function subjectScope(records=all()){return records.filter(c=>ui.subject==='all'||c.subject===ui.subject);}
 function sorted(records,byCategory=true){return sortRecords(records,byCategory);}
-function filtered(){const q=ui.query.trim().toLocaleLowerCase();return sorted(subjectScope(browsable()).filter(c=>catalogCategories(c).includes(ui.category)&&(ui.teacher==='all'||c.teacher===ui.teacher)&&(ui.store==='all'||c.store===ui.store)&&(ui.lecture==='all'||String(isCourse(c))===ui.lecture)&&(ui.area==='all'||displayAreas(c).includes(ui.area))&&(!q||[c.name,c.teacher,c.store,...catalogCategories(c),...c.areas,...displayAreas(c)].join(' ').toLocaleLowerCase().includes(q))),false);}
+function filtered(){const q=ui.query.trim().toLocaleLowerCase();return sortRecords(subjectScope(browsable()).filter(c=>catalogCategories(c).includes(ui.category)&&(ui.teacher==='all'||c.teacher===ui.teacher)&&(ui.store==='all'||c.store===ui.store)&&(ui.lecture==='all'||String(isCourse(c))===ui.lecture)&&(ui.area==='all'||displayAreas(c).includes(ui.area))&&(!q||[c.name,c.teacher,c.store,...catalogCategories(c),...c.areas,...displayAreas(c)].join(' ').toLocaleLowerCase().includes(q))),false,ui.category);}
 function persist(){
  if(accountSession){queueAccountSave();return;}
  if(storageOK){try{localStorage.setItem(STORE_KEY,JSON.stringify({edition:EDITION,state}));}

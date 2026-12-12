@@ -6,8 +6,8 @@ CATEGORIES = {
     "ko": ["개념/기초", "기출", "EBS", "N제/주간지", "파이널"],
     "ma": ["개념/기초", "실전 개념/스킬", "기출", "N제"],
     "en": ["기출", "EBS", "듣기", "단어", "문법", "독해"],
-    "so": ["개념/기초", "실전개념/스킬", "기출", "N제"],
-    "sc": ["개념/기초", "실전개념/스킬", "기출", "N제"],
+    "so": ["개념/기초", "실전 개념/스킬", "기출", "N제"],
+    "sc": ["개념/기초", "실전 개념/스킬", "기출", "N제"],
 }
 FILTER_AREAS = {
     "ko": ["독서와 작문", "문학", "화법과 언어"],
@@ -51,13 +51,17 @@ MATH_PREP = {
 }
 PASS_PRICE_NOTE = re.compile(r"(?:^|\s+[·/]\s+)(?:메가|대성|이투스)\s*패스\s*(?:포함|적용)(?=$|\s+[·/]\s+)")
 
+def category_label(label):
+    return "실전 개념/스킬" if label == "실전개념/스킬" else label
+
+
 def category_for(item):
     subject = item.get("subject")
     name = item.get("name", "")
-    original = item.get("category", "")
+    original = category_label(item.get("category", ""))
     info = f"{name} {original}"
     if item.get("store") == "EBS" and subject in {"ma", "so", "sc"}:
-        return "N제" if re.search(r"수능\s*완성", name) else "개념/기초"
+        return "N제" if re.search(r"^수능\s*(?:특강|완성)(?:\s|$)", name) else "개념/기초"
     if subject == "ko":
         if EBS.search(info):
             return "EBS"
@@ -93,7 +97,7 @@ def category_for(item):
 def categories_for(item, primary):
     subject = item.get("subject")
     allowed = CATEGORIES.get(subject, [])
-    labels = set(item.get("categories", []))
+    labels = {category_label(label) for label in item.get("categories", [])}
     labels.add(primary)
     if subject == "ko" and not item.get("lecture"):
         name = item.get("name", "")

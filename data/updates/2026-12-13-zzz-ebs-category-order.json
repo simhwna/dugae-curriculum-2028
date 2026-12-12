@@ -1,0 +1,102 @@
+{
+  "id": "2026-12-13-zzz-ebs-category-order",
+  "date": "2026-12-13",
+  "coverage": [
+    {
+      "source": "ebs",
+      "scope": "수능특강 수학·통합사회·통합과학 분류",
+      "state": "partial",
+      "url": "https://book.ebs.co.kr/roadmap/high",
+      "note": "기존 공식 연계 교재 시리즈 3건을 N제에 분류."
+    }
+  ],
+  "items": [
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-teukgang:ma",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "수능특강",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=4&pageNo=16&postId=30005491755&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "filterAreas": [
+        "대수",
+        "미적분1",
+        "확률과 통계"
+      ],
+      "releaseOn": "2027-01",
+      "hasLectures": true,
+      "price": "강좌 무료 / 교재 가격 미정",
+      "evidenceNote": "2028 대비 공식 연계 교재 시리즈. 2027년 1월 말 발행 예고 및 무료 EBSi 강의 안내. 개별 권 명칭과 가격 미공개.",
+      "categories": [
+        "N제"
+      ]
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-teukgang:so",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "수능특강",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=4&pageNo=16&postId=30005491755&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "N제",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "filterAreas": [
+        "윤리",
+        "지리",
+        "경제",
+        "법/사회"
+      ],
+      "releaseOn": "2027-01",
+      "hasLectures": true,
+      "price": "강좌 무료 / 교재 가격 미정",
+      "evidenceNote": "2028 대비 공식 연계 교재 시리즈. 2027년 1월 말 발행 예고 및 무료 EBSi 강의 안내. 개별 권 명칭과 가격 미공개.",
+      "categories": [
+        "N제"
+      ]
+    },
+    {
+      "source": "ebs",
+      "sourceKey": "series:2028:suneung-teukgang:sc",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "수능특강",
+      "teacher": "EBS",
+      "status": "scheduled",
+      "evidenceUrl": "https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=4&pageNo=16&postId=30005491755&searchCondition=title&searchKeyword=&tabVal=&uri=",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "filterAreas": [
+        "물리",
+        "화학",
+        "생명과학",
+        "지구과학"
+      ],
+      "releaseOn": "2027-01",
+      "hasLectures": true,
+      "price": "강좌 무료 / 교재 가격 미정",
+      "evidenceNote": "2028 대비 공식 연계 교재 시리즈. 2027년 1월 말 발행 예고 및 무료 EBSi 강의 안내. 개별 권 명칭과 가격 미공개.",
+      "categories": [
+        "N제"
+      ]
+    }
+  ]
+}
