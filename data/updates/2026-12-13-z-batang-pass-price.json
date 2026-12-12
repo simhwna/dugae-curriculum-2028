@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-13-z-batang-pass-price",
+  "date": "2026-12-13",
+  "coverage": [
+    {
+      "source": "batang",
+      "scope": "메가스터디 2028 바탕 연간 패키지 공식 판매가",
+      "state": "partial",
+      "url": "https://m.megastudy.net/mobile/smart/event/2020/m_1218_test/main.asp",
+      "note": "공식 판매 페이지의 연간 패키지 판매가를 기록함. 적립 혜택과 다른 소규모 패키지는 제외."
+    }
+  ],
+  "items": [],
+  "passPrices": [
+    {
+      "id": "batang",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/event/2020/m_1218_test/main.asp",
+      "options": [
+        {
+          "label": "연간 패키지 판매가",
+          "amount": 342000
+        }
+      ]
+    }
+  ]
+}
