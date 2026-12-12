@@ -11,6 +11,7 @@ const VENDOR_ICONS={
  '대성인라이브':'https://cdnimg.mimacstudy.com/FRONT/icon/favicon.ico',
  '이투스':'https://img.etoos.com/enp/front/main/icons/favicon.ico',
  '시대인재북스':'https://img.sdij.com/common/favicon.png',
+ '시대인재C':'https://img.sdij.com/common/favicon.png',
  '시대인재 라이브':'https://www.sdijon.com/assets/images/shortcut-180.png'
 };
 const CATALOG_PAGE_SIZE=50;
@@ -61,15 +62,22 @@ function displayAreas(c){
  return c.filterAreas?.length?c.filterAreas:FILTER_AREAS[c.subject];
 }
 function isCourse(c){return c.hasLectures??c.lecture;}
+function plannedDate(date,month){
+ if(!month)return '';
+ const day=date?.length===10?Number(date.slice(8))+'일':'';
+ return [month+'월',day].filter(Boolean).join(' ');
+}
 function releaseLabel(c){
  if(c.status!=='scheduled')return '';
- return c.releaseMonth?c.releaseMonth+'월 출시 예정':'미출시';
+ const date=plannedDate(c.releaseOn,c.releaseMonth);
+ return date?date+(c.lecture?' 개강 예정':' 출시 예정'):'미출시';
 }
 function releaseText(c){
  const main=releaseLabel(c);
- if(!c.bookScheduled||c.status==='scheduled'&&c.bookReleaseMonth===c.releaseMonth)return main;
- const book=c.bookReleaseMonth?c.bookReleaseMonth+'월 출시 예정':'미출시';
- return [main,'교재 '+book].filter(Boolean).join(' · ');
+ if(!c.bookScheduled)return main;
+ const bookDate=plannedDate(c.bookReleaseOn,c.bookReleaseMonth);
+ if(c.status==='scheduled'&&bookDate===plannedDate(c.releaseOn,c.releaseMonth))return main;
+ return [main,bookDate?'교재 '+bookDate+' 출시 예정':'교재 미출시'].filter(Boolean).join(' · ');
 }
 function vendorMark(store){
  const source=Object.hasOwn(VENDOR_ICONS,store)?VENDOR_ICONS[store]:null;
@@ -130,7 +138,7 @@ function compactTitle(value){
 function familyKey(c, name){
  const prefix=c.teacher+'의 ';
  const title=c.teacher&&name.startsWith(prefix)?name.slice(prefix.length):name;
- return JSON.stringify([c.subject,c.store,c.teacher,c.academicYear||2028,compactTitle(title.replace(/\s+수능\s*개념(?=\s)/gu,''))]);
+ return JSON.stringify([c.subject,c.store,c.teacher,c.academicYear||2028,compactTitle(cleanTitle(title).replace(/\s+수능\s*개념(?=\s)/gu,''))]);
 }
 
 function officialProduct(c){
@@ -143,8 +151,10 @@ function officialProduct(c){
 
 function offerKey(c){
  const variant=variantInfo(c);
- const areas=variant.area?[variant.area]:c.areas;
- return JSON.stringify([familyKey(c,variant.name),unique(areas.map(normalizeArea)).sort()]);
+ const areas=unique((variant.area?[variant.area]:c.areas).map(normalizeArea)).sort();
+ const integrated={so:['통합사회1','통합사회2'],sc:['통합과학1','통합과학2']}[c.subject];
+ const wholeSubject=integrated&&areas.length===2&&integrated.every(area=>areas.includes(area));
+ return JSON.stringify([familyKey(c,variant.name),wholeSubject?[]:areas]);
 }
 
 function groupBy(items,keyFor){
@@ -177,7 +187,7 @@ function joinOffers(records){
  return {
   ...common,areas:course.areas.length?course.areas:book.areas,
   offerArea:variantInfo(course,false).area||scope,
-  bookScheduled:book.status==='scheduled',bookReleaseMonth:book.releaseMonth,
+  bookScheduled:book.status==='scheduled',bookReleaseMonth:book.releaseMonth,bookReleaseOn:book.releaseOn,
  };
 }
 

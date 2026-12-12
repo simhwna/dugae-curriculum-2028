@@ -1,0 +1,1990 @@
+{
+  "id": "2026-12-13-teacher-curricula-and-pass-defaults",
+  "date": "2026-12-13",
+  "coverage": [
+    {
+      "source": "mega",
+      "scope": "2028 강민철·현우진·김지영·김기철·김성은·강영찬·배기범 공식 커리큘럼과 개별 상품",
+      "state": "partial",
+      "url": "https://www.megastudy.net/teacher_v2/t_promotion/202612_pr/1203_math_hwj/main.asp",
+      "note": "강사별 공식 커리큘럼과 일자 표기가 있는 개별 상품을 비교한 범위. 미공개 강좌·날짜는 추정하지 않음."
+    },
+    {
+      "source": "daesung",
+      "scope": "2028 강주하·최성주·홍준용·이미지·이명학 커리큘럼과 교재 출시표",
+      "state": "partial",
+      "url": "https://www.mimacstudy.com/ex/t1109/2026/1208_2/811204_indexfull.ds",
+      "note": "이미지 강사 일정표, 공식 커리큘럼 이미지와 교재 출시표를 사용. 교재 일정과 강좌 개강 일정을 분리함."
+    },
+    {
+      "source": "etoos",
+      "scope": "2028 정승제·이규철·이지영·양서현 등 공식 커리큘럼과 예약 상품",
+      "state": "partial",
+      "url": "https://event.etoos.com/ets.html",
+      "note": "오픈 여부와 정확한 날짜는 개별 상품, 후속 단계는 공식 커리큘럼으로 확인. 모의고사 및 단순 특강 제외."
+    },
+    {
+      "source": "books",
+      "scope": "2028 이해원 패스 6종 기본 판매가",
+      "state": "partial",
+      "url": "https://www.sdijbooks.com/event/2028/pass",
+      "note": "공식 한완수·한완기 시리즈 구매 목록에 표시된 등급별 판매가 확인."
+    },
+    {
+      "source": "sdijc",
+      "scope": "시대인재C 2028 수능용 비모의고사 독립 교재",
+      "state": "partial",
+      "url": "https://contents.sdij.com/",
+      "note": "공식 홈페이지와 서바이벌 콘텐츠 기출·리바이벌, 공지 확인. 공개 커리큘럼은 2027학년도이며 2028 GUIDE는 서바이벌 프로 모의고사 제공 자료. 2028 대비 비모의고사 독립 상품 또는 출시 예고 미확인."
+    },
+    {
+      "source": "hansu",
+      "scope": "공식 2028 수능 완주 패키지 판매가",
+      "state": "partial",
+      "url": "https://ihansu.co.kr/product/detail.html?product_no=222",
+      "note": "공식 스토어 패키지 판매가 확인. 모의고사 구성품은 카탈로그에 추가하지 않음."
+    },
+    {
+      "source": "sangsang",
+      "scope": "이투스 2028 상상 PASS 판매가",
+      "state": "partial",
+      "url": "https://m12.etoos.com/books/bookdetail.asp?book_id=B35230",
+      "note": "이투스 공식 상품 상세의 패키지 판매가 확인. 모의고사 구성품은 카탈로그에 추가하지 않음."
+    }
+  ],
+  "items": [
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:현우진:course:드릴:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "드릴",
+      "teacher": "현우진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/t_promotion/202612_pr/1203_math_hwj/main.asp",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "2028 예비고3·N수 공식 커리큘럼에 고난도 N제로 명시됐으며 강좌 세부 공개 예정"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:강민철:course:새로운 기출 분석:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "새로운 기출 분석",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1019_mkor_kmc/main.asp",
+      "category": "기출",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:강민철:course:강민철의 EBS 분석 정리집:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "강민철의 EBS 분석 정리집",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1019_mkor_kmc/main.asp",
+      "category": "EBS",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "423d5368-c6db-817f-ba95-e1a4a51c1230"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:강민철:course:강민철의 EBS 분석 N제:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "강민철의 EBS 분석 N제",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1019_mkor_kmc/main.asp",
+      "category": "EBS",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:강민철:course:우리들의 기출 분석:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "우리들의 기출 분석",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1019_mkor_kmc/main.asp",
+      "category": "파이널",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "423d5368-c6db-81d0-902c-fc089c613e0b"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:강민철:course:FINAL 주간지 무제:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "FINAL 주간지 무제",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1019_mkor_kmc/main.asp",
+      "category": "파이널",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "시즌3 주간지로 안내. 해당 항목의 강의 제공 여부는 별도 확인되지 않음.",
+      "existingId": "139d5368-c6db-82a5-97db-81da9cf820ec",
+      "hasLectures": false
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30931",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "강민철의 기출 분석 독서 (3권 SET)",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61107&tec_cd=megabori",
+      "category": "기출",
+      "areas": [
+        "독서"
+      ],
+      "evidenceNote": "강좌 상세 주교재 3권 세트 12월 24일 입고 예고",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30932",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "강민철의 기출 분석 문학 (3권 SET)",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61108&tec_cd=megabori",
+      "category": "기출",
+      "areas": [
+        "문학"
+      ],
+      "evidenceNote": "강좌 상세 주교재 3권 세트 12월 24일 입고 예고",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:김기철:course:기출 해석 끝내기:독해",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "기출 해석 끝내기",
+      "teacher": "김기철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=kichery&tt_num=31983",
+      "category": "기출",
+      "areas": [
+        "독해"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:김기철:course:문제 접근의 완성:독해",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "문제 접근의 완성",
+      "teacher": "김기철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=kichery&tt_num=31983",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:김기철:course:중난도 유형 TIME Attack!:독해",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "중난도 유형 TIME Attack!",
+      "teacher": "김기철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=kichery&tt_num=31983",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:김기철:course:FINAL X-ray 유형별 정리:독해",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "FINAL X-ray 유형별 정리",
+      "teacher": "김기철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=kichery&tt_num=31983",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:김기철:book:카이로스 VOCA 1050:어휘",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "카이로스 VOCA 1050",
+      "teacher": "김기철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=kichery&tt_num=31983",
+      "category": "단어",
+      "areas": [
+        "어휘"
+      ],
+      "evidenceNote": "커리큘럼에서 기초 어휘 교재로 확인"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61116",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "V 단어 - 정답의 KEY가 되다",
+      "teacher": "김지영",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61116&TEC_CD=sayyeah97",
+      "category": "단어",
+      "areas": [
+        "어휘"
+      ],
+      "evidenceNote": "김지영 2028 V 공식 상품 목록에 12월 22일 개강 예정 명시",
+      "releaseOn": "2026-12-22"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:배기범:course:NEXUS 실전개념:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "NEXUS 실전개념",
+      "teacher": "배기범",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=goodwill96&tt_num=31807",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "ebdd5368-c6db-8308-a20e-8132892e3190"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:배기범:course:기범적 출제N Vol.2:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "기범적 출제N Vol.2",
+      "teacher": "배기범",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=goodwill96&tt_num=31807",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "5d9d5368-c6db-8221-acfd-01b7359146be"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:배기범:course:언더컷:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "언더컷",
+      "teacher": "배기범",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=goodwill96&tt_num=31807",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:배기범:course:시케인:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "시케인",
+      "teacher": "배기범",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=goodwill96&tt_num=31807",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:배기범:course:PODIUM:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "PODIUM",
+      "teacher": "배기범",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=goodwill96&tt_num=31807",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:김성은:course:불꽃 N제 시즌 1:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "불꽃 N제 시즌 1",
+      "teacher": "김성은",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "57fd5368-c6db-83a0-ad78-81cc8369d1db"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:김성은:course:불꽃 N제 시즌 2:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "불꽃 N제 시즌 2",
+      "teacher": "김성은",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:김성은:course:불꽃 N제 시즌 3:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "불꽃 N제 시즌 3",
+      "teacher": "김성은",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:강영찬:course:DeepVisiON:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "DeepVisiON",
+      "teacher": "강영찬",
+      "status": "scheduled",
+      "evidenceUrl": "https://api.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=ycmath&tt_num=31912",
+      "category": "실전 개념/스킬",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:강영찬:course:AddON:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "AddON",
+      "teacher": "강영찬",
+      "status": "scheduled",
+      "evidenceUrl": "https://api.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=ycmath&tt_num=31912",
+      "category": "기출",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:강영찬:course:Pre-Tuning:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "Pre-Tuning",
+      "teacher": "강영찬",
+      "status": "scheduled",
+      "evidenceUrl": "https://api.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=ycmath&tt_num=31912",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:강영찬:course:Fine-Tuning:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "Fine-Tuning",
+      "teacher": "강영찬",
+      "status": "scheduled",
+      "evidenceUrl": "https://api.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=ycmath&tt_num=31912",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:강주하:course:신드롬:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "신드롬",
+      "teacher": "강주하",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1109/2026/1208_2/811204_indexfull.ds",
+      "category": "개념/기초",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "강주하 2028 커리큘럼 이미지의 월별 시작 칸 확인",
+      "releaseOn": "2027-01"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:강주하:course:포커스:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "포커스",
+      "teacher": "강주하",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1109/2026/1208_2/811204_indexfull.ds",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "강주하 2028 커리큘럼 이미지의 월별 시작 칸 확인",
+      "releaseOn": "2027-03"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:강주하:course:EBS EASY:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "EBS EASY",
+      "teacher": "강주하",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1109/2026/1208_2/811204_indexfull.ds",
+      "category": "EBS",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "강주하 2028 커리큘럼 이미지의 월별 시작 칸 확인",
+      "releaseOn": "2027-03"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:강주하:course:E-싱크:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "E-싱크",
+      "teacher": "강주하",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1109/2026/1208_2/811204_indexfull.ds",
+      "category": "EBS",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "강주하 2028 커리큘럼 이미지의 월별 시작 칸 확인",
+      "releaseOn": "2027-05"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:강주하:course:하이재커:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "하이재커",
+      "teacher": "강주하",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1109/2026/1208_2/811204_indexfull.ds",
+      "category": "N제/주간지",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "강주하 2028 커리큘럼 이미지의 월별 시작 칸 확인",
+      "releaseOn": "2027-08"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:강주하:course:피스메이커:",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "피스메이커",
+      "teacher": "강주하",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1109/2026/1208_2/811204_indexfull.ds",
+      "category": "파이널",
+      "areas": [
+        "독서",
+        "문학"
+      ],
+      "evidenceNote": "강주하 2028 커리큘럼 이미지의 월별 시작 칸 확인",
+      "releaseOn": "2027-09"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:최성주:book:관제교신 골든타임:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "관제교신 골든타임",
+      "teacher": "최성주",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t986/2026/1118/986120_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-03"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:최성주:book:최종교신:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "최종교신",
+      "teacher": "최성주",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t986/2026/1118/986120_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-07"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:최성주:book:구조완료 전원생존:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "구조완료 전원생존",
+      "teacher": "최성주",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t986/2026/1118/986120_indexfull.ds",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-09"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:홍준용:course:CONTACT Blue:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "CONTACT Blue",
+      "teacher": "홍준용",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 강좌 로드맵에서 시작 월 확인",
+      "releaseOn": "2027-02",
+      "existingId": "423d5368-c6db-8120-9794-c2a97137008d"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:홍준용:course:Tactics & Strategies:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "Tactics & Strategies",
+      "teacher": "홍준용",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 강좌 로드맵에서 시작 월 확인",
+      "releaseOn": "2027-03",
+      "existingId": "423d5368-c6db-8174-898b-d08406829f73"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:홍준용:course:CONTACT Red:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "CONTACT Red",
+      "teacher": "홍준용",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 강좌 로드맵에서 시작 월 확인",
+      "releaseOn": "2027-06",
+      "existingId": "423d5368-c6db-812b-acbe-db0378e82512"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:홍준용:course:ICL:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "ICL",
+      "teacher": "홍준용",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 강좌 로드맵에서 시작 월 확인",
+      "releaseOn": "2027-09",
+      "existingId": "423d5368-c6db-813c-82e9-fd7d5b7b37cb"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:홍준용:course:BLITZ 모의고사:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "BLITZ 모의고사",
+      "teacher": "홍준용",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 로드맵에 실전 모의고사로 명시되어 탐색 제외",
+      "releaseOn": "2027-05",
+      "existingId": "423d5368-c6db-81d1-ab1d-fb5b343c0976"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:홍준용:book:CONTACT Blue:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "CONTACT Blue",
+      "teacher": "홍준용",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-02"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:홍준용:book:Tactics & Strategies:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "Tactics & Strategies",
+      "teacher": "홍준용",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-03"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:홍준용:book:CONTACT Red:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "CONTACT Red",
+      "teacher": "홍준용",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-06"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:세젤쉬 복보마 · 대수:대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "세젤쉬 복보마 · 대수",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "개념/기초",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-02"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:세젤쉬 복보마 · 미적분Ⅰ:미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "세젤쉬 복보마 · 미적분Ⅰ",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "개념/기초",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-02"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:세젤쉬 복보마 · 확률과 통계:확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "세젤쉬 복보마 · 확률과 통계",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "개념/기초",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-02"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:미친개념 · 대수:대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "미친개념 · 대수",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "실전 개념/스킬",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2026-12-18"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:미친개념 · 미적분Ⅰ:미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "미친개념 · 미적분Ⅰ",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "실전 개념/스킬",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2026-12-18"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:미친개념 · 확률과 통계:확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "미친개념 · 확률과 통계",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "실전 개념/스킬",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2026-12-18"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:미친기분 시작편 · 대수:대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "미친기분 시작편 · 대수",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "기출",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-01-11"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:미친기분 시작편 · 미적분Ⅰ:미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "미친기분 시작편 · 미적분Ⅰ",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "기출",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-01-11"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:미친기분 시작편 · 확률과 통계:확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "미친기분 시작편 · 확률과 통계",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "기출",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-01-11"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:미친기분 완성편 · 대수:대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "미친기분 완성편 · 대수",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "기출",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-01-18"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:미친기분 완성편 · 미적분Ⅰ:미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "미친기분 완성편 · 미적분Ⅰ",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "기출",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-01-25"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:미친기분 완성편 · 확률과 통계:확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "미친기분 완성편 · 확률과 통계",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "기출",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-02-01"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:N티켓 시즌 1 · 대수:대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "N티켓 시즌 1 · 대수",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-02"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:N티켓 시즌 1 · 미적분Ⅰ:미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "N티켓 시즌 1 · 미적분Ⅰ",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-02"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:N티켓 시즌 1 · 확률과 통계:확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "N티켓 시즌 1 · 확률과 통계",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-02"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:N티켓 시즌 2 · 대수:대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "N티켓 시즌 2 · 대수",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-04"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:N티켓 시즌 2 · 미적분Ⅰ:미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "N티켓 시즌 2 · 미적분Ⅰ",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-04"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:N티켓 시즌 2 · 확률과 통계:확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "N티켓 시즌 2 · 확률과 통계",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-04"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:book:하루4점10개 하사십:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "하루4점10개 하사십",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-06"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이명학:book:R’gorithm:독해",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "R’gorithm",
+      "teacher": "이명학",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-01"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이명학:book:Read N’ Logic · 빈칸완성:독해",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "Read N’ Logic · 빈칸완성",
+      "teacher": "이명학",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-03"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이명학:book:Read N’ Logic · 순서/삽입:독해",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "Read N’ Logic · 순서/삽입",
+      "teacher": "이명학",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-03"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이명학:book:F!NAL 그럼에도 불구하고:독해",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "F!NAL 그럼에도 불구하고",
+      "teacher": "이명학",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2027-09"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:정승제:book:십사십칠:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "십사십칠",
+      "teacher": "정승제",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/teacher/main.asp?teacher_id=200180",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "evidenceNote": "고3/N수 공식 커리큘럼의 필수 N제 문제지"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이지영:course:심.기.일.전:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "심.기.일.전",
+      "teacher": "이지영",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "423d5368-c6db-81d8-b412-cd7c860f0af6"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이지영:course:4STEP 문제풀이:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "4STEP 문제풀이",
+      "teacher": "이지영",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "N제",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "423d5368-c6db-8176-ba9b-e9a3be93067e"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이지영:course:4STEP 프리파이널:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "4STEP 프리파이널",
+      "teacher": "이지영",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "N제",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "423d5368-c6db-8187-a0f6-f58fbcfbbf93"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "이규철:[통합과학] New 2028 리터-러쉬",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "리터-러쉬",
+      "teacher": "이규철",
+      "status": "listed",
+      "evidenceUrl": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71546",
+      "category": "개념/기초",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 개별 수강 페이지에서 확인"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "이규철:[통합과학] New 2028 이규철의 개념 기본 300제",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "개념 기본 300제",
+      "teacher": "이규철",
+      "status": "listed",
+      "evidenceUrl": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71584",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 개별 수강 페이지에서 확인"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "이규철:[통합과학] New 2028 통개철",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "통개철",
+      "teacher": "이규철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71754",
+      "category": "개념/기초",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 강좌 개강 일정 확인",
+      "releaseOn": "2026-12-16"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35195",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "통개철",
+      "teacher": "이규철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35195",
+      "category": "개념/기초",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 강좌 상세의 주교재 입고 예정일 확인",
+      "releaseOn": "2026-12-16"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이규철:course:통문철:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "통문철",
+      "teacher": "이규철",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "423d5368-c6db-8159-be5c-e9567fa19a91"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이규철:course:문풀 심화 400제:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "문풀 심화 400제",
+      "teacher": "이규철",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "423d5368-c6db-81af-bf12-cdf8969d9c1a"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이규철:course:수능 실전 500제:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "수능 실전 500제",
+      "teacher": "이규철",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이규철:course:기분처리:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "기분처리",
+      "teacher": "이규철",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "기출",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개",
+      "existingId": "423d5368-c6db-81f2-b705-ed05ca448ef7"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:반주원:course:리터치 핵심 정리:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "리터치 핵심 정리",
+      "teacher": "반주원",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:반주원:course:라스트 파이널:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "라스트 파이널",
+      "teacher": "반주원",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:최진기:course:배개앞 개념정리반 Ⅰ:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "배개앞 개념정리반 Ⅰ",
+      "teacher": "최진기",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "개념/기초",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:최진기:course:배개앞 문제풀이반:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "배개앞 문제풀이반",
+      "teacher": "최진기",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "N제",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:최진기:course:배개앞 개념정리반 Ⅱ:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "배개앞 개념정리반 Ⅱ",
+      "teacher": "최진기",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:양서현:course:BOOSTER 기출:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "BOOSTER 기출",
+      "teacher": "양서현",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "기출",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:양서현:course:MISSION POSSIBLE:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "MISSION POSSIBLE",
+      "teacher": "양서현",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:양서현:course:CODE BREAKER:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "CODE BREAKER",
+      "teacher": "양서현",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:양서현:course:AVENGERS:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "AVENGERS",
+      "teacher": "양서현",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:양서현:course:MULTIVERSE N제:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "MULTIVERSE N제",
+      "teacher": "양서현",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "N제",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:양서현:course:END GAME:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "END GAME",
+      "teacher": "양서현",
+      "status": "scheduled",
+      "evidenceUrl": "https://event.etoos.com/ets.html",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼에서 항목을 확인했으며 세부 일정은 미공개"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이승헌X김미향:book:STANDARD 개념완성:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "STANDARD 개념완성",
+      "teacher": "이승헌X김미향",
+      "status": "scheduled",
+      "evidenceUrl": "https://www8.etoos.com/teacher/main.asp?TEACHER_ID=200565",
+      "category": "개념/기초",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "이투스 공식 교재 패스의 교재 단독 구성 및 입고 일정 확인. 모의고사 구성 제외.",
+      "releaseOn": "2026-12"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이승헌X김미향:book:DEPTH 수특&심화완성:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "DEPTH 수특&심화완성",
+      "teacher": "이승헌X김미향",
+      "status": "scheduled",
+      "evidenceUrl": "https://www8.etoos.com/teacher/main.asp?TEACHER_ID=200565",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "이투스 공식 교재 패스의 교재 단독 구성 및 입고 일정 확인. 모의고사 구성 제외.",
+      "releaseOn": "2027-03"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이승헌X김미향:book:INSIGHT 수완&문제풀이:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "INSIGHT 수완&문제풀이",
+      "teacher": "이승헌X김미향",
+      "status": "scheduled",
+      "evidenceUrl": "https://www8.etoos.com/teacher/main.asp?TEACHER_ID=200565",
+      "category": "N제",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "이투스 공식 교재 패스의 교재 단독 구성 및 입고 일정 확인. 모의고사 구성 제외.",
+      "releaseOn": "2027-07"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:이승헌X김미향:book:JUST ONE 파이널:",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "JUST ONE 파이널",
+      "teacher": "이승헌X김미향",
+      "status": "scheduled",
+      "evidenceUrl": "https://www8.etoos.com/teacher/main.asp?TEACHER_ID=200565",
+      "category": "실전개념/스킬",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "evidenceNote": "이투스 공식 교재 패스의 교재 단독 구성 및 입고 일정 확인. 모의고사 구성 제외.",
+      "releaseOn": "2027-09"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71814",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "T.EX.T 종합",
+      "teacher": "박광일",
+      "status": "scheduled",
+      "evidenceUrl": "https://www6.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71814",
+      "category": "개념/기초",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 강좌 개강 일정 확인",
+      "releaseOn": "2026-12-16",
+      "lessonCount": 10,
+      "price": "강좌 33,000원 / 교재 25,000원"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35482",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "T.EX.T 종합",
+      "teacher": "박광일",
+      "status": "scheduled",
+      "evidenceUrl": "https://www6.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71814",
+      "category": "개념/기초",
+      "areas": [
+        "독서",
+        "문학",
+        "언어"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 교재 출간 일정 확인",
+      "releaseOn": "2026-12-18",
+      "price": "교재 25,000원"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71803",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "킬픽 - 경우의 수",
+      "teacher": "김성호",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71803",
+      "category": "개념/기초",
+      "areas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 2028 커리큘럼의 강좌 개강 일정 확인",
+      "releaseOn": "2026-12-21"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:course:미친개념",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "미친개념",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "실전 개념/스킬",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "existingId": "0ebd5368-c6db-8294-a507-0101483b62da",
+      "evidenceNote": "공식 2028 커리큘럼에 수록. 공식 페이지의 교재 출시 일정은 교재에만 반영했으며 강좌 개강일은 개별 판매 페이지에서 재확인."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:course:미친기분 시작편",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "미친기분 시작편",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "기출",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "existingId": "423d5368-c6db-81e7-af31-e38ce0a2f25b",
+      "evidenceNote": "공식 2028 커리큘럼에 수록. 공식 페이지의 교재 출시 일정은 교재에만 반영했으며 강좌 개강일은 개별 판매 페이지에서 재확인."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:course:미친기분 완성편",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "미친기분 완성편",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "기출",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "existingId": "423d5368-c6db-81a8-97d8-c925459ad74d",
+      "evidenceNote": "공식 2028 커리큘럼에 수록. 공식 페이지의 교재 출시 일정은 교재에만 반영했으며 강좌 개강일은 개별 판매 페이지에서 재확인."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:course:N티켓 시즌 1",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "N티켓 시즌 1",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "existingId": "423d5368-c6db-8135-bb9e-ef33e545025c",
+      "evidenceNote": "공식 2028 커리큘럼에 수록. 공식 페이지의 교재 출시 일정은 교재에만 반영했으며 강좌 개강일은 개별 판매 페이지에서 재확인."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:course:N티켓 시즌 2",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "N티켓 시즌 2",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "existingId": "423d5368-c6db-819d-b3c0-e67f3078f064",
+      "evidenceNote": "공식 2028 커리큘럼에 수록. 공식 페이지의 교재 출시 일정은 교재에만 반영했으며 강좌 개강일은 개별 판매 페이지에서 재확인."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이미지:course:하루4점10개 하사십",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "하루4점10개 하사십",
+      "teacher": "이미지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "category": "N제",
+      "areas": [
+        "대수",
+        "미적분Ⅰ",
+        "확률과 통계"
+      ],
+      "existingId": "423d5368-c6db-8166-8561-cf4c7648dc4b",
+      "evidenceNote": "공식 2028 커리큘럼에 수록. 공식 페이지의 교재 출시 일정은 교재에만 반영했으며 강좌 개강일은 개별 판매 페이지에서 재확인."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이명학:course:R'gorithm",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "R'gorithm",
+      "teacher": "이명학",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "existingId": "423d5368-c6db-81b8-a89a-c077dbaaf87c",
+      "evidenceNote": "공식 2028 커리큘럼에 수록. 공식 페이지의 교재 출시 일정은 교재에만 반영했으며 강좌 개강일은 개별 판매 페이지에서 재확인."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이명학:course:Read N' Logic",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "Read N' Logic",
+      "teacher": "이명학",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "existingId": "423d5368-c6db-81ee-8901-e47588312e68",
+      "evidenceNote": "공식 2028 커리큘럼에 수록. 공식 페이지의 교재 출시 일정은 교재에만 반영했으며 강좌 개강일은 개별 판매 페이지에서 재확인."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "curriculum:2028:이명학:course:F!NAL 그럼에도 불구하고",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "F!NAL 그럼에도 불구하고",
+      "teacher": "이명학",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "category": "독해",
+      "areas": [
+        "독해"
+      ],
+      "existingId": "423d5368-c6db-81a7-93bc-da24d51c80bb",
+      "evidenceNote": "공식 2028 커리큘럼에 수록. 공식 페이지의 교재 출시 일정은 교재에만 반영했으며 강좌 개강일은 개별 판매 페이지에서 재확인."
+    }
+  ],
+  "passPrices": [
+    {
+      "id": "haewon-premium",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/536",
+      "options": [
+        {
+          "label": "공식 판매가",
+          "amount": 643500
+        }
+      ]
+    },
+    {
+      "id": "haewon-premium-plus",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/536",
+      "options": [
+        {
+          "label": "공식 판매가",
+          "amount": 751500
+        }
+      ]
+    },
+    {
+      "id": "haewon-signature",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/536",
+      "options": [
+        {
+          "label": "공식 판매가",
+          "amount": 478800
+        }
+      ]
+    },
+    {
+      "id": "haewon-signature-plus",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/536",
+      "options": [
+        {
+          "label": "공식 판매가",
+          "amount": 586800
+        }
+      ]
+    },
+    {
+      "id": "haewon-standard",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/537",
+      "options": [
+        {
+          "label": "공식 판매가",
+          "amount": 397800
+        }
+      ]
+    },
+    {
+      "id": "haewon-standard-plus",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/537",
+      "options": [
+        {
+          "label": "공식 판매가",
+          "amount": 505800
+        }
+      ]
+    },
+    {
+      "id": "hansu",
+      "evidenceUrl": "https://ihansu.co.kr/product/detail.html?product_no=222",
+      "options": [
+        {
+          "label": "수능 완주 패키지 판매가",
+          "amount": 387600
+        }
+      ]
+    },
+    {
+      "id": "sangsang",
+      "evidenceUrl": "https://m12.etoos.com/books/bookdetail.asp?book_id=B35230",
+      "options": [
+        {
+          "label": "상상 PASS 판매가",
+          "amount": 419200
+        }
+      ]
+    }
+  ]
+}

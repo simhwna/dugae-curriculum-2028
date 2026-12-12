@@ -342,7 +342,11 @@ document.addEventListener('click',e=>{
  const helpLink=e.target.closest('[data-help-link]');if(helpLink){e.preventDefault();document.querySelector(helpLink.getAttribute('href'))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});return;}
  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,id=b.dataset.id,m=Number(b.dataset.month);
  if(a==='navigate'){if(b.dataset.allSubjects==='true'){ui.subject='all';resetFilters();}navigate(b.dataset.route);}
- else if(a==='subject'){ui.subject=ui.route!=='catalog'&&ui.subject===b.dataset.subject?'all':b.dataset.subject;resetFilters();render();}
+ else if(a==='subject'){
+  const subject=ui.route!=='catalog'&&ui.subject===b.dataset.subject?'all':b.dataset.subject;
+  if(subject!==ui.subject)Object.assign(ui,{advanced:false,passControlsOpen:false,otherPassesOpen:false});
+  ui.subject=subject;resetFilters();render();
+ }
  else if(a==='category'){ui.category=b.dataset.value;ui.limit=CATALOG_PAGE_SIZE;render();}
  else if(a==='filters'){ui.advanced=!ui.advanced;render();}
  else if(a==='filters-reset'){Object.assign(ui,{teacher:'all',store:'all',lecture:'all',area:'all',limit:CATALOG_PAGE_SIZE});render();}

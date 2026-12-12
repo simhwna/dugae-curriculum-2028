@@ -110,7 +110,7 @@ function costSummary(items,style='plan'){
  const price=p=>!p.known&&p.unknown?'미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
  const rows=selectedPasses.map(pass=>{
   const cost=state.passCosts[pass.id];
-  return `<div><span>${esc(pass.label)}</span><button class="text-btn pass-price-edit" data-action="pass-price" data-id="${esc(pass.id)}" data-focus-key="price-${esc(pass.id)}" aria-label="${esc(pass.label)} 가격 수정">${cost?won(cost.amount):'가격 입력'}</button></div>`;
+  return `<div><span>${esc(pass.label)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,style)}</span></div>`;
  }).join('');
  return `<div class="cost-summary ${style==='rail'?'rail-cost':'plan-cost panel'}">
   <dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>
@@ -148,12 +148,24 @@ function fullPrices(course){
   <details class="original-price"><summary>패스 적용 전 가격</summary>${original}</details>`;
 }
 
+function defaultPassPrice(quote){
+ return quote?.options?.length?Math.min(...quote.options.map(option=>option.amount)):null;
+}
+
+function passPriceEdit(pass,scope){
+ const label=esc(pass.label)+' 가격 수정';
+ return `<button type="button" class="icon-btn pass-price-edit" data-action="pass-price" data-id="${esc(pass.id)}" data-focus-key="price-${scope}-${esc(pass.id)}" aria-label="${label}" title="${label}">${icon('edit')}</button>`;
+}
+
 function passControls(){
  const count=state.passes.length;
- const choices=passes=>passes.map(pass=>`
-  <div class="pass-choice"><label><input type="checkbox" data-pass="${esc(pass.id)}" data-focus-key="pass-${esc(pass.id)}" ${state.passes.includes(pass.id)?'checked':''}>
+ const choices=passes=>passes.map(pass=>{
+  const owned=state.passes.includes(pass.id);
+  const source=pass.books&&pass.source?`<a class="pass-source" href="${esc(pass.source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(pass.label)} 구성 보기">${icon('external')}</a>`:'';
+  return `<div class="pass-choice"><label><input type="checkbox" data-pass="${esc(pass.id)}" data-focus-key="pass-${esc(pass.id)}" ${owned?'checked':''}>
    ${pass.store&&VENDOR_ICONS[pass.store]?`<img class="vendor-icon" src="${VENDOR_ICONS[pass.store]}" width="18" height="18" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(pass.label)}</span></label>
-   ${pass.books&&pass.source?`<a class="pass-source" href="${esc(pass.source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(pass.label)} 구성 보기">${icon('external')}</a>`:''}</div>`).join('');
+   ${owned?passPriceEdit(pass,'control'):source}</div>`;
+ }).join('');
  return `<details class="pass-settings" id="pass-settings" ${ui.passControlsOpen?'open':''}>
   <summary>${icon('ticket')}<span>수강 패스</span><span class="pass-setting-count">${count?`${count}개 적용`:'선택 없음'}</span>${icon('down','pass-chevron')}</summary>
   <div class="pass-settings-fields">
@@ -178,8 +190,7 @@ async function openPassPrice(id){
  const data=published||CATALOG;
  const quote=data.passPrices?.[id];
  const recorded=state.passCosts[id];
- const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
- const suggested=quote?.checkedOn===today&&quote.options.length===1?quote.options[0].amount:'';
+ const suggested=defaultPassPrice(quote)??'';
  const link=quote?.source||pass.source;
  dialog.innerHTML=`<form class="dialog-layout" id="pass-price-form" data-pass-id="${esc(id)}">${heading}<div class="dialog-body">
   ${link&&safeURL(link)?`<a class="price-source" href="${esc(link)}" target="_blank" rel="noopener noreferrer">판매처에서 오늘 가격 보기 ${icon('external')}</a>`:''}
@@ -212,14 +223,13 @@ function applyPass(id,amount){
  else state.passCosts[id]={amount,savedAt:new Date().toISOString()};
  owned.add(id);
  state.passes=PASSES.filter(pass=>owned.has(pass.id)).map(pass=>pass.id);
- ui.passControlsOpen=true;
  persist();render();
 }
 
 function changePass(input){
  const id=input.dataset.pass;
  ui.passControlsOpen=true;
- if(input.checked){input.checked=false;openPassPrice(id);return;}
+ if(input.checked){applyPass(id,defaultPassPrice(CATALOG.passPrices?.[id]));return;}
  state.passes=state.passes.filter(pass=>pass!==id);
  delete state.passCosts[id];
  persist();render();

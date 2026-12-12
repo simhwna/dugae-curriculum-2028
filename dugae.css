@@ -271,7 +271,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pass-primary { align-items:center; }
 .other-pass-toggle { min-height:38px; padding:5px 10px; gap:6px; font-size:14px; }
 .other-pass-toggle[aria-expanded=true] svg { transform:rotate(180deg); }
-.pass-price-edit { margin-left:2px; padding:4px; font-size:12px; line-height:1.25; color:var(--accent-ink); min-height:36px; }
+.pass-price-edit { width:32px; height:36px; flex:0 0 32px; color:var(--accent-ink); }
+.pass-price-edit svg { width:15px; height:15px; }
+.book-pass-choices .pass-price-edit { flex-basis:36px; align-self:center; border-left:1px solid var(--line); border-radius:0; }
+.pass-cost-value { display:inline-flex; align-items:center; flex-shrink:0; gap:3px; }
 .pass-cost-breakdown { margin-top:8px; border-top:1px solid var(--line); padding-top:7px; display:grid; gap:5px; }
 .pass-cost-breakdown > div { display:flex; justify-content:space-between; gap:6px; color:var(--muted); }
 .plan-cost dl { grid-template-columns:repeat(4,minmax(0,1fr)); }
@@ -284,6 +287,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .pass-primary .pass-choice label,.other-pass-toggle { padding:4px 6px; font-size:12px; gap:4px; }
  .pass-primary .vendor-icon { display:none; }
  .pass-primary .pass-choice input { width:14px; height:14px; }
+ .pass-primary { align-items:flex-start; }
+ .pass-primary .pass-choice { display:grid; justify-items:center; }
+ .pass-primary .pass-price-edit { height:28px; }
 }
 
 .book-pass-choices[hidden] { display:none; }

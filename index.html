@@ -348,7 +348,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pass-primary { align-items:center; }
 .other-pass-toggle { min-height:38px; padding:5px 10px; gap:6px; font-size:14px; }
 .other-pass-toggle[aria-expanded=true] svg { transform:rotate(180deg); }
-.pass-price-edit { margin-left:2px; padding:4px; font-size:12px; line-height:1.25; color:var(--accent-ink); min-height:36px; }
+.pass-price-edit { width:32px; height:36px; flex:0 0 32px; color:var(--accent-ink); }
+.pass-price-edit svg { width:15px; height:15px; }
+.book-pass-choices .pass-price-edit { flex-basis:36px; align-self:center; border-left:1px solid var(--line); border-radius:0; }
+.pass-cost-value { display:inline-flex; align-items:center; flex-shrink:0; gap:3px; }
 .pass-cost-breakdown { margin-top:8px; border-top:1px solid var(--line); padding-top:7px; display:grid; gap:5px; }
 .pass-cost-breakdown > div { display:flex; justify-content:space-between; gap:6px; color:var(--muted); }
 .plan-cost dl { grid-template-columns:repeat(4,minmax(0,1fr)); }
@@ -361,6 +364,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .pass-primary .pass-choice label,.other-pass-toggle { padding:4px 6px; font-size:12px; gap:4px; }
  .pass-primary .vendor-icon { display:none; }
  .pass-primary .pass-choice input { width:14px; height:14px; }
+ .pass-primary { align-items:flex-start; }
+ .pass-primary .pass-choice { display:grid; justify-items:center; }
+ .pass-primary .pass-price-edit { height:28px; }
 }
 
 .book-pass-choices[hidden] { display:none; }
@@ -488,6 +494,7 @@ const VENDOR_ICONS={
  '대성인라이브':'https://cdnimg.mimacstudy.com/FRONT/icon/favicon.ico',
  '이투스':'https://img.etoos.com/enp/front/main/icons/favicon.ico',
  '시대인재북스':'https://img.sdij.com/common/favicon.png',
+ '시대인재C':'https://img.sdij.com/common/favicon.png',
  '시대인재 라이브':'https://www.sdijon.com/assets/images/shortcut-180.png'
 };
 const CATALOG_PAGE_SIZE=50;
@@ -538,15 +545,22 @@ function displayAreas(c){
  return c.filterAreas?.length?c.filterAreas:FILTER_AREAS[c.subject];
 }
 function isCourse(c){return c.hasLectures??c.lecture;}
+function plannedDate(date,month){
+ if(!month)return '';
+ const day=date?.length===10?Number(date.slice(8))+'일':'';
+ return [month+'월',day].filter(Boolean).join(' ');
+}
 function releaseLabel(c){
  if(c.status!=='scheduled')return '';
- return c.releaseMonth?c.releaseMonth+'월 출시 예정':'미출시';
+ const date=plannedDate(c.releaseOn,c.releaseMonth);
+ return date?date+(c.lecture?' 개강 예정':' 출시 예정'):'미출시';
 }
 function releaseText(c){
  const main=releaseLabel(c);
- if(!c.bookScheduled||c.status==='scheduled'&&c.bookReleaseMonth===c.releaseMonth)return main;
- const book=c.bookReleaseMonth?c.bookReleaseMonth+'월 출시 예정':'미출시';
- return [main,'교재 '+book].filter(Boolean).join(' · ');
+ if(!c.bookScheduled)return main;
+ const bookDate=plannedDate(c.bookReleaseOn,c.bookReleaseMonth);
+ if(c.status==='scheduled'&&bookDate===plannedDate(c.releaseOn,c.releaseMonth))return main;
+ return [main,bookDate?'교재 '+bookDate+' 출시 예정':'교재 미출시'].filter(Boolean).join(' · ');
 }
 function vendorMark(store){
  const source=Object.hasOwn(VENDOR_ICONS,store)?VENDOR_ICONS[store]:null;
@@ -607,7 +621,7 @@ function compactTitle(value){
 function familyKey(c, name){
  const prefix=c.teacher+'의 ';
  const title=c.teacher&&name.startsWith(prefix)?name.slice(prefix.length):name;
- return JSON.stringify([c.subject,c.store,c.teacher,c.academicYear||2028,compactTitle(title.replace(/\s+수능\s*개념(?=\s)/gu,''))]);
+ return JSON.stringify([c.subject,c.store,c.teacher,c.academicYear||2028,compactTitle(cleanTitle(title).replace(/\s+수능\s*개념(?=\s)/gu,''))]);
 }
 
 function officialProduct(c){
@@ -620,8 +634,10 @@ function officialProduct(c){
 
 function offerKey(c){
  const variant=variantInfo(c);
- const areas=variant.area?[variant.area]:c.areas;
- return JSON.stringify([familyKey(c,variant.name),unique(areas.map(normalizeArea)).sort()]);
+ const areas=unique((variant.area?[variant.area]:c.areas).map(normalizeArea)).sort();
+ const integrated={so:['통합사회1','통합사회2'],sc:['통합과학1','통합과학2']}[c.subject];
+ const wholeSubject=integrated&&areas.length===2&&integrated.every(area=>areas.includes(area));
+ return JSON.stringify([familyKey(c,variant.name),wholeSubject?[]:areas]);
 }
 
 function groupBy(items,keyFor){
@@ -654,7 +670,7 @@ function joinOffers(records){
  return {
   ...common,areas:course.areas.length?course.areas:book.areas,
   offerArea:variantInfo(course,false).area||scope,
-  bookScheduled:book.status==='scheduled',bookReleaseMonth:book.releaseMonth,
+  bookScheduled:book.status==='scheduled',bookReleaseMonth:book.releaseMonth,bookReleaseOn:book.releaseOn,
  };
 }
 
@@ -909,7 +925,7 @@ function costSummary(items,style='plan'){
  const price=p=>!p.known&&p.unknown?'미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
  const rows=selectedPasses.map(pass=>{
   const cost=state.passCosts[pass.id];
-  return `<div><span>${esc(pass.label)}</span><button class="text-btn pass-price-edit" data-action="pass-price" data-id="${esc(pass.id)}" data-focus-key="price-${esc(pass.id)}" aria-label="${esc(pass.label)} 가격 수정">${cost?won(cost.amount):'가격 입력'}</button></div>`;
+  return `<div><span>${esc(pass.label)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,style)}</span></div>`;
  }).join('');
  return `<div class="cost-summary ${style==='rail'?'rail-cost':'plan-cost panel'}">
   <dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>
@@ -947,12 +963,24 @@ function fullPrices(course){
   <details class="original-price"><summary>패스 적용 전 가격</summary>${original}</details>`;
 }
 
+function defaultPassPrice(quote){
+ return quote?.options?.length?Math.min(...quote.options.map(option=>option.amount)):null;
+}
+
+function passPriceEdit(pass,scope){
+ const label=esc(pass.label)+' 가격 수정';
+ return `<button type="button" class="icon-btn pass-price-edit" data-action="pass-price" data-id="${esc(pass.id)}" data-focus-key="price-${scope}-${esc(pass.id)}" aria-label="${label}" title="${label}">${icon('edit')}</button>`;
+}
+
 function passControls(){
  const count=state.passes.length;
- const choices=passes=>passes.map(pass=>`
-  <div class="pass-choice"><label><input type="checkbox" data-pass="${esc(pass.id)}" data-focus-key="pass-${esc(pass.id)}" ${state.passes.includes(pass.id)?'checked':''}>
+ const choices=passes=>passes.map(pass=>{
+  const owned=state.passes.includes(pass.id);
+  const source=pass.books&&pass.source?`<a class="pass-source" href="${esc(pass.source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(pass.label)} 구성 보기">${icon('external')}</a>`:'';
+  return `<div class="pass-choice"><label><input type="checkbox" data-pass="${esc(pass.id)}" data-focus-key="pass-${esc(pass.id)}" ${owned?'checked':''}>
    ${pass.store&&VENDOR_ICONS[pass.store]?`<img class="vendor-icon" src="${VENDOR_ICONS[pass.store]}" width="18" height="18" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(pass.label)}</span></label>
-   ${pass.books&&pass.source?`<a class="pass-source" href="${esc(pass.source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(pass.label)} 구성 보기">${icon('external')}</a>`:''}</div>`).join('');
+   ${owned?passPriceEdit(pass,'control'):source}</div>`;
+ }).join('');
  return `<details class="pass-settings" id="pass-settings" ${ui.passControlsOpen?'open':''}>
   <summary>${icon('ticket')}<span>수강 패스</span><span class="pass-setting-count">${count?`${count}개 적용`:'선택 없음'}</span>${icon('down','pass-chevron')}</summary>
   <div class="pass-settings-fields">
@@ -977,8 +1005,7 @@ async function openPassPrice(id){
  const data=published||CATALOG;
  const quote=data.passPrices?.[id];
  const recorded=state.passCosts[id];
- const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
- const suggested=quote?.checkedOn===today&&quote.options.length===1?quote.options[0].amount:'';
+ const suggested=defaultPassPrice(quote)??'';
  const link=quote?.source||pass.source;
  dialog.innerHTML=`<form class="dialog-layout" id="pass-price-form" data-pass-id="${esc(id)}">${heading}<div class="dialog-body">
   ${link&&safeURL(link)?`<a class="price-source" href="${esc(link)}" target="_blank" rel="noopener noreferrer">판매처에서 오늘 가격 보기 ${icon('external')}</a>`:''}
@@ -1011,14 +1038,13 @@ function applyPass(id,amount){
  else state.passCosts[id]={amount,savedAt:new Date().toISOString()};
  owned.add(id);
  state.passes=PASSES.filter(pass=>owned.has(pass.id)).map(pass=>pass.id);
- ui.passControlsOpen=true;
  persist();render();
 }
 
 function changePass(input){
  const id=input.dataset.pass;
  ui.passControlsOpen=true;
- if(input.checked){input.checked=false;openPassPrice(id);return;}
+ if(input.checked){applyPass(id,defaultPassPrice(CATALOG.passPrices?.[id]));return;}
  state.passes=state.passes.filter(pass=>pass!==id);
  delete state.passCosts[id];
  persist();render();
@@ -1318,7 +1344,11 @@ document.addEventListener('click',e=>{
  const helpLink=e.target.closest('[data-help-link]');if(helpLink){e.preventDefault();document.querySelector(helpLink.getAttribute('href'))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});return;}
  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,id=b.dataset.id,m=Number(b.dataset.month);
  if(a==='navigate'){if(b.dataset.allSubjects==='true'){ui.subject='all';resetFilters();}navigate(b.dataset.route);}
- else if(a==='subject'){ui.subject=ui.route!=='catalog'&&ui.subject===b.dataset.subject?'all':b.dataset.subject;resetFilters();render();}
+ else if(a==='subject'){
+  const subject=ui.route!=='catalog'&&ui.subject===b.dataset.subject?'all':b.dataset.subject;
+  if(subject!==ui.subject)Object.assign(ui,{advanced:false,passControlsOpen:false,otherPassesOpen:false});
+  ui.subject=subject;resetFilters();render();
+ }
  else if(a==='category'){ui.category=b.dataset.value;ui.limit=CATALOG_PAGE_SIZE;render();}
  else if(a==='filters'){ui.advanced=!ui.advanced;render();}
  else if(a==='filters-reset'){Object.assign(ui,{teacher:'all',store:'all',lecture:'all',area:'all',limit:CATALOG_PAGE_SIZE});render();}

@@ -22,6 +22,7 @@ SOURCES = {
     "daesung": ("대성마이맥", "https://www.mimacstudy.com/main/main.ds", ("mimacstudy.com",)),
     "etoos": ("이투스", "https://www.etoos.com/lecture/TotalLecture.asp", ("etoos.com",)),
     "books": ("시대인재북스", "https://www.sdijbooks.com/books/main", ("sdijbooks.com",)),
+    "sdijc": ("시대인재C", "https://contents.sdij.com/", ("contents.sdij.com", "sdijc.com")),
     "sdijlive": ("시대인재 라이브", "https://www.sdijon.com/course/curriculum", ("sdijon.com", "sdij.com")),
     "mive": ("대성인라이브", "https://www.mimacstudy.com/mive/miveMain.ds", ("mimacstudy.com",)),
     "yigam": ("이감", "https://www.yigam.co.kr/shop/item.php?it_id=1795420344", ("yigam.co.kr", "megastudy.net", "etoos.com")),
@@ -217,7 +218,11 @@ def apply_row(conn, row, batch_id, reviewed):
         payload["lessonCount"] = count
     if "releaseOn" in row:
         release = row["releaseOn"]
-        payload["releaseOn"] = date.fromisoformat(release).isoformat() if release else None
+        if release and re.fullmatch(r"\d{4}-\d{2}", release):
+            date.fromisoformat(release + "-01")
+            payload["releaseOn"] = release
+        else:
+            payload["releaseOn"] = date.fromisoformat(release).isoformat() if release else None
     if "coveredPasses" in row:
         passes = row["coveredPasses"]
         if not isinstance(passes, list) or any(not isinstance(p, str) or p not in BOOK_PASSES for p in passes):
