@@ -26,7 +26,7 @@ SOURCES = {
     "sdijlive": ("시대인재 라이브", "https://www.sdijon.com/course/curriculum", ("sdijon.com", "sdij.com")),
     "mive": ("대성인라이브", "https://www.mimacstudy.com/mive/miveMain.ds", ("mimacstudy.com",)),
     "yigam": ("이감", "https://www.yigam.co.kr/shop/item.php?it_id=1795420344", ("yigam.co.kr", "megastudy.net", "etoos.com")),
-    "sangsang": ("상상", "https://imaginecne.com/store/", ("imaginecne.com", "megastudy.net")),
+    "sangsang": ("상상", "https://imaginecne.com/store/", ("imaginecne.com", "megastudy.net", "etoos.com")),
     "hansu": ("한수", "https://www.ihansu.com/", ("ihansu.com", "ihansu.co.kr")),
     "batang": ("바탕", "https://www.battant.net/", ("battant.net", "megastudy.net")),
 }
