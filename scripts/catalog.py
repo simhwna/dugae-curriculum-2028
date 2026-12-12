@@ -57,6 +57,10 @@ CREATE TABLE IF NOT EXISTS book_passes (
     id TEXT PRIMARY KEY, label TEXT NOT NULL, family TEXT NOT NULL, status TEXT NOT NULL,
     evidence TEXT NOT NULL, reviewed TEXT NOT NULL, item_ids TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS pass_prices (
+    id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources(code), evidence TEXT NOT NULL,
+    reviewed TEXT NOT NULL, options TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS coverage (
     batch_id TEXT NOT NULL REFERENCES batches(id), source TEXT NOT NULL REFERENCES sources(code),
     scope TEXT NOT NULL, state TEXT NOT NULL, source_url TEXT NOT NULL, note TEXT NOT NULL,
@@ -283,6 +287,81 @@ def apply_book_pass(conn, row, reviewed):
         (key, label, family, status, evidence, reviewed, compact(sorted(set(item_ids)))))
 
 
+def apply_lecture_detail(conn, detail, batch_id, reviewed):
+    item_id = text(detail.get("itemId"), 90, "lecture detail ID")
+    item = conn.execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
+    if not item or item["kind"] != "course" or item["source"] not in SOURCES:
+        raise ValueError(f"Unknown course for lecture information: {item_id}")
+    payload = json.loads(item["payload"])
+    prior = payload.get("lectureInfo", {})
+    if prior.get("completed") and detail.get("correctionConfirmed") is not True:
+        return item["source"]
+    if prior.get("checkedOn", "") > reviewed:
+        raise ValueError("Lecture detail is older than the saved observation")
+    count = detail.get("lessonCount")
+    if count is not None:
+        if type(count) is not int or not 1 <= count <= 1500:
+            raise ValueError("Invalid lecture count")
+        payload["lessonCount"] = count
+    info = {**prior, "checkedOn": reviewed,
+            "sourceUrl": checked_url(text(detail.get("evidenceUrl"), 2000, "lecture evidence"), item["source"])}
+    if "summary" in detail:
+        info["summary"] = text(detail["summary"], 160, "course summary")
+    if "completed" in detail:
+        if type(detail["completed"]) is not bool:
+            raise ValueError("Invalid course completion status")
+        info["completed"] = detail["completed"]
+    if "durationSeconds" in detail:
+        seconds = detail["durationSeconds"]
+        method = detail.get("runtimeKind")
+        if type(seconds) is not int or not 1 <= seconds <= 12_000_000 or method not in {"actual", "estimate", "partial"}:
+            raise ValueError("Invalid course running time")
+        info.update(durationSeconds=seconds, runtimeKind=method)
+        if method == "partial":
+            measured = detail.get("measuredLessons")
+            if type(measured) is not int or not 1 <= measured <= payload.get("lessonCount", 1500):
+                raise ValueError("Partial duration requires a verified lesson count")
+            info["measuredLessons"] = measured
+        else:
+            info.pop("measuredLessons", None)
+    payload["lectureInfo"] = info
+    conn.execute("UPDATE items SET payload=? WHERE id=?", (compact(payload), item_id))
+    after = dict(item)
+    after["payload"] = compact(payload)
+    conn.execute("""INSERT INTO history VALUES(?,?,?,?,?)
+                 ON CONFLICT(batch_id,item_id) DO UPDATE SET after_json=excluded.after_json""",
+                 (batch_id,item_id,"update",compact(dict(item)),compact(after)))
+    return item["source"]
+
+
+def apply_pass_price(conn, row, reviewed):
+    key = text(row.get("id"), 80, "pass price ID")
+    valid = {"mega":"mega", "daesung":"daesung", "etoos":"etoos", "yigam":"yigam",
+             "sangsang":"sangsang", "hansu":"hansu", "batang":"batang",
+             "haewon-premium":"books", "haewon-signature":"books", "haewon-standard":"books"}
+    source = valid.get(key)
+    if not source and conn.execute("SELECT 1 FROM book_passes WHERE id=?", (key,)).fetchone():
+        source = "books"
+    if not source:
+        raise ValueError(f"Unknown pass for pricing: {key}")
+    evidence = checked_url(text(row.get("evidenceUrl"), 2000, "pass price evidence"), source)
+    options = row.get("options")
+    if not isinstance(options, list) or not 1 <= len(options) <= 30:
+        raise ValueError("Pass prices require verified options")
+    prices = {}
+    for option in options:
+        label = text(option.get("label"), 100, "pass option")
+        amount = option.get("amount")
+        if label in prices or type(amount) is not int or not 0 <= amount <= 100_000_000:
+            raise ValueError("Invalid or repeated pass price")
+        prices[label] = amount
+    conn.execute("""INSERT INTO pass_prices VALUES(?,?,?,?,?)
+                 ON CONFLICT(id) DO UPDATE SET evidence=excluded.evidence, reviewed=excluded.reviewed,
+                 options=excluded.options WHERE excluded.reviewed>=pass_prices.reviewed""",
+                 (key,source,evidence,reviewed,compact([{"label":l,"amount":n} for l,n in prices.items()])))
+    return source
+
+
 def apply_batch(conn, path):
     raw = path.read_bytes()
     batch = json.loads(raw)
@@ -297,8 +376,11 @@ def apply_batch(conn, path):
     items = batch.get("items")
     coverage = batch.get("coverage")
     book_passes = batch.get("bookPasses", [])
+    details = batch.get("lectureDetails", [])
+    prices = batch.get("passPrices", [])
     if (not isinstance(items, list) or not isinstance(coverage, list) or len(items) > 6000
-            or not isinstance(book_passes, list) or len(book_passes) > 80):
+            or not isinstance(book_passes, list) or len(book_passes) > 80
+            or not isinstance(details, list) or len(details) > 6000 or not isinstance(prices, list) or len(prices) > 100):
         raise ValueError("Invalid research batch")
     seen_markers = set()
     changed_ids = set()
@@ -324,6 +406,22 @@ def apply_batch(conn, path):
             apply_book_pass(conn, row, reviewed)
         if book_passes:
             source_counts["books"] = source_counts.get("books", 0) + len(book_passes)
+        detail_ids = set()
+        for detail in details:
+            item_id = detail.get("itemId")
+            if item_id in detail_ids:
+                raise ValueError("Repeated lecture detail")
+            detail_ids.add(item_id)
+            provider = apply_lecture_detail(conn, detail, guid, reviewed)
+            source_counts[provider] = source_counts.get(provider,0) + 1
+        price_ids = set()
+        for row in prices:
+            key = row.get("id")
+            if key in price_ids:
+                raise ValueError("Repeated pass price")
+            price_ids.add(key)
+            provider = apply_pass_price(conn, row, reviewed)
+            source_counts[provider] = source_counts.get(provider,0) + 1
         declared = set()
         for row in coverage:
             provider = row.get("source")
@@ -369,9 +467,11 @@ def export(conn):
       SELECT c.source,c.scope,c.state,c.source_url,c.note,c.observed_count,b.date
       FROM coverage c JOIN batches b ON c.batch_id=b.id ORDER BY b.date DESC,c.source,c.scope
     """)]
+    pass_prices = {row["id"]: {"source":row["evidence"],"checkedOn":row["reviewed"],"options":json.loads(row["options"])}
+                   for row in conn.execute("SELECT * FROM pass_prices ORDER BY id")}
     snapshot = {"schema":1,"generatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "reviewedOn":latest,"coverage":coverage[:120],"categories":CATEGORIES,
-                "filterAreas":FILTER_AREAS,"bookPasses":book_passes,"items":public}
+                "filterAreas":FILTER_AREAS,"bookPasses":book_passes,"passPrices":pass_prices,"items":public}
     (DATA / "catalog.json").write_text(compact(snapshot)+"\n", encoding="utf-8")
     with (DATA / "verified-courses.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         writer=csv.writer(stream)

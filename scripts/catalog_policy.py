@@ -143,6 +143,9 @@ def exclusion(item, academic_year):
         return "모의고사 포함 연간 패키지"
     if not item.get("lecture"):
         return ""
+    generic = re.sub(r"[\[\]()·,/\s_–—-]", "", EXAM_YEAR.sub("", title))
+    if re.fullmatch(r"(?:독서|문학|비문학|문법|언어|화법|작문|대수|확통|확률과통계|미적분[1I]?|통합사회|통합과학)?특강", generic, re.I):
+        return "단순 특강"
     count = item.get("lessonCount")
     if count is None:
         match = re.search(r"(?:총\s*|^)([1-9]\d?)\s*(?:강|차시|회차)(?![의좌\d])",

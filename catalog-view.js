@@ -218,22 +218,56 @@ function catalogOffers(){
 const catalogItems=catalogOffers();
 const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
 
+function catalogVariant(course){
+ const numbered=course.name.match(/\s*((?:시즌|시리즈|시기|권|편|STEP|PART)\s*\d+|\d+\s*(?:편|권)|[①-⑳]|[상중하]\s*권)$/iu);
+ const variant=variantInfo(numbered?{...course,name:course.name.slice(0,numbered.index).trim()}:course);
+ const edition=numbered?.[1]||'';
+ return {...variant,edition,label:[variant.area,edition].filter(Boolean).join(' · ')};
+}
+
 function catalogGroups(records){
  const families=groupBy(records,c=>{
-  const variant=variantInfo(c);
-  return variant.area&&!c.id.startsWith('custom-')?familyKey(c,variant.name):c.id;
+  const variant=catalogVariant(c);
+  return variant.label&&!c.id.startsWith('custom-')?familyKey(c,variant.name):c.id;
  });
  return families.map(family=>{
-  const offers=family.map(course=>({course,...variantInfo(course)}));
+  const offers=family.map(course=>({course,...catalogVariant(course)}));
   offers.sort((a,b)=>{
-   const order=OFFER_AREAS[a.course.subject];
+   const order=OFFER_AREAS[a.course.subject]||[];
    return order.findIndex(x=>normalizeArea(x)===normalizeArea(a.area))
-    -order.findIndex(x=>normalizeArea(x)===normalizeArea(b.area));
+    -order.findIndex(x=>normalizeArea(x)===normalizeArea(b.area))
+    ||a.edition.normalize('NFKC').localeCompare(b.edition.normalize('NFKC'),'ko',{numeric:true});
   });
-  const {course,area}=offers[0];
-  const key=area&&!course.id.startsWith('custom-')?familyKey(course,offers[0].name):course.id;
-  return {key,name:offers[0].name,offers};
+  const first=offers[0];
+  const key=first.label&&!first.course.id.startsWith('custom-')?familyKey(first.course,first.name):first.course.id;
+  return {key,name:first.name,offers};
  });
+}
+
+function durationText(seconds){
+ const minutes=Math.round(seconds/60),hours=Math.floor(minutes/60);
+ if(minutes<1)return seconds+'초';
+ return [hours?hours+'시간':'',minutes%60?minutes%60+'분':''].filter(Boolean).join(' ');
+}
+
+function lectureRuntime(course){
+ if(!isCourse(course))return '';
+ const info=course.lectureInfo;
+ const count=info?.runtimeKind==='partial'?info.measuredLessons:course.lessonCount;
+ const label=count?(info?.runtimeKind==='partial'?'공개 '+count:count)+'강':'';
+ if(!info?.durationSeconds)return label;
+ const time=(info.runtimeKind==='estimate'?'약 ':'')+durationText(info.durationSeconds);
+ return [label|| (info.runtimeKind==='partial'?'공개분':''),time].filter(Boolean).join(' · ');
+}
+
+function lectureDetails(course){
+ if(!isCourse(course))return '';
+ const info=course.lectureInfo;
+ const runtime=lectureRuntime(course);
+ if(!info?.summary&&!runtime)return '';
+ const count=info?.runtimeKind==='partial'?info.measuredLessons:course.lessonCount;
+ const average=info?.durationSeconds&&count?durationText(Math.round(info.durationSeconds/count)):'';
+ return `<section class="detail-section lecture-info"><h3>강의 특징과 시간</h3>${info?.summary?`<p>${esc(info.summary)}</p>`:''}${runtime?`<p class="lecture-runtime">${esc(runtime)}${average?` · 회당 약 ${esc(average)}`:''}${info?.completed?' · 완강':''}</p>`:''}${info?.sourceUrl&&safeURL(info.sourceUrl)?`<a class="price-source" href="${esc(info.sourceUrl)}" target="_blank" rel="noopener noreferrer">강의 정보 출처 ${icon('external')}</a>`:''}</section>`;
 }
 
 function sortRecords(records){
@@ -263,14 +297,15 @@ function infoButton(c){
 function listingMeta(c,includeArea=true,includeRelease=true){
  const area=includeArea?displayAreas(c).join(' · '):'';
  const release=includeRelease?releaseText(c):'';
- return `<div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span>${c.teacher?'<span>'+esc(c.teacher)+'</span>':''}${area?'<span>'+esc(area)+'</span>':''}${release?'<span class="release-label">'+esc(release)+'</span>':''}</div>`;
+ const runtime=includeArea?lectureRuntime(c):'';
+ return `<div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span>${c.teacher?'<span>'+esc(c.teacher)+'</span>':''}${area?'<span>'+esc(area)+'</span>':''}${runtime?'<span class="lecture-runtime">'+esc(runtime)+'</span>':''}${release?'<span class="release-label">'+esc(release)+'</span>':''}</div>`;
 }
 function catalogRow(c,area=''){
  const title=area||offerTitle(c);
  return `<article class="course-row ${area?'offer-row':''} ${c.selected?'is-selected':''}" data-subject-color="${c.subject}">
   ${selectionBox(c)}
   <div class="course-main"><h3><button class="course-title" data-action="toggle-selection" data-id="${esc(c.id)}" data-focus-key="item-${esc(c.id)}" aria-pressed="${c.selected}">${esc(title)}</button></h3>
-   ${area?(releaseText(c)?'<p class="release-label">'+esc(releaseText(c))+'</p>':''):listingMeta(c)}</div>
+   ${area?[lectureRuntime(c),releaseText(c)].filter(Boolean).map(value=>'<p class="offer-extra">'+esc(value)+'</p>').join(''):listingMeta(c)}</div>
   <span class="course-price">${catalogPrice(c)}</span>${infoButton(c)}
  </article>`;
 }
@@ -280,12 +315,7 @@ function catalogGroup(group){
  const checked=group.offers.filter(o=>o.course.selected).length;
  return `<details class="catalog-family" data-catalog-family="${esc(group.key)}" data-subject-color="${first.subject}" ${ui.openGroups.has(group.key)?'open':''}>
   <summary><span class="catalog-family-icon">${icon('down')}</span><span class="catalog-family-body"><span class="catalog-family-title">${esc(group.name)}</span>${listingMeta(first,false,false)}</span>
-  <span class="catalog-family-count">${checked?checked+'개 선택':group.offers.length+'개 영역'}</span></summary>
-  <div class="catalog-offers">${group.offers.map(o=>catalogRow(o.course,o.area)).join('')}</div>
+  <span class="catalog-family-count">${checked?checked+'개 선택':group.offers.length+(group.offers.some(o=>o.edition)?'개 종류':'개 영역')}</span></summary>
+  <div class="catalog-offers">${group.offers.map(o=>catalogRow(o.course,o.label)).join('')}</div>
  </details>`;
-}
-function availableCategories(records){
- const ordered=SUBJECT_CATEGORIES[ui.subject]||[...new Set(Object.values(SUBJECT_CATEGORIES).flat())];
- const inScope=new Set(records.map(c=>c.category));
- return ordered.filter(c=>inScope.has(c));
 }

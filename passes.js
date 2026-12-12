@@ -1,7 +1,7 @@
 const PASSES=[
- {id:'mega',label:'메가패스',store:'메가스터디'},
- {id:'daesung',label:'대성패스',store:'대성마이맥'},
- {id:'etoos',label:'이투스패스',store:'이투스'},
+ {id:'mega',label:'메가패스',store:'메가스터디',source:'https://www.megastudy.net/tpass/2026/1007_ps35172/main.asp'},
+ {id:'daesung',label:'대성패스',store:'대성마이맥',source:'https://m.mimacstudy.com/ex/prod/2026/afp1119/328618_indexfull.ds'},
+ {id:'etoos',label:'이투스패스',store:'이투스',source:'https://www8.etoos.com/lecture/promotion/2027/01/2027ets/Default.asp'},
  {id:'yigam',label:'이감 연간 패스',books:true,source:'https://www.yigam.co.kr/shop/item.php?it_id=1795420344'},
  {id:'sangsang',label:'상상 연간 패스',books:true,source:'https://imaginecne.com/store/'},
  {id:'hansu',label:'한수 연간 패스',books:true,source:'https://www.ihansu.com/'},
@@ -97,11 +97,26 @@ function costSummary(items,style='plan'){
    if(part.unknown)total.unknown++;
   }
  }
- const sum={min:tuition.min+books.min,max:tuition.max+books.max,
-  known:tuition.known+books.known,unknown:unpriced};
+ const selectedPasses=PASSES.filter(pass=>state.passes.includes(pass.id));
+ const passTotal={min:0,max:0,known:0,unknown:0};
+ for(const pass of selectedPasses){
+  const cost=state.passCosts[pass.id];
+  if(cost){passTotal.min+=cost.amount;passTotal.max+=cost.amount;passTotal.known++;}
+  else passTotal.unknown++;
+ }
+ const sum={min:tuition.min+books.min+passTotal.min,max:tuition.max+books.max+passTotal.max,
+  known:tuition.known+books.known+passTotal.known,unknown:unpriced+passTotal.unknown};
  const won=n=>n.toLocaleString('ko-KR')+'원';
  const price=p=>!p.known&&p.unknown?'미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
- return `<div class="cost-summary ${style==='rail'?'rail-cost':'plan-cost panel'}"><dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>${unpriced?'<p>가격 미정 '+unpriced+'개</p>':''}</div>`;
+ const rows=selectedPasses.map(pass=>{
+  const cost=state.passCosts[pass.id];
+  return `<div><span>${esc(pass.label)}</span><button class="text-btn pass-price-edit" data-action="pass-price" data-id="${esc(pass.id)}" data-focus-key="price-${esc(pass.id)}" aria-label="${esc(pass.label)} 가격 수정">${cost?won(cost.amount):'가격 입력'}</button></div>`;
+ }).join('');
+ return `<div class="cost-summary ${style==='rail'?'rail-cost':'plan-cost panel'}">
+  <dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>
+  ${rows?`<div class="pass-cost-breakdown">${rows}</div>`:''}
+  ${sum.unknown?`<p>가격 미정 ${sum.unknown}개</p>`:''}
+ </div>`;
 }
 
 function purchasePrice(course){
@@ -138,28 +153,74 @@ function passControls(){
  const choices=passes=>passes.map(pass=>`
   <div class="pass-choice"><label><input type="checkbox" data-pass="${esc(pass.id)}" data-focus-key="pass-${esc(pass.id)}" ${state.passes.includes(pass.id)?'checked':''}>
    ${pass.store&&VENDOR_ICONS[pass.store]?`<img class="vendor-icon" src="${VENDOR_ICONS[pass.store]}" width="18" height="18" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(pass.label)}</span></label>
-   ${pass.source?`<a class="pass-source" href="${esc(pass.source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(pass.label)} 구성 보기" title="구성 보기">${icon('external')}</a>`:''}</div>`).join('');
+   ${pass.books&&pass.source?`<a class="pass-source" href="${esc(pass.source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(pass.label)} 구성 보기">${icon('external')}</a>`:''}</div>`).join('');
  return `<details class="pass-settings" id="pass-settings" ${ui.passControlsOpen?'open':''}>
   <summary>${icon('ticket')}<span>수강 패스</span><span class="pass-setting-count">${count?`${count}개 적용`:'선택 없음'}</span>${icon('down','pass-chevron')}</summary>
   <div class="pass-settings-fields">
-   <div class="pass-choices" role="group" aria-label="보유한 수강 패스">${choices(PASSES.filter(pass=>!pass.books))}</div>
-   <details id="other-passes" class="other-passes" ${ui.otherPassesOpen?'open':''}>
-    <summary data-focus-key="other-passes">기타${icon('down')}</summary>
-    <div class="pass-choices book-pass-choices" role="group" aria-label="보유한 기타 패스">${choices(PASSES.filter(pass=>pass.books&&(pass.status!=='archived'||state.passes.includes(pass.id))))}</div>
-   </details>
+   <div class="pass-choices pass-primary" role="group" aria-label="보유한 수강 패스">${choices(PASSES.filter(pass=>!pass.books))}
+    <button class="btn other-pass-toggle" type="button" data-action="other-passes" data-focus-key="other-passes" aria-expanded="${ui.otherPassesOpen}" aria-controls="other-pass-choices">기타${icon('down')}</button>
+   </div>
+   <div id="other-pass-choices" class="pass-choices book-pass-choices" ${ui.otherPassesOpen?'':'hidden'} role="group" aria-label="보유한 기타 패스">${choices(PASSES.filter(pass=>pass.books&&(pass.status!=='archived'||state.passes.includes(pass.id))))}</div>
   </div>
  </details>`;
 }
 
-function changePass(id,enabled){
- const selectedPass=PASSES.find(pass=>pass.id===id);
- if(!selectedPass)return;
+async function openPassPrice(id){
+ const pass=PASSES.find(option=>option.id===id);
+ if(!pass)return;
+ const dialog=document.getElementById('pass-price-dialog');
+ dialog.dataset.passId=id;
+ const heading=`<header class="dialog-head"><h2 id="pass-price-title">${esc(pass.label)} 가격</h2><button type="button" class="icon-btn" data-action="close-dialog" data-dialog="pass-price-dialog" aria-label="가격 창 닫기">${icon('close')}</button></header>`;
+ dialog.innerHTML=`<div class="dialog-layout">${heading}<div class="dialog-body"><p role="status">가격 정보를 확인하는 중입니다.</p></div></div>`;
+ showDialog('pass-price-dialog');
+ const published=await fetchCatalog('./data/catalog.json');
+ if(!dialog.open||dialog.dataset.passId!==id)return;
+ const data=published||CATALOG;
+ const quote=data.passPrices?.[id];
+ const recorded=state.passCosts[id];
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+ const suggested=quote?.checkedOn===today&&quote.options.length===1?quote.options[0].amount:'';
+ const link=quote?.source||pass.source;
+ dialog.innerHTML=`<form class="dialog-layout" id="pass-price-form" data-pass-id="${esc(id)}">${heading}<div class="dialog-body">
+  ${link&&safeURL(link)?`<a class="price-source" href="${esc(link)}" target="_blank" rel="noopener noreferrer">판매처에서 오늘 가격 보기 ${icon('external')}</a>`:''}
+  ${quote?`<p class="pass-price-status">공식 가격 확인일 ${esc(quote.checkedOn)}</p>`:''}
+  <div class="pass-price-fields">
+   ${quote?.options?.length?`<label class="form-field">공식 가격 참고<select data-pass-quote><option value="">가격 선택</option>${quote.options.map(option=>`<option value="${option.amount}">${esc(option.label)} · ${option.amount.toLocaleString('ko-KR')}원</option>`).join('')}</select></label>`:''}
+   <label class="form-field">선택 시점 가격 원<input type="number" name="amount" min="0" max="100000000" step="1" inputmode="numeric" placeholder="가격 미정" value="${recorded?.amount??suggested}"></label>
+  </div>
+ </div><footer class="dialog-foot"><button class="btn" type="button" data-action="close-dialog" data-dialog="pass-price-dialog">취소</button><button class="btn primary" type="submit">${state.passes.includes(id)?'가격 저장':'패스 적용'}</button></footer></form>`;
+ dialog.querySelector('input[name="amount"]').focus({preventScroll:true});
+}
+
+function savePassPrice(form){
+ if(!form.reportValidity())return;
+ const value=form.elements.amount.value;
+ const amount=value===''?null:wholeWon(value);
+ if(value!==''&&amount===null)return;
+ closeDialog('pass-price-dialog');
+ applyPass(form.dataset.passId,amount);
+}
+
+function applyPass(id,amount){
+ const chosen=PASSES.find(pass=>pass.id===id);
+ if(!chosen)return;
  const owned=new Set(state.passes);
- if(enabled&&selectedPass.family)for(const pass of PASSES.filter(pass=>pass.family===selectedPass.family))owned.delete(pass.id);
- if(enabled)owned.add(id);
- else owned.delete(id);
+ if(chosen.family)for(const pass of PASSES.filter(pass=>pass.family===chosen.family&&pass.id!==id)){
+  owned.delete(pass.id);delete state.passCosts[pass.id];
+ }
+ if(amount===null)delete state.passCosts[id];
+ else state.passCosts[id]={amount,savedAt:new Date().toISOString()};
+ owned.add(id);
  state.passes=PASSES.filter(pass=>owned.has(pass.id)).map(pass=>pass.id);
  ui.passControlsOpen=true;
- persist();
- render();
+ persist();render();
+}
+
+function changePass(input){
+ const id=input.dataset.pass;
+ ui.passControlsOpen=true;
+ if(input.checked){input.checked=false;openPassPrice(id);return;}
+ state.passes=state.passes.filter(pass=>pass!==id);
+ delete state.passCosts[id];
+ persist();render();
 }

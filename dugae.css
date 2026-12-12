@@ -224,3 +224,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .account-panel { inset:64px 12px auto auto; }
 }
 @media(max-width:360px) { .mobile-brand { font-size:16px; } .topbar .btn { font-size:13px; } }
+
+.category-tabs { display:grid; grid-template-columns:repeat(var(--category-count),minmax(0,1fr)); gap:4px; padding:4px; margin-bottom:8px; background:var(--soft); border:1px solid var(--line); border-radius:8px; }
+.category-tab { min-width:0; min-height:38px; padding:5px 2px; border-radius:5px; color:var(--muted); font-size:clamp(10px,2.2vw,14px); word-break:keep-all; }
+.category-tab:hover { background:var(--surface); }
+.category-tab[aria-pressed=true] { color:var(--accent-ink); background:var(--surface); box-shadow:0 1px 3px #00000010; font-weight:680; }
+.catalog-add { height:48px; width:44px; min-width:44px; padding:0; display:grid; place-items:center; }
+.lecture-runtime,.offer-extra { color:var(--muted); font-size:13px; }
+.lecture-info .lecture-runtime { margin-top:7px; }
+.pass-primary { align-items:center; }
+.other-pass-toggle { min-height:38px; padding:5px 10px; gap:6px; font-size:14px; }
+.other-pass-toggle[aria-expanded=true] svg { transform:rotate(180deg); }
+.pass-price-edit { margin-left:2px; padding:4px; font-size:12px; line-height:1.25; color:var(--accent-ink); min-height:36px; }
+.pass-cost-breakdown { margin-top:8px; border-top:1px solid var(--line); padding-top:7px; display:grid; gap:5px; }
+.pass-cost-breakdown > div { display:flex; justify-content:space-between; gap:6px; color:var(--muted); }
+.plan-cost dl { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#pass-price-dialog { overflow:hidden; }
+.pass-price-status { color:var(--muted); font-size:14px; margin-bottom:12px; }
+.pass-price-fields { display:grid; gap:12px; }
+@media(max-width:580px) { .plan-cost dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:450px) {
+ .pass-primary { gap:4px; }
+ .pass-primary .pass-choice label,.other-pass-toggle { padding:4px 6px; font-size:12px; gap:4px; }
+ .pass-primary .vendor-icon { display:none; }
+ .pass-primary .pass-choice input { width:14px; height:14px; }
+}
+
+.book-pass-choices[hidden] { display:none; }

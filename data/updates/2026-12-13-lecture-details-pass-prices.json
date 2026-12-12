@@ -1,0 +1,282 @@
+{
+  "id": "2026-12-13-lecture-details-pass-prices",
+  "date": "2026-12-13",
+  "items": [],
+  "lectureDetails": [
+    {
+      "itemId": "a51cc18d9295212283043d6a4968a0f6",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=54079&TEC_CD=woojinmath",
+      "summary": "교과 개념을 처음부터 설명하고 예제와 유형 문제로 적용을 연습합니다.",
+      "lessonCount": 68,
+      "durationSeconds": 228480,
+      "runtimeKind": "estimate",
+      "completed": true
+    },
+    {
+      "itemId": "1540d9bb6ab29935330321fbf27516e3",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=54647&TEC_CD=woojinmath",
+      "summary": "교과 개념을 처음부터 설명하고 예제와 유형 문제로 적용을 연습합니다.",
+      "lessonCount": 84,
+      "durationSeconds": 272160,
+      "runtimeKind": "estimate",
+      "completed": true
+    },
+    {
+      "itemId": "ef09f5aac7a6aa1cdae8f230c566d09a",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=55215&TEC_CD=woojinmath",
+      "summary": "교과 개념을 처음부터 설명하고 예제와 유형 문제로 적용을 연습합니다.",
+      "lessonCount": 50,
+      "durationSeconds": 165000,
+      "runtimeKind": "estimate",
+      "completed": true
+    },
+    {
+      "itemId": "bbbb5bbd6ea9dd1d7599a822867c3dee",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60934&TEC_CD=woojinmath",
+      "summary": "기본 개념을 익힌 뒤, 기출 문제를 여러 풀이로 비교하며 실전 개념과 접근법을 배웁니다.",
+      "lessonCount": 42,
+      "durationSeconds": 138600,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "8cccb7a42620249ad2611f69ac27c878",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60935&TEC_CD=woojinmath",
+      "summary": "기본 개념을 익힌 뒤, 기출 문제를 여러 풀이로 비교하며 실전 개념과 접근법을 배웁니다.",
+      "lessonCount": 48,
+      "durationSeconds": 172800,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "fb4970a1efdbfd1e6eddc87b93447b0c",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60936&TEC_CD=woojinmath",
+      "summary": "기본 개념을 익힌 뒤, 기출 문제를 여러 풀이로 비교하며 실전 개념과 접근법을 배웁니다.",
+      "lessonCount": 35,
+      "durationSeconds": 126000,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "3ef2cf245501af20fa428b0f4619ffc3",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=59518&TEC_CD=woojinmath",
+      "summary": "평가원 기출을 난도에 따라 풀며 문제에 접근하는 과정과 풀이를 점검합니다.",
+      "lessonCount": 49,
+      "durationSeconds": 179340,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "c98a9b05775be3adc81cbd0d603f4d48",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=59519&TEC_CD=woojinmath",
+      "summary": "평가원 기출을 난도에 따라 풀며 문제에 접근하는 과정과 풀이를 점검합니다.",
+      "lessonCount": 68,
+      "durationSeconds": 195840,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "efce4f5911a1e441e6c3312671968a95",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=59520&TEC_CD=woojinmath",
+      "summary": "평가원 기출을 난도에 따라 풀며 문제에 접근하는 과정과 풀이를 점검합니다.",
+      "lessonCount": 31,
+      "durationSeconds": 111600,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "05fc67ad6e6400c3f6a4c54ccfa37ce7",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61032&TEC_CD=megakse",
+      "summary": "교과 개념과 실전 개념을 차례로 익히고, 기출 및 자체 문항으로 적용을 연습합니다.",
+      "lessonCount": 42,
+      "durationSeconds": 138600,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "d7c961196f753fa90416c1e77c14ee9b",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61033&TEC_CD=megakse",
+      "summary": "교과 개념과 실전 개념을 차례로 익히고, 기출 및 자체 문항으로 적용을 연습합니다.",
+      "lessonCount": 45,
+      "durationSeconds": 143100,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "4d7a0c4e8c962593b018d7c3e4349887",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60921&TEC_CD=megakse",
+      "summary": "교과 개념과 실전 개념을 차례로 익히고, 기출 및 자체 문항으로 적용을 연습합니다.",
+      "lessonCount": 44,
+      "durationSeconds": 118800,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "d249cfb35a9fb5ef5d6b1ff59341cf5f",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61107&TEC_CD=megabori",
+      "summary": "평가원 기출 지문의 정보 배치와 선지 설계를 분석하고, 개념을 배운 뒤 적용 문항으로 확인합니다.",
+      "lessonCount": 50,
+      "durationSeconds": 120000,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "6f5083a9610ab5245bea7e9edab2a249",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61108&TEC_CD=megabori",
+      "summary": "평가원 기출로 작품 감상의 근거를 찾고, 지문과 보기에 따라 선지를 판단하는 법을 연습합니다.",
+      "lessonCount": 50,
+      "durationSeconds": 90000,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "87210380ed2e81c6157936d877305172",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61109&TEC_CD=megabori",
+      "summary": "화법·작문·언어의 필수 개념을 정리하고, 기출에서 정답에 이르는 판단 순서를 확인합니다.",
+      "lessonCount": 50,
+      "durationSeconds": 150000,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "423d5368-c6db-8121-b109-db0855dd58db",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60943&TEC_CD=mysig21",
+      "summary": "비문학 지문의 개념 관계를 구조도로 정리하고, 선지를 지문과 대조해 오답의 근거를 찾습니다.",
+      "lessonCount": 23,
+      "durationSeconds": 55200,
+      "runtimeKind": "estimate",
+      "completed": true
+    },
+    {
+      "itemId": "d3ad5368-c6db-826a-9af7-018763dc612c",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=58540&TEC_CD=megabori",
+      "summary": "문장과 문단을 연결해 읽는 방법을 익히고, 평가원 기출로 문학 작품의 감상 기준을 정리합니다.",
+      "lessonCount": 67,
+      "durationSeconds": 152760,
+      "runtimeKind": "estimate",
+      "completed": true
+    },
+    {
+      "itemId": "0ba7c03958d5a9878d1f89695f6465d1",
+      "evidenceUrl": "https://www7.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71692",
+      "summary": "단원별 개념과 예제의 풀이를 먼저 정리한 뒤, 기출과 자체 문항으로 개념을 확인합니다.",
+      "lessonCount": 18,
+      "durationSeconds": 54000,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "f822e5fa96c048ad85dcec2e6d553c7c",
+      "evidenceUrl": "https://www7.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71694",
+      "summary": "단원별 개념과 예제의 풀이를 먼저 정리한 뒤, 기출과 자체 문항으로 개념을 확인합니다.",
+      "lessonCount": 26,
+      "durationSeconds": 78000,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "da67845d6a8cd1ffb5a428b2d794d4e6",
+      "evidenceUrl": "https://www7.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71695",
+      "summary": "단원별 개념과 예제의 풀이를 먼저 정리한 뒤, 기출과 자체 문항으로 개념을 확인합니다.",
+      "lessonCount": 24,
+      "durationSeconds": 72000,
+      "runtimeKind": "estimate"
+    },
+    {
+      "itemId": "5692233e0b52e901fd2332d3598cfa17",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1049/2026/1204_2/200269_indexfull.ds",
+      "summary": "대수 개념을 정리한 뒤 대표 유형과 단원별 문제로 수능 실전에 적용합니다."
+    }
+  ],
+  "passPrices": [
+    {
+      "id": "mega",
+      "evidenceUrl": "https://www.megastudy.net/tpass/2026/1007_ps35172/main.asp",
+      "options": [
+        {
+          "label": "예비 고3 베이직",
+          "amount": 660000
+        },
+        {
+          "label": "예비 고3 프리미엄 30",
+          "amount": 960000
+        },
+        {
+          "label": "예비 고3 프리미엄 50",
+          "amount": 1160000
+        }
+      ]
+    },
+    {
+      "id": "daesung",
+      "evidenceUrl": "https://m.mimacstudy.com/ex/prod/2026/afp1119/328618_indexfull.ds",
+      "options": [
+        {
+          "label": "예비 고3 환급형",
+          "amount": 380000
+        },
+        {
+          "label": "예비 고3 환급형 · 캐시 30만원",
+          "amount": 680000
+        },
+        {
+          "label": "예비 고3 환급형 · 캐시 50만원",
+          "amount": 880000
+        }
+      ]
+    },
+    {
+      "id": "etoos",
+      "evidenceUrl": "https://www5.etoos.com/lecture/promotion/2027/01/2027ets/Default.asp",
+      "options": [
+        {
+          "label": "예비 고3 이투스패스",
+          "amount": 440000
+        }
+      ]
+    },
+    {
+      "id": "yigam",
+      "evidenceUrl": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "options": [
+        {
+          "label": "올인원 패키지 할인적용가",
+          "amount": 387600
+        }
+      ]
+    },
+    {
+      "id": "sdij-baek-annual",
+      "evidenceUrl": "https://www.sdijbooks.com/books/series/551",
+      "options": [
+        {
+          "label": "연간 올 패스 판매가",
+          "amount": 331200
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "source": "mega",
+      "url": "https://www.megastudy.net/tpass/2026/1007_ps35172/main.asp",
+      "note": "예비 고3 패스 3종과 강민철·현우진·김성은·이원준의 공식 강의 소개 및 전체 강수·안내 시간을 확인했습니다.",
+      "scope": "공식 강의 특징과 러닝타임, 패스 가격",
+      "state": "partial"
+    },
+    {
+      "source": "daesung",
+      "url": "https://m.mimacstudy.com/ex/prod/2026/afp1119/328618_indexfull.ds",
+      "note": "예비 고3 환급형 패스 3종과 주예지 오픈런 대수의 공식 강좌 구성을 확인했습니다.",
+      "scope": "공식 강의 특징과 러닝타임, 패스 가격",
+      "state": "partial"
+    },
+    {
+      "source": "etoos",
+      "url": "https://www5.etoos.com/lecture/promotion/2027/01/2027ets/Default.asp",
+      "note": "예비 고3 패스 공식 판매가와 양지용 자양분의 공개 강좌 정보와 확인일의 강좌구성을 기록했습니다.",
+      "scope": "공식 강의 특징과 러닝타임, 패스 가격",
+      "state": "partial"
+    },
+    {
+      "source": "yigam",
+      "url": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "note": "올인원 패키지 판매 페이지의 할인 적용 금액을 확인했습니다.",
+      "scope": "공식 강의 특징과 러닝타임, 패스 가격",
+      "state": "partial"
+    },
+    {
+      "source": "books",
+      "url": "https://www.sdijbooks.com/books/series/551",
+      "note": "백건아 연간 올 패스의 판매 페이지에 표시된 10% 할인 적용가를 확인했습니다.",
+      "scope": "공식 강의 특징과 러닝타임, 패스 가격",
+      "state": "partial"
+    }
+  ]
+}
