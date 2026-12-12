@@ -52,6 +52,7 @@ const blankState=()=>({overrides:{},custom:[],passes:[],passCosts:{}});
 const FIELDS=['name','subject','teacher','store','lecture','category','areas','price','priceLinks','selected','months'];
 let state=blankState(),storageOK=true,storageIssue='',pendingConfirm=null,detailId=null,formEditId=null,toastTimer,toastUndo=null;
 const dialogFocus=new Map();
+let catalogObserver;
 const routes=[...NAV.map(n=>n.id),'help'];
 const initialRoute=routes.includes(location.hash.slice(1))?location.hash.slice(1):'catalog';
 const ui={route:initialRoute,subject:initialRoute==='catalog'?'ko':'all',query:'',category:SUBJECT_CATEGORIES.ko[0],teacher:'all',store:'all',lecture:'all',area:'all',advanced:false,limit:CATALOG_PAGE_SIZE,openGroups:new Set(),month:0,passControlsOpen:false,otherPassesOpen:false};
@@ -211,9 +212,29 @@ function categoryTabs(){
 function catalogResults(groups){
  const visible=groups.slice(0,ui.limit);
  return `<div class="catalog-list">${visible.length?`<div id="catalog-scroll">${visible.map(catalogGroup).join('')}</div>
-   ${groups.length>visible.length?`<div class="catalog-more"><button class="icon-btn" data-action="show-more" data-focus-key="catalog-more" aria-label="다음 ${Math.min(CATALOG_PAGE_SIZE,groups.length-visible.length)}개 이어서 보기" title="더 보기">${icon('down')}</button></div>`:''}
+   ${groups.length>visible.length?'<div id="catalog-end" class="catalog-end" aria-hidden="true"></div>':''}
   `:emptyBlock('일치하는 교재가 없습니다','다른 분류나 검색어를 사용해 보세요.','')}</div>`;
 }
+
+function observeCatalogEnd(){
+ catalogObserver?.disconnect();
+ const end=document.getElementById('catalog-end');
+ if(!end)return;
+ const list=document.getElementById('catalog-scroll');
+ const root=scrollRoot();
+ catalogObserver=new IntersectionObserver(([entry],observer)=>{
+  if(!entry.isIntersecting||!end.isConnected)return;
+  const groups=catalogGroups(filtered());
+  const next=groups.slice(ui.limit,ui.limit+CATALOG_PAGE_SIZE);
+  list.insertAdjacentHTML('beforeend',next.map(catalogGroup).join(''));
+  ui.limit+=next.length;
+  observer.unobserve(end);
+  if(ui.limit<groups.length)observer.observe(end);
+  else end.remove();
+ },{root:root===window?null:root,rootMargin:'0px 0px 320px 0px'});
+ catalogObserver.observe(end);
+}
+
 function catalogView(){
  const groups=catalogGroups(filtered());
  const activeFilters=[ui.teacher,ui.store,ui.lecture,ui.area].filter(x=>x!=='all').length;
@@ -257,12 +278,13 @@ function updateCatalogQuery(query){
  rememberOpenGroups();
  const records=filtered(),groups=catalogGroups(records);
  document.getElementById('catalog-results').innerHTML=catalogResults(groups);
+ observeCatalogEnd();
  document.getElementById('catalog-result-count').textContent=groups.length+'개 항목';
  document.getElementById('catalog-search-clear').hidden=!query;
  const count=document.querySelector('.subject-tab.active .subject-count');
  if(count)count.textContent=groups.length;
 }
-function render(){rememberOpenGroups();const focus=rememberFocus(),listScroll=document.getElementById('catalog-scroll')?.scrollTop||0;updateNav();updateSaveBadge();let html={catalog:catalogView,plan:planView,annual:annualView,monthly:monthlyView,help:helpView}[ui.route]();if(!storageOK)html=`<div class="callout warning storage-warning">${icon('info')}<div><strong>임시 모드</strong> · ${esc(storageIssue)}</div></div>`+html;document.getElementById('main-content').innerHTML=html;const sc=document.getElementById('catalog-scroll');if(sc)sc.scrollTop=listScroll;restoreFocus(focus);syncSidebar();}
+function render(){rememberOpenGroups();const focus=rememberFocus(),listScroll=document.getElementById('catalog-scroll')?.scrollTop||0;updateNav();updateSaveBadge();let html={catalog:catalogView,plan:planView,annual:annualView,monthly:monthlyView,help:helpView}[ui.route]();if(!storageOK)html=`<div class="callout warning storage-warning">${icon('info')}<div><strong>임시 모드</strong> · ${esc(storageIssue)}</div></div>`+html;document.getElementById('main-content').innerHTML=html;const sc=document.getElementById('catalog-scroll');if(sc)sc.scrollTop=listScroll;observeCatalogEnd();restoreFocus(focus);syncSidebar();}
 function setSelected(id,on,announce=true){
  const c=get(id);if(!c)return;
  change(id,{selected:on,...(on?{}:{months:[]})});
@@ -356,7 +378,6 @@ document.addEventListener('click',e=>{
   const input=document.getElementById('catalog-search');
   input.value='';input.focus();updateCatalogQuery('');
  }
- else if(a==='show-more'){ui.limit+=CATALOG_PAGE_SIZE;render();}
  else if(a==='detail')openDetail(id);
  else if(a==='add')openForm();
  else if(a==='edit')openForm(id);
@@ -404,7 +425,7 @@ document.addEventListener('submit',e=>{
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)closeDialog(d.id);});d.addEventListener('cancel',e=>{e.preventDefault();closeDialog(d.id);});d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.body.style.overflow='';});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sidebar').classList.contains('open')){closeMenu();document.getElementById('menu-button').focus();}});
 window.addEventListener('popstate',()=>{const r=location.hash.slice(1);if(routes.includes(r))openRoute(r);else if(!r)openRoute('catalog');});
-matchMedia('(max-width:720px)').addEventListener('change',()=>{closeMenu();syncSidebar();});
+matchMedia('(max-width:720px)').addEventListener('change',()=>{closeMenu();syncSidebar();observeCatalogEnd();});
 document.getElementById('menu-button').innerHTML=icon('menu');document.getElementById('close-menu-button').innerHTML=icon('close');document.getElementById('image-save-top').innerHTML=icon('image')+'<span>이미지로 저장</span>';
 /* DUGAE_ACCOUNT */
 /* DUGAE_IMAGE */

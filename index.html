@@ -76,6 +76,7 @@ dialog .toast{position:static;transform:none;align-self:stretch;width:auto;max-w
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 @media print{body{background:#fff;color:#111;font:11pt/1.5 Arial,sans-serif}.sidebar,.main-shell,.mobile-nav,.menu-backdrop,dialog,.toast,.skip{display:none!important}#print-plan{display:block}#print-plan h1{font-size:22pt;margin-bottom:8pt}#print-plan h2{font-size:15pt;margin:22pt 0 8pt}#print-plan p{font-size:10pt;color:#444}#print-plan table{border-collapse:collapse;width:100%;font-size:10pt;table-layout:fixed}#print-plan th,#print-plan td{border:1px solid #ccc;padding:8pt;text-align:left;vertical-align:top;overflow-wrap:anywhere}#print-plan th{background:#f5eee4}#print-plan th:first-child{width:31%}#print-plan tr{break-inside:avoid}#print-plan .print-note{margin-top:20pt;border-top:1px solid #ccc;padding-top:10pt}@page{size:A4 portrait;margin:16mm}}
 /* Dugae palette and document-style layout */
+html { scrollbar-gutter:stable; }
 :root {
   --bg:#fff; --surface:#fff; --soft:#f6f5f3; --ink:#292724; --muted:#69645e;
   --line:#e7e4e0; --strong-line:#c2bbb3; --accent:#c76624; --accent-ink:#9e4813;
@@ -163,8 +164,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .catalog-family-count { font-size:12px; color:var(--muted); }
 .catalog-offers { margin-left:28px; border-left:1px solid var(--line); }
 .catalog-offers .course-row:last-child { border-bottom:0; }
-.catalog-more { display:flex; padding:8px; justify-content:center; }
-.catalog-more .icon-btn { width:42px; height:42px; border:1px solid var(--line); }
+.catalog-end { height:1px; }
 .filter-actions { display:flex; justify-content:flex-end; padding-top:3px; }
 .catalog-menu { position:relative; }
 .catalog-menu summary { list-style:none; cursor:pointer; display:grid; place-items:center; width:46px; height:48px; border:1px solid var(--line); border-radius:8px; }
@@ -245,6 +245,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:580px) { .plan-cost dl { grid-template-columns:1fr; } }
 #detail-dialog { width:min(800px,calc(100% - 32px)); }
 #detail-dialog,#form-dialog { overflow:hidden; }
+#detail-dialog .dialog-body { scrollbar-gutter:stable; }
 #detail-dialog .dialog-layout,#form-dialog .dialog-layout { max-height:calc(100dvh - 50px); }
 .month-picker button { white-space:nowrap; }
 .form-price-original { grid-column:1/-1; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
@@ -365,11 +366,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pass-book { display:inline-block; color:var(--muted); }
 .course-price .pass-book { display:block; }
 .price-with-pass { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.original-price { margin-top:8px; color:var(--muted); font-size:14px; }
-.original-price summary { cursor:pointer; }
 @media(max-width:1190px) { .subject-tabs { overflow-x:auto; } }
 @media(max-width:990px) { .library-grid { grid-template-columns:1fr; } .month-selector { grid-template-columns:repeat(6,minmax(0,1fr)); } }
 @media(max-width:720px) {
+ .main-shell { scrollbar-gutter:stable; }
+ body:has(dialog[open]) .main-shell { overflow-y:hidden; }
  .topbar { height:60px; padding-inline:12px; }
  .topbar .save-status { display:none; }
  .topbar .export-top { display:inline-flex; gap:5px; }
@@ -1037,16 +1038,12 @@ function catalogPrice(course){
 }
 
 function fullPrices(course){
- const price=course.price.trim()||'가격 미정';
- const original=price.split(/\s+\/\s+/u).map(part=>`<p>${esc(part)}</p>`).join('');
  const book=activeBookPass(course);
- if(book)return `<p class="price-with-pass"><span class="pass-zero">교재 ₩0</span><span class="badge orange">${esc(book.label)} 포함</span></p>
-  <details class="original-price"><summary>패스 적용 전 가격</summary>${original}</details>`;
+ if(book)return `<p class="price-with-pass"><span class="pass-zero">교재 ₩0</span><span class="badge orange">${esc(book.label)} 포함</span></p>`;
  const pricing=purchasePrice(course);
- if(!pricing)return original;
- return `<p class="price-with-pass"><span class="pass-zero">강좌 ₩0</span><span class="badge orange">${pricing.pass.label} 적용</span></p>
-  ${pricing.books.map(book=>`<p>${esc(book)}</p>`).join('')}
-  <details class="original-price"><summary>패스 적용 전 가격</summary>${original}</details>`;
+ if(pricing)return `<p class="price-with-pass"><span class="pass-zero">강좌 ₩0</span><span class="badge orange">${esc(pricing.pass.label)} 적용</span></p>
+  ${pricing.books.map(book=>`<p>${esc(book)}</p>`).join('')}`;
+ return (course.price.trim()||'가격 미정').split(/\s+\/\s+/u).map(part=>`<p>${esc(part)}</p>`).join('');
 }
 
 function defaultPassPrice(quote){
@@ -1140,6 +1137,7 @@ const blankState=()=>({overrides:{},custom:[],passes:[],passCosts:{}});
 const FIELDS=['name','subject','teacher','store','lecture','category','areas','price','priceLinks','selected','months'];
 let state=blankState(),storageOK=true,storageIssue='',pendingConfirm=null,detailId=null,formEditId=null,toastTimer,toastUndo=null;
 const dialogFocus=new Map();
+let catalogObserver;
 const routes=[...NAV.map(n=>n.id),'help'];
 const initialRoute=routes.includes(location.hash.slice(1))?location.hash.slice(1):'catalog';
 const ui={route:initialRoute,subject:initialRoute==='catalog'?'ko':'all',query:'',category:SUBJECT_CATEGORIES.ko[0],teacher:'all',store:'all',lecture:'all',area:'all',advanced:false,limit:CATALOG_PAGE_SIZE,openGroups:new Set(),month:0,passControlsOpen:false,otherPassesOpen:false};
@@ -1299,9 +1297,29 @@ function categoryTabs(){
 function catalogResults(groups){
  const visible=groups.slice(0,ui.limit);
  return `<div class="catalog-list">${visible.length?`<div id="catalog-scroll">${visible.map(catalogGroup).join('')}</div>
-   ${groups.length>visible.length?`<div class="catalog-more"><button class="icon-btn" data-action="show-more" data-focus-key="catalog-more" aria-label="다음 ${Math.min(CATALOG_PAGE_SIZE,groups.length-visible.length)}개 이어서 보기" title="더 보기">${icon('down')}</button></div>`:''}
+   ${groups.length>visible.length?'<div id="catalog-end" class="catalog-end" aria-hidden="true"></div>':''}
   `:emptyBlock('일치하는 교재가 없습니다','다른 분류나 검색어를 사용해 보세요.','')}</div>`;
 }
+
+function observeCatalogEnd(){
+ catalogObserver?.disconnect();
+ const end=document.getElementById('catalog-end');
+ if(!end)return;
+ const list=document.getElementById('catalog-scroll');
+ const root=scrollRoot();
+ catalogObserver=new IntersectionObserver(([entry],observer)=>{
+  if(!entry.isIntersecting||!end.isConnected)return;
+  const groups=catalogGroups(filtered());
+  const next=groups.slice(ui.limit,ui.limit+CATALOG_PAGE_SIZE);
+  list.insertAdjacentHTML('beforeend',next.map(catalogGroup).join(''));
+  ui.limit+=next.length;
+  observer.unobserve(end);
+  if(ui.limit<groups.length)observer.observe(end);
+  else end.remove();
+ },{root:root===window?null:root,rootMargin:'0px 0px 320px 0px'});
+ catalogObserver.observe(end);
+}
+
 function catalogView(){
  const groups=catalogGroups(filtered());
  const activeFilters=[ui.teacher,ui.store,ui.lecture,ui.area].filter(x=>x!=='all').length;
@@ -1345,12 +1363,13 @@ function updateCatalogQuery(query){
  rememberOpenGroups();
  const records=filtered(),groups=catalogGroups(records);
  document.getElementById('catalog-results').innerHTML=catalogResults(groups);
+ observeCatalogEnd();
  document.getElementById('catalog-result-count').textContent=groups.length+'개 항목';
  document.getElementById('catalog-search-clear').hidden=!query;
  const count=document.querySelector('.subject-tab.active .subject-count');
  if(count)count.textContent=groups.length;
 }
-function render(){rememberOpenGroups();const focus=rememberFocus(),listScroll=document.getElementById('catalog-scroll')?.scrollTop||0;updateNav();updateSaveBadge();let html={catalog:catalogView,plan:planView,annual:annualView,monthly:monthlyView,help:helpView}[ui.route]();if(!storageOK)html=`<div class="callout warning storage-warning">${icon('info')}<div><strong>임시 모드</strong> · ${esc(storageIssue)}</div></div>`+html;document.getElementById('main-content').innerHTML=html;const sc=document.getElementById('catalog-scroll');if(sc)sc.scrollTop=listScroll;restoreFocus(focus);syncSidebar();}
+function render(){rememberOpenGroups();const focus=rememberFocus(),listScroll=document.getElementById('catalog-scroll')?.scrollTop||0;updateNav();updateSaveBadge();let html={catalog:catalogView,plan:planView,annual:annualView,monthly:monthlyView,help:helpView}[ui.route]();if(!storageOK)html=`<div class="callout warning storage-warning">${icon('info')}<div><strong>임시 모드</strong> · ${esc(storageIssue)}</div></div>`+html;document.getElementById('main-content').innerHTML=html;const sc=document.getElementById('catalog-scroll');if(sc)sc.scrollTop=listScroll;observeCatalogEnd();restoreFocus(focus);syncSidebar();}
 function setSelected(id,on,announce=true){
  const c=get(id);if(!c)return;
  change(id,{selected:on,...(on?{}:{months:[]})});
@@ -1444,7 +1463,6 @@ document.addEventListener('click',e=>{
   const input=document.getElementById('catalog-search');
   input.value='';input.focus();updateCatalogQuery('');
  }
- else if(a==='show-more'){ui.limit+=CATALOG_PAGE_SIZE;render();}
  else if(a==='detail')openDetail(id);
  else if(a==='add')openForm();
  else if(a==='edit')openForm(id);
@@ -1492,7 +1510,7 @@ document.addEventListener('submit',e=>{
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)closeDialog(d.id);});d.addEventListener('cancel',e=>{e.preventDefault();closeDialog(d.id);});d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.body.style.overflow='';});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sidebar').classList.contains('open')){closeMenu();document.getElementById('menu-button').focus();}});
 window.addEventListener('popstate',()=>{const r=location.hash.slice(1);if(routes.includes(r))openRoute(r);else if(!r)openRoute('catalog');});
-matchMedia('(max-width:720px)').addEventListener('change',()=>{closeMenu();syncSidebar();});
+matchMedia('(max-width:720px)').addEventListener('change',()=>{closeMenu();syncSidebar();observeCatalogEnd();});
 document.getElementById('menu-button').innerHTML=icon('menu');document.getElementById('close-menu-button').innerHTML=icon('close');document.getElementById('image-save-top').innerHTML=icon('image')+'<span>이미지로 저장</span>';
 const FIREBASE_CONFIG={
  apiKey:'AIzaSyBcy0tlAkLCTUI6Q4NrNKuwnOMg54Wjijk',

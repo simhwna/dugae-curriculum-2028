@@ -1,4 +1,5 @@
 /* Dugae palette and document-style layout */
+html { scrollbar-gutter:stable; }
 :root {
   --bg:#fff; --surface:#fff; --soft:#f6f5f3; --ink:#292724; --muted:#69645e;
   --line:#e7e4e0; --strong-line:#c2bbb3; --accent:#c76624; --accent-ink:#9e4813;
@@ -86,8 +87,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .catalog-family-count { font-size:12px; color:var(--muted); }
 .catalog-offers { margin-left:28px; border-left:1px solid var(--line); }
 .catalog-offers .course-row:last-child { border-bottom:0; }
-.catalog-more { display:flex; padding:8px; justify-content:center; }
-.catalog-more .icon-btn { width:42px; height:42px; border:1px solid var(--line); }
+.catalog-end { height:1px; }
 .filter-actions { display:flex; justify-content:flex-end; padding-top:3px; }
 .catalog-menu { position:relative; }
 .catalog-menu summary { list-style:none; cursor:pointer; display:grid; place-items:center; width:46px; height:48px; border:1px solid var(--line); border-radius:8px; }
@@ -168,6 +168,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:580px) { .plan-cost dl { grid-template-columns:1fr; } }
 #detail-dialog { width:min(800px,calc(100% - 32px)); }
 #detail-dialog,#form-dialog { overflow:hidden; }
+#detail-dialog .dialog-body { scrollbar-gutter:stable; }
 #detail-dialog .dialog-layout,#form-dialog .dialog-layout { max-height:calc(100dvh - 50px); }
 .month-picker button { white-space:nowrap; }
 .form-price-original { grid-column:1/-1; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
@@ -288,11 +289,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pass-book { display:inline-block; color:var(--muted); }
 .course-price .pass-book { display:block; }
 .price-with-pass { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-.original-price { margin-top:8px; color:var(--muted); font-size:14px; }
-.original-price summary { cursor:pointer; }
 @media(max-width:1190px) { .subject-tabs { overflow-x:auto; } }
 @media(max-width:990px) { .library-grid { grid-template-columns:1fr; } .month-selector { grid-template-columns:repeat(6,minmax(0,1fr)); } }
 @media(max-width:720px) {
+ .main-shell { scrollbar-gutter:stable; }
+ body:has(dialog[open]) .main-shell { overflow-y:hidden; }
  .topbar { height:60px; padding-inline:12px; }
  .topbar .save-status { display:none; }
  .topbar .export-top { display:inline-flex; gap:5px; }
