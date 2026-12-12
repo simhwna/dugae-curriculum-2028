@@ -100,15 +100,16 @@ function costChart(subjectAmounts,passTotal,sum,totalText){
   const percent=sum.min?formatter.format(amount/sum.min):'–';
   return `<li><span class="cost-chart-dot" style="--slice:${color}"></span><span>${name}</span><span>${percent}</span></li>`;
  }).join('');
+ const notes=[sum.max>sum.min?'확인된 최저가 기준':'',sum.unknown?'미정 가격 제외':''].filter(Boolean);
  return `<figure class="rail-cost-section cost-chart">
   <figcaption>과목별 비용 비율</figcaption>
   <div class="cost-donut" aria-hidden="true" style="--slices:${background}"><span>총 비용<strong>${totalText}</strong></span></div>
   <ul class="cost-chart-legend">${legend}</ul>
-  ${sum.max>sum.min?'<p>확인된 최저가 기준</p>':sum.unknown?'<p>확인된 가격 기준</p>':''}
+  ${notes.length?`<p>${notes.join(' · ')}</p>`:''}
  </figure>`;
 }
 
-function costSummary(items,style='plan'){
+function costSummary(items){
  const tuition={min:0,max:0,known:0,unknown:0};
  const books={min:0,max:0,known:0,unknown:0};
  const subjectAmounts=Object.fromEntries(SUBJECTS.map(subject=>[subject.id,0]));
@@ -140,18 +141,13 @@ function costSummary(items,style='plan'){
  const price=p=>!p.known&&p.unknown?'미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
  const rows=selectedPasses.map(pass=>{
   const cost=state.passCosts[pass.id];
-  return `<div><span class="pass-cost-label">${passLabel(pass)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,style)}</span></div>`;
+  return `<div><span class="pass-cost-label">${passLabel(pass)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,'cost')}</span></div>`;
  }).join('');
  const stats=`<dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>`;
  const unknown=sum.unknown?`<p>가격 미정 ${sum.unknown}개</p>`:'';
- if(style==='rail'){
-  return `<section class="rail-cost-section"><h2>선택한 패스</h2>${rows?`<div class="pass-cost-breakdown">${rows}</div>`:'<p>선택한 패스 없음</p>'}</section>
-   <section class="rail-cost-section cost-summary"><h2>전체 비용</h2>${stats}${unknown}</section>
-   ${costChart(subjectAmounts,passTotal,sum,price(sum))}`;
- }
- return `<div class="cost-summary plan-cost panel">${stats}
-  ${rows?`<div class="pass-cost-breakdown">${rows}</div>`:''}${unknown}
- </div>`;
+ return `<section class="rail-cost-section"><h2>선택한 패스</h2>${rows?`<div class="pass-cost-breakdown">${rows}</div>`:'<p>선택한 패스 없음</p>'}</section>
+  <section class="rail-cost-section cost-summary"><h2>전체 비용</h2>${stats}${unknown}</section>
+  ${costChart(subjectAmounts,passTotal,sum,price(sum))}`;
 }
 
 function purchasePrice(course){

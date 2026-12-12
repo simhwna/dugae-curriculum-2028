@@ -121,7 +121,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .panel { box-shadow:none; }
 .panel-head { padding:10px 16px; }
 .panel-head h2,.mini-month h2 { font-size:16px; }
-.catalog-pane { min-width:0; }
+.catalog-pane,.plan-pane { min-width:0; }
 .search-row { gap:8px; }
 .results-meta { padding:0; }
 .search-field input { padding-right:42px; }
@@ -156,7 +156,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .course-row .select-check { width:100%; height:100%; min-height:44px; margin:0; cursor:pointer; }
 .select-check input:checked { background:var(--subject,#c76624); border-color:var(--subject,#c76624); }
 .select-check svg { inset:50% auto auto 50%; width:14px; height:14px; transform:translate(-50%,-50%); color:#fff; }
-.course-price,.plan-card .price-preview { display:flex; flex-direction:column; gap:2px; }
+.course-price { display:flex; flex-direction:column; gap:2px; }
 .course-price {
  align-items:flex-end;
  color:var(--muted);
@@ -209,6 +209,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .cost-summary p { margin:5px 0 0; color:var(--muted); font-size:13px; text-align:right; }
 .selection-rail { display:grid; grid-template-columns:minmax(0,1fr); }
 .rail-cost-section { margin:0; padding:13px 16px; border-top:1px solid var(--line); }
+.selection-rail > .panel > .rail-cost-section:first-child { border-top:0; }
 .rail-cost-section h2,.cost-chart figcaption { margin:0 0 8px; font-size:16px; font-weight:670; }
 .rail-cost-section p { color:var(--muted); font-size:13px; }
 .rail-cost-section .cost-estimate { flex-wrap:wrap; }
@@ -257,10 +258,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .cost-chart-legend li > :last-child { font-variant-numeric:tabular-nums; }
 .cost-chart-dot { width:8px; height:8px; border-radius:50%; background:var(--slice); }
 .cost-chart p { margin:7px 0 0; text-align:right; }
-.plan-cost { margin-bottom:16px; }
-.plan-cost dl { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px 20px; }
-.plan-cost dl > div { flex-wrap:wrap; }
-@media(max-width:580px) { .plan-cost dl { grid-template-columns:1fr; } }
 #detail-dialog { width:min(800px,calc(100% - 32px)); }
 #detail-dialog,#form-dialog { overflow:hidden; }
 #detail-dialog .dialog-body { scrollbar-gutter:stable; }
@@ -300,12 +297,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .plan-card .course-title { min-height:24px; font-size:16px; line-height:1.35; }
 .plan-card .course-meta { font-size:12px; gap:2px 7px; line-height:1.35; }
 .plan-card .price-preview {
- align-items:flex-start;
+ flex-wrap:wrap;
+ align-items:baseline;
+ gap:2px 7px;
  min-height:0;
  margin-top:3px;
  font-size:13px;
  line-height:1.3;
 }
+.plan-card .price-preview > span + span::before { content:"·"; margin-right:7px; color:var(--muted); }
 .plan-card .month-pill { margin:0; min-height:32px; font-size:13px; line-height:1.3; }
 .plan-card > .icon-btn { width:36px; min-width:36px; height:36px; }
 .detail-select-label { display:flex; align-items:center; gap:8px; min-height:38px; padding:4px; font-size:14px; cursor:pointer; }
@@ -447,11 +447,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pass-cost-value { display:inline-flex; align-items:center; flex-shrink:0; gap:3px; }
 .pass-cost-breakdown { margin-top:8px; border-top:1px solid var(--line); padding-top:7px; display:grid; gap:5px; }
 .pass-cost-breakdown > div { display:flex; justify-content:space-between; gap:6px; color:var(--muted); }
-.plan-cost dl { grid-template-columns:repeat(4,minmax(0,1fr)); }
 #pass-price-dialog { overflow:hidden; }
 .pass-price-status { color:var(--muted); font-size:14px; margin-bottom:12px; }
 .pass-price-fields { display:grid; gap:12px; }
-@media(max-width:580px) { .plan-cost dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:450px) {
  .pass-primary { gap:4px; }
  .pass-primary .pass-choice label,.other-pass-toggle { padding:4px 6px; font-size:12px; gap:4px; }
@@ -1026,15 +1024,16 @@ function costChart(subjectAmounts,passTotal,sum,totalText){
   const percent=sum.min?formatter.format(amount/sum.min):'–';
   return `<li><span class="cost-chart-dot" style="--slice:${color}"></span><span>${name}</span><span>${percent}</span></li>`;
  }).join('');
+ const notes=[sum.max>sum.min?'확인된 최저가 기준':'',sum.unknown?'미정 가격 제외':''].filter(Boolean);
  return `<figure class="rail-cost-section cost-chart">
   <figcaption>과목별 비용 비율</figcaption>
   <div class="cost-donut" aria-hidden="true" style="--slices:${background}"><span>총 비용<strong>${totalText}</strong></span></div>
   <ul class="cost-chart-legend">${legend}</ul>
-  ${sum.max>sum.min?'<p>확인된 최저가 기준</p>':sum.unknown?'<p>확인된 가격 기준</p>':''}
+  ${notes.length?`<p>${notes.join(' · ')}</p>`:''}
  </figure>`;
 }
 
-function costSummary(items,style='plan'){
+function costSummary(items){
  const tuition={min:0,max:0,known:0,unknown:0};
  const books={min:0,max:0,known:0,unknown:0};
  const subjectAmounts=Object.fromEntries(SUBJECTS.map(subject=>[subject.id,0]));
@@ -1066,18 +1065,13 @@ function costSummary(items,style='plan'){
  const price=p=>!p.known&&p.unknown?'미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
  const rows=selectedPasses.map(pass=>{
   const cost=state.passCosts[pass.id];
-  return `<div><span class="pass-cost-label">${passLabel(pass)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,style)}</span></div>`;
+  return `<div><span class="pass-cost-label">${passLabel(pass)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,'cost')}</span></div>`;
  }).join('');
  const stats=`<dl aria-label="예상 비용"><div><dt>강좌비</dt><dd>${price(tuition)}</dd></div><div><dt>교재비</dt><dd>${price(books)}</dd></div><div><dt>패스 비용</dt><dd>${price(passTotal)}</dd></div><div class="cost-estimate"><dt>예상 합계</dt><dd>${price(sum)}</dd></div></dl>`;
  const unknown=sum.unknown?`<p>가격 미정 ${sum.unknown}개</p>`:'';
- if(style==='rail'){
-  return `<section class="rail-cost-section"><h2>선택한 패스</h2>${rows?`<div class="pass-cost-breakdown">${rows}</div>`:'<p>선택한 패스 없음</p>'}</section>
-   <section class="rail-cost-section cost-summary"><h2>전체 비용</h2>${stats}${unknown}</section>
-   ${costChart(subjectAmounts,passTotal,sum,price(sum))}`;
- }
- return `<div class="cost-summary plan-cost panel">${stats}
-  ${rows?`<div class="pass-cost-breakdown">${rows}</div>`:''}${unknown}
- </div>`;
+ return `<section class="rail-cost-section"><h2>선택한 패스</h2>${rows?`<div class="pass-cost-breakdown">${rows}</div>`:'<p>선택한 패스 없음</p>'}</section>
+  <section class="rail-cost-section cost-summary"><h2>전체 비용</h2>${stats}${unknown}</section>
+  ${costChart(subjectAmounts,passTotal,sum,price(sum))}`;
 }
 
 function purchasePrice(course){
@@ -1354,7 +1348,7 @@ function rail(){
   ${items.length?`<div class="rail-list">${items.map(c=>`<div class="rail-item" data-subject-color="${c.subject}">
   <div class="rail-item-top">${selectionBox(c,'rail')}<div class="rail-title-block"><button class="rail-name" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></div></div>
   <div class="rail-item-meta small muted">${esc(c.teacher)}</div></div>`).join('')}</div>`:'<p class="rail-empty">교재를 선택하면 여기에 표시됩니다.</p>'}</section>
-  ${costSummary(selectedItems,'rail')}</div>
+  ${costSummary(selectedItems)}</div>
  </aside>`;
 }
 function emptyBlock(title,description,button,cls=''){return `<div class="empty ${cls}"><div class="empty-icon">${icon('book')}</div><h3>${title}</h3><p>${description}</p>${button||''}</div>`;}
@@ -1407,9 +1401,25 @@ function catalogView(){
   <p class="source-note"><a href="./data/verified-courses.csv" target="_blank" rel="noopener noreferrer" title="공식 출처 목록">업데이트: ${esc(CATALOG.reviewedOn)}</a></p>
  </section>${rail()}</div>`;
 }
-function planCard(c){return `<article class="plan-card" data-subject-color="${c.subject}"><div><h3><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></h3><div class="course-meta"><span>${esc(c.teacher||'저자 미정')}</span><span class="divider-dot">${esc(c.category)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div>${priceDisplay(c)}</div><div class="plan-period"><button class="month-pill ${c.months.length?'':'unset'}" data-action="detail" data-id="${esc(c.id)}">${icon('calendar')}${esc(monthsText(c.months))}</button></div><button class="icon-btn" data-action="remove" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 선택 해제">${icon('close')}</button></article>`;}
+function planCard(c){return `<article class="plan-card" data-subject-color="${c.subject}"><div><h3><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></h3><div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span><span>${esc(c.teacher||'저자 미정')}</span><span class="divider-dot">${esc(c.category)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div>${priceDisplay(c)}</div><div class="plan-period"><button class="month-pill ${c.months.length?'':'unset'}" data-action="detail" data-id="${esc(c.id)}">${icon('calendar')}${esc(monthsText(c.months))}</button></div><button class="icon-btn" data-action="remove" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 선택 해제">${icon('close')}</button></article>`;}
 function scopeEmpty(){return emptyBlock('아직 선택한 강좌가 없어요',ui.subject==='all'?'필요한 강좌·교재를 고르고 학습 계획을 시작하세요.':`${subjectName(ui.subject)}에서 필요한 강좌·교재를 골라보세요.`,`<button class="btn primary" data-action="navigate" data-route="catalog">강좌·교재 탐색 ${icon('arrow')}</button>`,'wide-empty');}
-function planView(){const records=subjectScope(selected());return heading('내 커리큘럼')+subjectTabs()+passControls()+(records.length||state.passes.length?costSummary(records):'')+`<div class="toolbar"><div class="stat-line"><span><strong>${records.length}</strong>개 선택</span><span><strong>${records.filter(c=>c.months.length).length}</strong>개 월 배정</span><span><strong>${records.filter(c=>!c.months.length).length}</strong>개 미배정</span></div><button class="text-btn" data-action="clear-scope" ${records.length?'':'disabled'}>${ui.subject==='all'?'전체 선택 해제':'현재 과목 선택 해제'}</button></div>${records.length?SUBJECTS.filter(s=>records.some(c=>c.subject===s.id)).map(s=>`<section class="plan-group" data-subject-color="${s.id}"><div class="plan-group-heading"><h2><span class="subject-marker" aria-hidden="true"></span>${s.name}<span class="muted small">${records.filter(c=>c.subject===s.id).length}개</span></h2></div><div class="panel">${sorted(records.filter(c=>c.subject===s.id)).map(planCard).join('')}</div></section>`).join(''):scopeEmpty()}`;}
+function planView(){
+ const items=selected(),records=subjectScope(items);
+ const groups=SUBJECTS.filter(subject=>records.some(c=>c.subject===subject.id)).map(subject=>{
+  const courses=sorted(records.filter(c=>c.subject===subject.id));
+  return `<section class="plan-group" data-subject-color="${subject.id}">
+   <div class="plan-group-heading"><h2><span class="subject-marker" aria-hidden="true"></span>${subject.name}<span class="muted small">${courses.length}개</span></h2></div>
+   <div class="panel">${courses.map(planCard).join('')}</div>
+  </section>`;
+ });
+ return heading('내 커리큘럼')+subjectTabs()+`<div class="library-grid">
+  <section class="plan-pane" aria-label="선택한 강좌·교재">${passControls()}
+   <div class="toolbar"><div class="stat-line"><span><strong>${records.length}</strong>개 선택</span><span><strong>${records.filter(c=>c.months.length).length}</strong>개 월 배정</span><span><strong>${records.filter(c=>!c.months.length).length}</strong>개 미배정</span></div><button class="text-btn" data-action="clear-scope" ${records.length?'':'disabled'}>${ui.subject==='all'?'전체 선택 해제':'현재 과목 선택 해제'}</button></div>
+   ${groups.length?groups.join(''):scopeEmpty()}
+  </section>
+  <aside class="selection-rail" aria-label="전체 비용"><div class="panel">${costSummary(items)}</div></aside>
+ </div>`;
+}
 function annualView(){const records=subjectScope(selected()),scheduled=records.filter(c=>c.months.length),noMonth=records.filter(c=>!c.months.length);return heading('연간 로드맵')+subjectTabs()+`<div class="toolbar"><div class="stat-line"><span><strong>${records.length}</strong>개 선택</span><span><strong>${scheduled.length}</strong>개 월 배정</span></div><button class="btn" data-action="navigate" data-route="monthly">${icon('calendar')}월별로 보기</button></div>${records.length?`<div class="timeline-note"><span><i class="legend-key chosen" aria-hidden="true"></i>선택한 학습 월</span></div><p class="timeline-scroll-hint">표를 좌우로 밀어 다른 월을 보세요.</p><div class="panel table-scroll" tabindex="0" role="region" aria-label="연간 학습 계획표. 가로로 스크롤할 수 있습니다."><table class="timeline-table"><caption class="sr-only">2026년 12월부터 2027년 11월까지 선택한 강좌의 학습 월. 각 월을 눌러 배정하거나 해제할 수 있습니다.</caption><thead><tr><th scope="col">강좌·교재</th>${MONTHS.map(m=>`<th scope="col">${monthLabel(m,m===0)}</th>`).join('')}</tr></thead><tbody>${sorted(records).map(c=>{return `<tr data-subject-color="${c.subject}"><th scope="row"><button class="timeline-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button><span class="muted">${subjectName(c.subject)} · ${esc(c.teacher)}</span></th>${MONTHS.map(m=>{const on=c.months.includes(m);return `<td><button class="timeline-cell ${on?'chosen':''}" data-action="toggle-month" data-id="${esc(c.id)}" data-month="${m}" data-focus-key="annual-${esc(c.id)}-${m}" aria-pressed="${on}" aria-label="${esc(offerTitle(c))} ${monthLabel(m,m===0)} ${on?'배정 해제':'배정'}"><span class="month-mark">${on?icon('check'):icon('plus')}</span></button></td>`;}).join('')}</tr>`;}).join('')}</tbody></table></div>${noMonth.length?`<section class="unscheduled-box"><h3>학습 월 미지정 · ${noMonth.length}개</h3><div class="row">${noMonth.map(c=>`<button class="btn soft" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))} ${icon('plus')}</button>`).join('')}</div></section>`:''}`:scopeEmpty()}`;}
 function monthlyView(){const records=subjectScope(selected()),inMonth=records.filter(c=>c.months.includes(ui.month));return heading('월별 계획')+subjectTabs()+`<div class="month-selector" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button class="month-select-btn ${ui.month===m?'active':''}" data-action="month" data-month="${m}" aria-pressed="${ui.month===m}">${monthLabel(m,m===0)}<span class="small">${records.filter(c=>c.months.includes(m)).length}개</span></button>`).join('')}</div><div class="month-heading"><div><h2>${monthLabel(ui.month,true)} 커리큘럼</h2><p>${rangeText([ui.month])} · ${inMonth.length}개 항목</p></div><button class="text-btn" data-action="navigate" data-route="annual">연간 보기 ${icon('arrow')}</button></div>${inMonth.length?`<div class="monthly-grid">${SUBJECTS.filter(s=>(ui.subject==='all'||s.id===ui.subject)&&inMonth.some(c=>c.subject===s.id)).map(s=>`<section class="panel month-subject" data-subject-color="${s.id}"><header><h3><span class="subject-marker" aria-hidden="true"></span>${s.name}</h3><span class="small muted">${inMonth.filter(c=>c.subject===s.id).length}개</span></header>${sorted(inMonth.filter(c=>c.subject===s.id)).map(c=>`<article class="month-course"><div><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button><p class="small muted">${esc(c.teacher)} · ${esc(c.category)}</p><button class="month-pill" data-action="detail" data-id="${esc(c.id)}">${icon('calendar')}${esc(monthsText(c.months))}</button></div><button class="icon-btn" data-action="detail" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 학습 월 수정">${icon('right')}</button></article>`).join('')}</section>`).join('')}</div>`:`<div class="panel">${emptyBlock(`${monthLabel(ui.month,true)}에 배정한 교재가 없습니다`,'선택한 강좌의 학습 월을 지정하면 이곳에 모입니다.','<button class="btn primary" data-action="navigate" data-route="plan">내 커리큘럼에서 배정하기</button>','wide-empty')}</div>`}`;}
 function helpView(){

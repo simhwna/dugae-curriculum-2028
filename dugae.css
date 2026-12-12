@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .panel { box-shadow:none; }
 .panel-head { padding:10px 16px; }
 .panel-head h2,.mini-month h2 { font-size:16px; }
-.catalog-pane { min-width:0; }
+.catalog-pane,.plan-pane { min-width:0; }
 .search-row { gap:8px; }
 .results-meta { padding:0; }
 .search-field input { padding-right:42px; }
@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .course-row .select-check { width:100%; height:100%; min-height:44px; margin:0; cursor:pointer; }
 .select-check input:checked { background:var(--subject,#c76624); border-color:var(--subject,#c76624); }
 .select-check svg { inset:50% auto auto 50%; width:14px; height:14px; transform:translate(-50%,-50%); color:#fff; }
-.course-price,.plan-card .price-preview { display:flex; flex-direction:column; gap:2px; }
+.course-price { display:flex; flex-direction:column; gap:2px; }
 .course-price {
  align-items:flex-end;
  color:var(--muted);
@@ -132,6 +132,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .cost-summary p { margin:5px 0 0; color:var(--muted); font-size:13px; text-align:right; }
 .selection-rail { display:grid; grid-template-columns:minmax(0,1fr); }
 .rail-cost-section { margin:0; padding:13px 16px; border-top:1px solid var(--line); }
+.selection-rail > .panel > .rail-cost-section:first-child { border-top:0; }
 .rail-cost-section h2,.cost-chart figcaption { margin:0 0 8px; font-size:16px; font-weight:670; }
 .rail-cost-section p { color:var(--muted); font-size:13px; }
 .rail-cost-section .cost-estimate { flex-wrap:wrap; }
@@ -180,10 +181,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .cost-chart-legend li > :last-child { font-variant-numeric:tabular-nums; }
 .cost-chart-dot { width:8px; height:8px; border-radius:50%; background:var(--slice); }
 .cost-chart p { margin:7px 0 0; text-align:right; }
-.plan-cost { margin-bottom:16px; }
-.plan-cost dl { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px 20px; }
-.plan-cost dl > div { flex-wrap:wrap; }
-@media(max-width:580px) { .plan-cost dl { grid-template-columns:1fr; } }
 #detail-dialog { width:min(800px,calc(100% - 32px)); }
 #detail-dialog,#form-dialog { overflow:hidden; }
 #detail-dialog .dialog-body { scrollbar-gutter:stable; }
@@ -223,12 +220,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .plan-card .course-title { min-height:24px; font-size:16px; line-height:1.35; }
 .plan-card .course-meta { font-size:12px; gap:2px 7px; line-height:1.35; }
 .plan-card .price-preview {
- align-items:flex-start;
+ flex-wrap:wrap;
+ align-items:baseline;
+ gap:2px 7px;
  min-height:0;
  margin-top:3px;
  font-size:13px;
  line-height:1.3;
 }
+.plan-card .price-preview > span + span::before { content:"·"; margin-right:7px; color:var(--muted); }
 .plan-card .month-pill { margin:0; min-height:32px; font-size:13px; line-height:1.3; }
 .plan-card > .icon-btn { width:36px; min-width:36px; height:36px; }
 .detail-select-label { display:flex; align-items:center; gap:8px; min-height:38px; padding:4px; font-size:14px; cursor:pointer; }
@@ -370,11 +370,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .pass-cost-value { display:inline-flex; align-items:center; flex-shrink:0; gap:3px; }
 .pass-cost-breakdown { margin-top:8px; border-top:1px solid var(--line); padding-top:7px; display:grid; gap:5px; }
 .pass-cost-breakdown > div { display:flex; justify-content:space-between; gap:6px; color:var(--muted); }
-.plan-cost dl { grid-template-columns:repeat(4,minmax(0,1fr)); }
 #pass-price-dialog { overflow:hidden; }
 .pass-price-status { color:var(--muted); font-size:14px; margin-bottom:12px; }
 .pass-price-fields { display:grid; gap:12px; }
-@media(max-width:580px) { .plan-cost dl { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:450px) {
  .pass-primary { gap:4px; }
  .pass-primary .pass-choice label,.other-pass-toggle { padding:4px 6px; font-size:12px; gap:4px; }
