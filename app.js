@@ -184,7 +184,6 @@ function advancedFilters(){
  const cs=subjectScope(browsable());
  const areas=FILTER_AREAS[ui.subject]||unique(Object.values(FILTER_AREAS).flat());
  return `<div class="advanced-filters">
- <label>분류<select id="filter-category" data-filter="category">${SUBJECT_CATEGORIES[ui.subject].map(c=>`<option ${c===ui.category?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
  <label>영역<select id="filter-area" data-filter="area">${options(areas,ui.area,'전체 영역')}</select></label>
  <label>구매처<select id="filter-store" data-filter="store">${options(unique(cs.map(c=>c.store)).sort((a,b)=>a.localeCompare(b,'ko')),ui.store,'모든 구매처')}</select></label>
  <label>강사·저자<select id="filter-teacher" data-filter="teacher">${options(teacherOptions(),ui.teacher,'모든 강사·저자')}</select></label>
@@ -215,7 +214,7 @@ function catalogResults(groups){
 }
 function catalogView(){
  const groups=catalogGroups(filtered());
- const activeFilters=[ui.teacher,ui.store,ui.lecture,ui.area].filter(x=>x!=='all').length+Number(ui.category!==SUBJECT_CATEGORIES[ui.subject][0]);
+ const activeFilters=[ui.teacher,ui.store,ui.lecture,ui.area].filter(x=>x!=='all').length;
  return heading('2028 수능 커리큘럼 플래너')+subjectTabs(groups)+`<div class="library-grid">
  <section class="catalog-pane" aria-label="강좌·교재 목록">
   <div class="search-row">
@@ -346,7 +345,7 @@ document.addEventListener('click',e=>{
  else if(a==='subject'){ui.subject=ui.route!=='catalog'&&ui.subject===b.dataset.subject?'all':b.dataset.subject;resetFilters();render();}
  else if(a==='category'){ui.category=b.dataset.value;ui.limit=CATALOG_PAGE_SIZE;render();}
  else if(a==='filters'){ui.advanced=!ui.advanced;render();}
- else if(a==='filters-reset'){Object.assign(ui,{category:SUBJECT_CATEGORIES[ui.subject][0],teacher:'all',store:'all',lecture:'all',area:'all',limit:CATALOG_PAGE_SIZE});render();}
+ else if(a==='filters-reset'){Object.assign(ui,{teacher:'all',store:'all',lecture:'all',area:'all',limit:CATALOG_PAGE_SIZE});render();}
  else if(a==='search-clear'){
   const input=document.getElementById('catalog-search');
   input.value='';input.focus();updateCatalogQuery('');
