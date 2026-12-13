@@ -165,6 +165,22 @@ def find_existing(conn, row, source, source_key, subject, teacher, title, kind):
     return candidates[0] if candidates else None
 
 
+def apply_series_fields(payload, changes):
+    for field, limit in (("seriesName", 250), ("seriesPart", 120), ("componentLabel", 250)):
+        if field in changes:
+            payload[field] = text(changes[field], limit, field)
+    if "seriesOrder" in changes:
+        order = changes["seriesOrder"]
+        if type(order) is not int or not 0 <= order < 1000:
+            raise ValueError("Invalid series order")
+        payload["seriesOrder"] = order
+    if "searchNames" in changes:
+        names = changes["searchNames"]
+        if not isinstance(names, list) or len(names) > 20:
+            raise ValueError("Invalid alternate titles")
+        payload["searchNames"] = list(dict.fromkeys(text(name, 250, "alternate title") for name in names))
+
+
 def apply_row(conn, row, batch_id, reviewed):
     source = row.get("source")
     if source not in SOURCES:
@@ -260,6 +276,7 @@ def apply_row(conn, row, batch_id, reviewed):
             payload.pop("otUrl", None)
         else:
             payload["otUrl"] = checked_url(text(row["otUrl"], 2000, "otUrl"), source)
+    apply_series_fields(payload, row)
     if "evidenceNote" in row:
         payload["sourceNote"] = text(row["evidenceNote"], 400, "evidenceNote")
     data = (payload["id"],source,key,subject,teacher,title,kind,year,status,
@@ -371,7 +388,7 @@ def apply_catalog_review(conn, review, batch_id, reviewed):
     if not item or item["source"] not in SOURCES or item["subject"] not in PLANNER_SUBJECTS:
         raise ValueError(f"Unknown planner item: {item_id}")
     fields = {"categories", "displayName", "searchNames", "duplicateOf", "hideFromBrowse",
-              "offerArea", "seriesName", "componentLabel"}
+              "offerArea", "seriesName", "seriesPart", "seriesOrder", "componentLabel"}
     if not fields.intersection(review) or set(review) - fields - {"itemId", "evidenceUrl", "note"}:
         raise ValueError("Invalid catalog review fields")
     payload = json.loads(item["payload"])
@@ -389,14 +406,10 @@ def apply_catalog_review(conn, review, batch_id, reviewed):
         if not isinstance(categories, list) or any(label not in allowed for label in categories):
             raise ValueError("Invalid reviewed categories for this subject")
         payload["reviewedCategories"] = list(dict.fromkeys(categories))
-    for field in ("displayName", "offerArea", "seriesName", "componentLabel"):
+    for field in ("displayName", "offerArea"):
         if field in review:
             payload[field] = text(review[field], 250, field)
-    if "searchNames" in review:
-        names = review["searchNames"]
-        if not isinstance(names, list) or len(names) > 20:
-            raise ValueError("Invalid alternate titles")
-        payload["searchNames"] = list(dict.fromkeys(text(name, 250, "alternate title") for name in names))
+    apply_series_fields(payload, review)
     if "hideFromBrowse" in review:
         if type(review["hideFromBrowse"]) is not bool:
             raise ValueError("Invalid reviewed visibility")

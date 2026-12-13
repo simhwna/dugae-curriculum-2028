@@ -1,0 +1,1098 @@
+{
+  "id": "2026-12-13-series-areas-and-title-audit",
+  "date": "2026-12-13",
+  "coverage": [
+    {
+      "source": "mega",
+      "scope": "5과목 시리즈·영역 및 중복 표기 재점검",
+      "state": "partial",
+      "url": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "note": "공개 카탈로그의 시리즈·영역·단계·권차·표기 중복을 대조하고 공식 자료로 확인한 묶음 정보 또는 개별 항목만 반영."
+    },
+    {
+      "source": "etoos",
+      "scope": "5과목 시리즈·영역 및 중복 표기 재점검",
+      "state": "partial",
+      "url": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공개 카탈로그의 시리즈·영역·단계·권차·표기 중복을 대조하고 공식 자료로 확인한 묶음 정보 또는 개별 항목만 반영."
+    },
+    {
+      "source": "daesung",
+      "scope": "5과목 시리즈·영역 및 중복 표기 재점검",
+      "state": "partial",
+      "url": "https://www.mimacstudy.com/ex/t925/2026/1123/557875_indexfull.ds",
+      "note": "공개 카탈로그의 시리즈·영역·단계·권차·표기 중복을 대조하고 공식 자료로 확인한 묶음 정보 또는 개별 항목만 반영."
+    },
+    {
+      "source": "books",
+      "scope": "5과목 시리즈·영역 및 중복 표기 재점검",
+      "state": "partial",
+      "url": "https://www.sdijbooks.com/event/2028/pass",
+      "note": "공개 카탈로그의 시리즈·영역·단계·권차·표기 중복을 대조하고 공식 자료로 확인한 묶음 정보 또는 개별 항목만 반영."
+    }
+  ],
+  "items": [
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "lecture:57593",
+      "kind": "course",
+      "name": "드릴제로 1 - 대수",
+      "areas": [
+        "대수"
+      ],
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=57593&MAKE_FLG=1&tec_cd=woojinmath",
+      "price": "강좌 50,000원 / 교재 26,000원",
+      "categories": [
+        "N제",
+        "실전 개념/스킬"
+      ],
+      "seriesName": "드릴제로",
+      "seriesPart": "1권",
+      "seriesOrder": 1,
+      "searchNames": [
+        "Drill ZERO",
+        "Drill ZERO 1",
+        "드릴 제로"
+      ],
+      "evidenceNote": "2028 대상 공식 커리큘럼과 결제 상세에서 해당 영역과 강좌·교재 개별 판매가 및 완강 확인.",
+      "lectureDetail": {
+        "completed": true,
+        "summary": "기본 개념을 입문 N제에 적용하고 실전 문제를 풀기 전 풀이 접근을 점검합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "lecture:57594",
+      "kind": "course",
+      "name": "드릴제로 1 - 미적분Ⅰ",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=57594&MAKE_FLG=1&tec_cd=woojinmath",
+      "price": "강좌 52,000원 / 교재 26,000원",
+      "categories": [
+        "N제",
+        "실전 개념/스킬"
+      ],
+      "seriesName": "드릴제로",
+      "seriesPart": "1권",
+      "seriesOrder": 1,
+      "searchNames": [
+        "Drill ZERO",
+        "Drill ZERO 1",
+        "드릴 제로"
+      ],
+      "evidenceNote": "2028 대상 공식 커리큘럼과 결제 상세에서 해당 영역과 강좌·교재 개별 판매가 및 완강 확인.",
+      "lectureDetail": {
+        "completed": true,
+        "summary": "기본 개념을 입문 N제에 적용하고 실전 문제를 풀기 전 풀이 접근을 점검합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "lecture:57595",
+      "kind": "course",
+      "name": "드릴제로 1 - 확률과 통계",
+      "areas": [
+        "확률과 통계"
+      ],
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=57595&MAKE_FLG=1&tec_cd=woojinmath",
+      "price": "강좌 46,000원 / 교재 26,000원",
+      "categories": [
+        "N제",
+        "실전 개념/스킬"
+      ],
+      "seriesName": "드릴제로",
+      "seriesPart": "1권",
+      "seriesOrder": 1,
+      "searchNames": [
+        "Drill ZERO",
+        "Drill ZERO 1",
+        "드릴 제로"
+      ],
+      "evidenceNote": "2028 대상 공식 커리큘럼과 결제 상세에서 해당 영역과 강좌·교재 개별 판매가 및 완강 확인.",
+      "lectureDetail": {
+        "completed": true,
+        "summary": "기본 개념을 입문 N제에 적용하고 실전 문제를 풀기 전 풀이 접근을 점검합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "lecture:58809",
+      "kind": "course",
+      "name": "드릴제로 2 - 대수",
+      "areas": [
+        "대수"
+      ],
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=58809&MAKE_FLG=1&tec_cd=woojinmath",
+      "price": "강좌 39,000원 / 교재 26,000원",
+      "categories": [
+        "N제",
+        "실전 개념/스킬"
+      ],
+      "seriesName": "드릴제로",
+      "seriesPart": "2권",
+      "seriesOrder": 2,
+      "searchNames": [
+        "Drill ZERO",
+        "Drill ZERO 2",
+        "드릴 제로"
+      ],
+      "evidenceNote": "2028 대상 공식 커리큘럼과 결제 상세에서 해당 영역과 강좌·교재 개별 판매가 및 완강 확인.",
+      "lectureDetail": {
+        "completed": true,
+        "summary": "기본 개념을 입문 N제에 적용하고 실전 문제를 풀기 전 풀이 접근을 점검합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "lecture:58810",
+      "kind": "course",
+      "name": "드릴제로 2 - 미적분Ⅰ",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=58810&MAKE_FLG=1&tec_cd=woojinmath",
+      "price": "강좌 46,000원 / 교재 26,000원",
+      "categories": [
+        "N제",
+        "실전 개념/스킬"
+      ],
+      "seriesName": "드릴제로",
+      "seriesPart": "2권",
+      "seriesOrder": 2,
+      "searchNames": [
+        "Drill ZERO",
+        "Drill ZERO 2",
+        "드릴 제로"
+      ],
+      "evidenceNote": "2028 대상 공식 커리큘럼과 결제 상세에서 해당 영역과 강좌·교재 개별 판매가 및 완강 확인.",
+      "lectureDetail": {
+        "completed": true,
+        "summary": "기본 개념을 입문 N제에 적용하고 실전 문제를 풀기 전 풀이 접근을 점검합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "lecture:58811",
+      "kind": "course",
+      "name": "드릴제로 2 - 확률과 통계",
+      "areas": [
+        "확률과 통계"
+      ],
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=58811&MAKE_FLG=1&tec_cd=woojinmath",
+      "price": "강좌 33,000원 / 교재 26,000원",
+      "categories": [
+        "N제",
+        "실전 개념/스킬"
+      ],
+      "seriesName": "드릴제로",
+      "seriesPart": "2권",
+      "seriesOrder": 2,
+      "searchNames": [
+        "Drill ZERO",
+        "Drill ZERO 2",
+        "드릴 제로"
+      ],
+      "evidenceNote": "2028 대상 공식 커리큘럼과 결제 상세에서 해당 영역과 강좌·교재 개별 판매가 및 완강 확인.",
+      "lectureDetail": {
+        "completed": true,
+        "summary": "기본 개념을 입문 N제에 적용하고 실전 문제를 풀기 전 풀이 접근을 점검합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill:1:1",
+      "kind": "course",
+      "name": "드릴 1 - 대수",
+      "areas": [
+        "대수"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "seriesName": "드릴",
+      "seriesPart": "1권",
+      "seriesOrder": 1,
+      "searchNames": [
+        "Drill",
+        "Drill 1"
+      ],
+      "evidenceNote": "2028 공식 가이드의 드릴 1·2·3 및 세 영역별 구성. 개별 강좌 일정과 가격은 공식 공개 후 갱신."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill:2:1",
+      "kind": "course",
+      "name": "드릴 2 - 대수",
+      "areas": [
+        "대수"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "seriesName": "드릴",
+      "seriesPart": "2권",
+      "seriesOrder": 2,
+      "searchNames": [
+        "Drill",
+        "Drill 2"
+      ],
+      "evidenceNote": "2028 공식 가이드의 드릴 1·2·3 및 세 영역별 구성. 개별 강좌 일정과 가격은 공식 공개 후 갱신."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill:3:1",
+      "kind": "course",
+      "name": "드릴 3 - 대수",
+      "areas": [
+        "대수"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "seriesName": "드릴",
+      "seriesPart": "3권",
+      "seriesOrder": 3,
+      "searchNames": [
+        "Drill",
+        "Drill 3"
+      ],
+      "evidenceNote": "2028 공식 가이드의 드릴 1·2·3 및 세 영역별 구성. 개별 강좌 일정과 가격은 공식 공개 후 갱신."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill-workbook:1",
+      "kind": "book",
+      "name": "드릴 워크북 - 대수",
+      "areas": [
+        "대수"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1119_mmath_hwj/main.asp",
+      "seriesName": "드릴",
+      "seriesPart": "워크북",
+      "seriesOrder": 4,
+      "searchNames": [
+        "Drill",
+        "Drill Workbook"
+      ],
+      "evidenceNote": "2028 공식 교재패스의 드릴 1·2·3 전 과목 본교재와 별도 워크북 구성. 개별 가격 및 출간일 미공개."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill:1:2",
+      "kind": "course",
+      "name": "드릴 1 - 미적분Ⅰ",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "seriesName": "드릴",
+      "seriesPart": "1권",
+      "seriesOrder": 1,
+      "searchNames": [
+        "Drill",
+        "Drill 1"
+      ],
+      "evidenceNote": "2028 공식 가이드의 드릴 1·2·3 및 세 영역별 구성. 개별 강좌 일정과 가격은 공식 공개 후 갱신."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill:2:2",
+      "kind": "course",
+      "name": "드릴 2 - 미적분Ⅰ",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "seriesName": "드릴",
+      "seriesPart": "2권",
+      "seriesOrder": 2,
+      "searchNames": [
+        "Drill",
+        "Drill 2"
+      ],
+      "evidenceNote": "2028 공식 가이드의 드릴 1·2·3 및 세 영역별 구성. 개별 강좌 일정과 가격은 공식 공개 후 갱신."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill:3:2",
+      "kind": "course",
+      "name": "드릴 3 - 미적분Ⅰ",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "seriesName": "드릴",
+      "seriesPart": "3권",
+      "seriesOrder": 3,
+      "searchNames": [
+        "Drill",
+        "Drill 3"
+      ],
+      "evidenceNote": "2028 공식 가이드의 드릴 1·2·3 및 세 영역별 구성. 개별 강좌 일정과 가격은 공식 공개 후 갱신."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill-workbook:2",
+      "kind": "book",
+      "name": "드릴 워크북 - 미적분Ⅰ",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1119_mmath_hwj/main.asp",
+      "seriesName": "드릴",
+      "seriesPart": "워크북",
+      "seriesOrder": 4,
+      "searchNames": [
+        "Drill",
+        "Drill Workbook"
+      ],
+      "evidenceNote": "2028 공식 교재패스의 드릴 1·2·3 전 과목 본교재와 별도 워크북 구성. 개별 가격 및 출간일 미공개."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill:1:3",
+      "kind": "course",
+      "name": "드릴 1 - 확률과 통계",
+      "areas": [
+        "확률과 통계"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "seriesName": "드릴",
+      "seriesPart": "1권",
+      "seriesOrder": 1,
+      "searchNames": [
+        "Drill",
+        "Drill 1"
+      ],
+      "evidenceNote": "2028 공식 가이드의 드릴 1·2·3 및 세 영역별 구성. 개별 강좌 일정과 가격은 공식 공개 후 갱신."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill:2:3",
+      "kind": "course",
+      "name": "드릴 2 - 확률과 통계",
+      "areas": [
+        "확률과 통계"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "seriesName": "드릴",
+      "seriesPart": "2권",
+      "seriesOrder": 2,
+      "searchNames": [
+        "Drill",
+        "Drill 2"
+      ],
+      "evidenceNote": "2028 공식 가이드의 드릴 1·2·3 및 세 영역별 구성. 개별 강좌 일정과 가격은 공식 공개 후 갱신."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill:3:3",
+      "kind": "course",
+      "name": "드릴 3 - 확률과 통계",
+      "areas": [
+        "확률과 통계"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "seriesName": "드릴",
+      "seriesPart": "3권",
+      "seriesOrder": 3,
+      "searchNames": [
+        "Drill",
+        "Drill 3"
+      ],
+      "evidenceNote": "2028 공식 가이드의 드릴 1·2·3 및 세 영역별 구성. 개별 강좌 일정과 가격은 공식 공개 후 갱신."
+    },
+    {
+      "source": "mega",
+      "academicYear": 2028,
+      "subject": "ma",
+      "teacher": "현우진",
+      "category": "N제",
+      "sourceKey": "planned:woojinmath:drill-workbook:3",
+      "kind": "book",
+      "name": "드릴 워크북 - 확률과 통계",
+      "areas": [
+        "확률과 통계"
+      ],
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1119_mmath_hwj/main.asp",
+      "seriesName": "드릴",
+      "seriesPart": "워크북",
+      "seriesOrder": 4,
+      "searchNames": [
+        "Drill",
+        "Drill Workbook"
+      ],
+      "evidenceNote": "2028 공식 교재패스의 드릴 1·2·3 전 과목 본교재와 별도 워크북 구성. 개별 가격 및 출간일 미공개."
+    }
+  ],
+  "catalogReviews": [
+    {
+      "itemId": "423d5368-c6db-8108-808b-ea25471541c9",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "note": "기존 드릴·Drill 시리즈 및 공통 안내를 공식 단계·영역별 항목으로 대체. 기존 학습 계획의 원본 ID 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-810a-b99d-c7a492599f17",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "note": "기존 드릴·Drill 시리즈 및 공통 안내를 공식 단계·영역별 항목으로 대체. 기존 학습 계획의 원본 ID 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-81d4-8882-f9537cccf274",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "note": "기존 드릴·Drill 시리즈 및 공통 안내를 공식 단계·영역별 항목으로 대체. 기존 학습 계획의 원본 ID 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-81d7-985f-e67121aba4ed",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "note": "기존 드릴·Drill 시리즈 및 공통 안내를 공식 단계·영역별 항목으로 대체. 기존 학습 계획의 원본 ID 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-81f9-81cf-ffe35c8c4549",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "note": "기존 드릴·Drill 시리즈 및 공통 안내를 공식 단계·영역별 항목으로 대체. 기존 학습 계획의 원본 ID 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "067b57da4ea5f9c4cc22f9280013b205",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=woojinmath&tt_num=31958",
+      "note": "기존 드릴·Drill 시리즈 및 공통 안내를 공식 단계·영역별 항목으로 대체. 기존 학습 계획의 원본 ID 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "3556cd1fabedbd5abe11ffd578986966",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "제로",
+      "seriesOrder": 0,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "3f234a89913e10350ad1ccfce78a0f38",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "제로",
+      "seriesOrder": 0,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "5cc028a8e742a99c8ee8204edd4b6950",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "제로",
+      "seriesOrder": 0,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "936c1875038be74c7c82088e40b4db52",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "제로",
+      "seriesOrder": 0,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "17a7baf1bd006ead6c1c78511775a946",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "블리츠",
+      "seriesPart": "시작",
+      "seriesOrder": 1,
+      "searchNames": [
+        "Blitz"
+      ]
+    },
+    {
+      "itemId": "309bf49805d51a52604b8032b590e02b",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "블리츠",
+      "seriesPart": "반등",
+      "seriesOrder": 2,
+      "searchNames": [
+        "Blitz"
+      ]
+    },
+    {
+      "itemId": "3a4b6f0d885da89adbfcd3eda0b42100",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "반등",
+      "seriesOrder": 2,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "4d4043e1a2595453f9e6cf1cea4da3a4",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "블리츠",
+      "seriesPart": "시작",
+      "seriesOrder": 1,
+      "searchNames": [
+        "Blitz"
+      ]
+    },
+    {
+      "itemId": "57923e4f4e641ce7659cf1987b9c4875",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "정점",
+      "seriesOrder": 3,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "5883c966e39e5650e14ed8848df0a50e",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "정점",
+      "seriesOrder": 3,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "8de25ac112f681b4b41753578a88554d",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "시작",
+      "seriesOrder": 1,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "98b767acb134260d7ccbc8297f37bae7",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "시작",
+      "seriesOrder": 1,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "abda08af2ebf3fc13fb59e1024d9aaf2",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "블리츠",
+      "seriesPart": "정점",
+      "seriesOrder": 3,
+      "searchNames": [
+        "Blitz"
+      ]
+    },
+    {
+      "itemId": "c12bfe1ea60d7cb4ace70c73ba95ed26",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "블리츠",
+      "seriesPart": "반등",
+      "seriesOrder": 2,
+      "searchNames": [
+        "Blitz"
+      ]
+    },
+    {
+      "itemId": "e2a2f01e50a6fc770a5b80b521ebd2d2",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "더룰",
+      "seriesPart": "반등",
+      "seriesOrder": 2,
+      "searchNames": [
+        "더 룰",
+        "The Rule"
+      ]
+    },
+    {
+      "itemId": "f17c9056c120464c0d1c6c5b5e205a67",
+      "evidenceUrl": "https://www12.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 커리큘럼의 단계와 독서·문학 구분.",
+      "seriesName": "블리츠",
+      "seriesPart": "정점",
+      "seriesOrder": 3,
+      "searchNames": [
+        "Blitz"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-8111-afb3-cfceff7a746f",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/curriculum/curriculum_tbl_ax.asp?tab_no=&tec_cd=megakdw",
+      "note": "공식 커리큘럼 표의 일·취·월·장 클래스 순서.",
+      "seriesName": "일취월장 클래스",
+      "seriesPart": "일 클래스",
+      "seriesOrder": 0
+    },
+    {
+      "itemId": "423d5368-c6db-8119-a17b-ee26d43b4e55",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/curriculum/curriculum_tbl_ax.asp?tab_no=&tec_cd=megakdw",
+      "note": "공식 커리큘럼 표의 일·취·월·장 클래스 순서.",
+      "seriesName": "일취월장 클래스",
+      "seriesPart": "취 클래스",
+      "seriesOrder": 1
+    },
+    {
+      "itemId": "423d5368-c6db-8119-bdb7-e40393d660bf",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/curriculum/curriculum_tbl_ax.asp?tab_no=&tec_cd=megakdw",
+      "note": "공식 커리큘럼 표의 일·취·월·장 클래스 순서.",
+      "seriesName": "일취월장 클래스",
+      "seriesPart": "월 클래스",
+      "seriesOrder": 2
+    },
+    {
+      "itemId": "423d5368-c6db-8117-a1ca-fc97407867b7",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/curriculum/curriculum_tbl_ax.asp?tab_no=&tec_cd=megakdw",
+      "note": "공식 커리큘럼 표의 일·취·월·장 클래스 순서.",
+      "seriesName": "일취월장 클래스",
+      "seriesPart": "장 클래스",
+      "seriesOrder": 3
+    },
+    {
+      "itemId": "423d5368-c6db-81ee-8901-e47588312e68",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "note": "공식 2028 커리큘럼의 강좌와 빈칸완성·순서/삽입 교재 구성.",
+      "seriesName": "Read N’ Logic",
+      "seriesPart": "강좌"
+    },
+    {
+      "itemId": "0354d5454d268d2d00b821344949afc6",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "note": "공식 2028 커리큘럼의 강좌와 빈칸완성·순서/삽입 교재 구성.",
+      "seriesName": "Read N’ Logic",
+      "seriesPart": "빈칸완성"
+    },
+    {
+      "itemId": "1955cef52551f561d987ddbdb8ae18b9",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t531/2026/1119_2/608823_indexfull.ds",
+      "note": "공식 2028 커리큘럼의 강좌와 빈칸완성·순서/삽입 교재 구성.",
+      "seriesName": "Read N’ Logic",
+      "seriesPart": "순서·삽입"
+    },
+    {
+      "itemId": "423d5368-c6db-8120-9794-c2a97137008d",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "note": "공식 2028 로드맵과 교재 패키지의 CONTACT 구성.",
+      "seriesName": "CONTACT",
+      "seriesPart": "Blue",
+      "seriesOrder": 0
+    },
+    {
+      "itemId": "423d5368-c6db-812b-acbe-db0378e82512",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "note": "공식 2028 로드맵과 교재 패키지의 CONTACT 구성.",
+      "seriesName": "CONTACT",
+      "seriesPart": "Red",
+      "seriesOrder": 1
+    },
+    {
+      "itemId": "126655dcae3aba6b7d960756013e7547",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "note": "공식 2028 로드맵과 교재 패키지의 CONTACT 구성.",
+      "seriesName": "CONTACT",
+      "seriesPart": "Red",
+      "seriesOrder": 1
+    },
+    {
+      "itemId": "620fa6c20e25968d1374c207834b3a6d",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t1081/2026/1106/195888_indexfull.ds",
+      "note": "공식 2028 로드맵과 교재 패키지의 CONTACT 구성.",
+      "seriesName": "CONTACT",
+      "seriesPart": "Blue",
+      "seriesOrder": 0
+    },
+    {
+      "itemId": "a28d5368-c6db-83f9-8c25-81ffaba0f55c",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1123/359171_indexfull.ds",
+      "note": "공식 세젤쉬 커리큘럼의 기본 개념 과정 및 영역별 복습 교재 구성.",
+      "seriesName": "세젤쉬",
+      "seriesPart": "기본 개념",
+      "seriesOrder": 0
+    },
+    {
+      "itemId": "7e9cf3aa75ad6ca6ff04e614c71b8d93",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1123/359171_indexfull.ds",
+      "note": "공식 세젤쉬 커리큘럼의 기본 개념 과정 및 영역별 복습 교재 구성.",
+      "seriesName": "세젤쉬",
+      "seriesPart": "복보마",
+      "seriesOrder": 2
+    },
+    {
+      "itemId": "81200dc8f183857a35d34c9749be6c63",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1123/359171_indexfull.ds",
+      "note": "공식 세젤쉬 커리큘럼의 기본 개념 과정 및 영역별 복습 교재 구성.",
+      "seriesName": "세젤쉬",
+      "seriesPart": "복보마",
+      "seriesOrder": 2
+    },
+    {
+      "itemId": "c4718aabd55ed2ad96ae995e35e2e4a4",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1123/359171_indexfull.ds",
+      "note": "공식 세젤쉬 커리큘럼의 기본 개념 과정 및 영역별 복습 교재 구성.",
+      "seriesName": "세젤쉬",
+      "seriesPart": "복보마",
+      "seriesOrder": 2
+    },
+    {
+      "itemId": "423d5368-c6db-81ae-9795-e840e0d80c65",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t925/2026/1123/557875_indexfull.ds",
+      "note": "동일 공식 커리큘럼에 연계된 강좌와 교재 권차가 따로 확인되어 한 시리즈로 표시.",
+      "seriesName": "KBS in VIC-FLIX",
+      "componentLabel": "강좌"
+    },
+    {
+      "itemId": "423d5368-c6db-81ef-9c39-d73fb7b146c4",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t925/2026/1123/557875_indexfull.ds",
+      "note": "동일 공식 커리큘럼에 연계된 강좌와 교재 권차가 따로 확인되어 한 시리즈로 표시.",
+      "seriesName": "EB-Schema in VIC-FLIX",
+      "componentLabel": "강좌"
+    },
+    {
+      "itemId": "423d5368-c6db-8107-9564-d262212572bf",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/dcaf-science",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "디카프",
+      "seriesPart": "커넥터",
+      "seriesOrder": 1
+    },
+    {
+      "itemId": "423d5368-c6db-810f-83fe-f9e181f94631",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/dcaf-science",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "디카프",
+      "seriesPart": "어댑터",
+      "seriesOrder": 2
+    },
+    {
+      "itemId": "423d5368-c6db-8118-834a-ea3815120d6f",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/dcaf-science",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "디카프",
+      "seriesPart": "킬러",
+      "seriesOrder": 4
+    },
+    {
+      "itemId": "423d5368-c6db-8127-8a34-e0527557f82d",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/dcaf-science",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "디카프",
+      "seriesPart": "스타터",
+      "seriesOrder": 0
+    },
+    {
+      "itemId": "423d5368-c6db-817f-86c7-d206856de8b8",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/dcaf-science",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "디카프",
+      "seriesPart": "스킬",
+      "seriesOrder": 3
+    },
+    {
+      "itemId": "92c21f0a599070cbd1fc5b214c08d52d",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/dcaf-science",
+      "note": "개별 N제 교재가 공식 확인된 같은 시리즈의 종합 안내. 기존 ID 보존.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-8117-9e3b-ccb1f1569a25",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/narsha-society",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "나르샤",
+      "seriesPart": "스타터",
+      "seriesOrder": 0
+    },
+    {
+      "itemId": "423d5368-c6db-8126-93b7-fb6b663d5592",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/narsha-society",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "나르샤",
+      "seriesPart": "스킬",
+      "seriesOrder": 3
+    },
+    {
+      "itemId": "423d5368-c6db-812e-861f-d04c25631078",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/narsha-society",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "나르샤",
+      "seriesPart": "어댑터",
+      "seriesOrder": 2
+    },
+    {
+      "itemId": "423d5368-c6db-81b8-9358-f6d4e5ab10b1",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/narsha-society",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "나르샤",
+      "seriesPart": "킬러",
+      "seriesOrder": 4
+    },
+    {
+      "itemId": "423d5368-c6db-81cc-87b1-f1edc2c92099",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/narsha-society",
+      "note": "공식 2028 연간 교재패스의 개별 교재 및 단계 확인.",
+      "seriesName": "나르샤",
+      "seriesPart": "커넥터",
+      "seriesOrder": 1
+    },
+    {
+      "itemId": "c8d74619a4fcc3b65b87c6581b992552",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/narsha-society",
+      "note": "개별 N제 교재가 공식 확인된 같은 시리즈의 종합 안내. 기존 ID 보존.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-8138-a58e-dc8fabc62d35",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "note": "공식 2028 교재패스에서 동일 시리즈 아래 분리된 세부 구성 확인.",
+      "seriesName": "한완기",
+      "seriesPart": "테마"
+    },
+    {
+      "itemId": "423d5368-c6db-8155-b8f6-eeae35494ace",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "note": "공식 2028 교재패스에서 동일 시리즈 아래 분리된 세부 구성 확인.",
+      "seriesName": "한완수",
+      "seriesPart": "하 실전개념"
+    },
+    {
+      "itemId": "423d5368-c6db-817e-b0af-dc7dd36fc4b9",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "note": "공식 2028 교재패스에서 동일 시리즈 아래 분리된 세부 구성 확인.",
+      "seriesName": "한완수",
+      "seriesPart": "상 교과개념"
+    },
+    {
+      "itemId": "423d5368-c6db-81e6-bb46-d2fc44c4407c",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "note": "공식 2028 교재패스에서 동일 시리즈 아래 분리된 세부 구성 확인.",
+      "seriesName": "한완기",
+      "seriesPart": "교사경"
+    },
+    {
+      "itemId": "423d5368-c6db-81ee-ad73-d44414aff63d",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "note": "공식 2028 교재패스에서 동일 시리즈 아래 분리된 세부 구성 확인.",
+      "seriesName": "한완기",
+      "seriesPart": "평수능"
+    },
+    {
+      "itemId": "119ac04a122076f24a2930d9b9a402eb",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "note": "한완기·한완수 세부 구성과 겹치는 종합 안내를 기존 계획에서 참조할 수 있게 보존.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "25aa7d3a6ebacb49641918498122aaee",
+      "evidenceUrl": "https://www.sdijbooks.com/event/2028/pass",
+      "note": "한완기·한완수 세부 구성과 겹치는 종합 안내를 기존 계획에서 참조할 수 있게 보존.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-815b-9674-c8d66b391bb1",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds?p=3",
+      "note": "공식 신규 목록의 강좌와 5권 교재 세트를 한 토글 안에 구성.",
+      "seriesName": "유베 가는 길",
+      "componentLabel": "강좌"
+    },
+    {
+      "itemId": "a98ba5d9a02d60dce7e0e6b06edc5bf3",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds?p=3",
+      "note": "공식 신규 목록의 강좌와 5권 교재 세트를 한 토글 안에 구성.",
+      "seriesName": "유베 가는 길",
+      "componentLabel": "교재 세트"
+    },
+    {
+      "itemId": "423d5368-c6db-8187-8d92-ead9921130dd",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/teacher/notice/notice_list.asp?dom_cd=5&idx=49249&tec_cd=megatddo",
+      "note": "공식 커리큘럼의 영문 개설명과 상세 상품의 한글명이 같은 코어 강좌.",
+      "duplicateOf": "ce0779d4f7bcd1d6727675a54139a29a"
+    },
+    {
+      "itemId": "423d5368-c6db-8130-b219-c5b4f6b487f3",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/teacher/notice/notice_list.asp?dom_cd=5&idx=49249&tec_cd=megatddo",
+      "note": "공식 커리큘럼의 매뉴얼 코어·유형별 문제풀이·파이널 구성.",
+      "seriesName": "매뉴얼",
+      "seriesPart": "유형별 문제풀이",
+      "seriesOrder": 1,
+      "searchNames": [
+        "MANUAL"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-8171-922d-edabaeba995f",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/teacher/notice/notice_list.asp?dom_cd=5&idx=49249&tec_cd=megatddo",
+      "note": "공식 커리큘럼의 매뉴얼 코어·유형별 문제풀이·파이널 구성.",
+      "seriesName": "매뉴얼",
+      "seriesPart": "파이널",
+      "seriesOrder": 2,
+      "searchNames": [
+        "MANUAL"
+      ]
+    },
+    {
+      "itemId": "7eb2fb2450474cf086b2ead941795a23",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/teacher/notice/notice_list.asp?dom_cd=5&idx=49249&tec_cd=megatddo",
+      "note": "공식 커리큘럼의 매뉴얼 코어·유형별 문제풀이·파이널 구성.",
+      "seriesName": "매뉴얼",
+      "seriesPart": "코어",
+      "seriesOrder": 0,
+      "searchNames": [
+        "MANUAL"
+      ]
+    },
+    {
+      "itemId": "ce0779d4f7bcd1d6727675a54139a29a",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/teacher/notice/notice_list.asp?dom_cd=5&idx=49249&tec_cd=megatddo",
+      "note": "공식 커리큘럼의 매뉴얼 코어·유형별 문제풀이·파이널 구성.",
+      "seriesName": "매뉴얼",
+      "seriesPart": "코어",
+      "seriesOrder": 0,
+      "searchNames": [
+        "MANUAL"
+      ]
+    },
+    {
+      "itemId": "5a1d5368-c6db-82f8-a4e2-017ae5b20e46",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "note": "공식 강의와 영역별 교재의 백제·100제 표기를 한 시리즈에 연계.",
+      "seriesName": "무조건 되는 기출백제",
+      "searchNames": [
+        "무조건 되는 기출 100제",
+        "무기백"
+      ]
+    },
+    {
+      "itemId": "7fd00ba06298a10f3fc16cc2a11112f7",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "note": "공식 강의와 영역별 교재의 백제·100제 표기를 한 시리즈에 연계.",
+      "seriesName": "무조건 되는 기출백제",
+      "searchNames": [
+        "무조건 되는 기출 100제",
+        "무기백"
+      ]
+    },
+    {
+      "itemId": "8e8a23dd4c3f34cd57c8c7df0e538797",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "note": "공식 강의와 영역별 교재의 백제·100제 표기를 한 시리즈에 연계.",
+      "seriesName": "무조건 되는 기출백제",
+      "searchNames": [
+        "무조건 되는 기출 100제",
+        "무기백"
+      ]
+    }
+  ]
+}

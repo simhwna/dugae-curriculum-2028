@@ -216,6 +216,8 @@ function joinOffers(records){
   categories:unique(records.flatMap(catalogCategories)),
   searchNames:unique(records.flatMap(c=>[c.name,...(c.searchNames||[])])),
   seriesName:records.find(c=>c.seriesName)?.seriesName,
+  seriesPart:records.find(c=>c.seriesPart)?.seriesPart,
+  seriesOrder:records.find(c=>c.seriesOrder!==undefined)?.seriesOrder,
   componentLabel:records.find(c=>c.componentLabel)?.componentLabel,
   priceLinks:unique(records.flatMap(c=>c.priceLinks||[])),
   coveredPasses:unique(records.flatMap(c=>c.coveredPasses||[])),
@@ -300,35 +302,66 @@ function catalogOffers(){
 const catalogItems=catalogOffers();
 const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
 
+const SERIES_STAGES=[
+ ['PREVIEW','프리뷰'],['PRE','프리'],['ZERO','제로'],['START','STARTER','스타트','시작','입문'],
+ ['BASIC','베이직','기초','기본'],['CORE','코어'],['ORIGINAL','오리지널'],['ALPHA','알파'],
+ ['반등'],['실전','응용'],['심화','ADVANCED','PRO','프로'],['완성','정점'],
+ ['프리파이널','PRE-FINAL'],['파이널','FINAL','마무리']
+];
+const STAGE_ORDER=new Map(SERIES_STAGES.flatMap((names,index)=>names.map(name=>[name,index])));
+const NAMED_PART=new RegExp(
+ '(?:\\s+|[-·_:–—]|(?=[\\[(]))[\\s\\[(]*('+[...STAGE_ORDER.keys()].join('|')+')(?:\\s*편)?[\\s\\])]*$','iu'
+);
+const NUMBERED_PART=/(?:\s+|[-·_:–—]|(?=[①-⑳\[(]))[\s\[(]*((?:시즌|시리즈|시기|권|편|STEP|PART|Vol\.?)\s*(?:\d+|[IVX]{1,4})(?:\s+\d+\s*호)?|\d{1,2}\s*(?:호|편|권|단계)|[①-⑳]|[상중하]\s*권|Ⅰ|Ⅱ|Ⅲ|\d{1,2})[\s\])]*$/iu;
+const DISPLAY_AREA_ORDER={
+ ko:['독서','독서와 작문','비문학','작문','문학','화법과 언어','화법·작문·언어'],
+ ma:['대수','미적분Ⅰ','확률과 통계','공통수학1','공통수학2','공통수학','중학수학']
+};
+
 function catalogVariant(course){
  const initial=variantInfo(course);
- const numbered=initial.name.match(/(?:\s+|(?=[①-⑳]))((?:시즌|시리즈|시기|권|편|STEP|PART|Vol\.?)\s*\d+(?:\s+\d+\s*호)?|\d{1,2}\s*(?:호|편|권)|[①-⑳]|[상중하]\s*권|프리뷰|Preview|\d{1,2})$/iu);
- const variant=numbered?variantInfo({...course,name:initial.name.slice(0,numbered.index).trim(),offerArea:initial.area}):initial;
- const token=numbered?.[1]||'';
- const edition=/^\d{1,2}$/u.test(token)&&/월간/u.test(variant.name)?Number(token)+'호':token;
+ const suffix=initial.name.match(NUMBERED_PART)||initial.name.match(NAMED_PART);
+ const variant=suffix?variantInfo({...course,name:initial.name.slice(0,suffix.index).trim(),offerArea:initial.area}):initial;
+ const token=suffix?.[1]||'';
+ const inferredPart=/^\d{1,2}$/u.test(token)&&/월간/u.test(variant.name)?Number(token)+'호':token;
+ const edition=course.seriesPart||inferredPart;
+ const stageOrder=STAGE_ORDER.get(edition.replace(/\s*편$/u,'').toUpperCase());
  const component=course.componentLabel;
- return {...variant,name:course.seriesName||variant.name,edition,
-  label:[variant.area,edition,component].filter(Boolean).join(' · ')};
+ return {...variant,name:course.seriesName||variant.name,edition,order:course.seriesOrder??stageOrder??1000,
+  label:[edition,variant.area,component].filter(Boolean).join(' · ')};
+}
+
+function areaOrder(subject,area){
+ const order=DISPLAY_AREA_ORDER[subject]||OFFER_AREAS[subject]||[];
+ if(!area)return -1;
+ const linkedBook=['수능특강','수능완성'].indexOf(area);
+ if(linkedBook!==-1)return order.length+linkedBook;
+ const index=order.findIndex(value=>normalizeArea(value)===normalizeArea(area));
+ return index===-1?order.length:index;
 }
 
 function catalogGroups(records){
- const families=groupBy(records,c=>{
-  const variant=catalogVariant(c);
-  return variant.label&&!c.id.startsWith('custom-')?familyKey(c,variant.name):c.id;
+ const offers=records.map(course=>({course,...catalogVariant(course)}));
+ const families=groupBy(offers,offer=>{
+  const course=offer.course;
+  const nameIsAuthor=compactTitle(offer.name)===compactTitle(course.teacher);
+  return course.id.startsWith('custom-')||nameIsAuthor&&!course.seriesName
+   ?course.id:familyKey(course,offer.name);
  });
- return families.map(family=>{
-  const offers=family.map(course=>({course,...catalogVariant(course)}));
-  offers.sort((a,b)=>{
-   const order=OFFER_AREAS[a.course.subject]||[];
-   return Number(/프리뷰|preview/i.test(b.edition))-Number(/프리뷰|preview/i.test(a.edition))
-    ||order.findIndex(x=>normalizeArea(x)===normalizeArea(a.area))
-    -order.findIndex(x=>normalizeArea(x)===normalizeArea(b.area))
-    ||Number(b.course.componentLabel==='강좌 · 본교재')-Number(a.course.componentLabel==='강좌 · 본교재')
-    ||a.edition.normalize('NFKC').localeCompare(b.edition.normalize('NFKC'),'ko',{numeric:true});
-  });
-  const first=offers[0];
-  const key=first.label&&!first.course.id.startsWith('custom-')?familyKey(first.course,first.name):first.course.id;
-  return {key,name:first.name,offers};
+ return families.flatMap(family=>{
+  if(family.length===1||!family.some(offer=>offer.label||offer.course.seriesName)){
+   return family.map(offer=>({key:offer.course.id,name:offer.name,offers:[offer]}));
+  }
+  family.sort((a,b)=>a.order-b.order
+   ||a.edition.normalize('NFKC').localeCompare(b.edition.normalize('NFKC'),'ko',{numeric:true})
+   ||areaOrder(a.course.subject,a.area)-areaOrder(b.course.subject,b.area)
+   ||Number(b.course.componentLabel==='강좌 · 본교재')-Number(a.course.componentLabel==='강좌 · 본교재')
+   ||a.course.name.localeCompare(b.course.name,'ko',{numeric:true}));
+  const first=family.find(offer=>offer.course.seriesName)||family[0];
+  for(const offer of family){
+   if(!offer.label)offer.label=offer.course.lecture?'강좌':'교재';
+  }
+  return [{key:familyKey(first.course,first.name),name:first.name,offers:family}];
  });
 }
 
