@@ -7,7 +7,7 @@ if(!CATALOG){
  document.querySelector('.loading-preview')?.remove();
  return;
 }
-const SEED=CATALOG.items;
+const SEED=CATALOG.items.map(item=>({...item,selected:false,months:[]}));
 const SUBJECTS = [{id:'ko',name:'국어'},{id:'ma',name:'수학'},{id:'en',name:'영어'},{id:'so',name:'통합사회'},{id:'sc',name:'통합과학'}];
 const NAV = [{id:'catalog',name:'강좌·교재 탐색',short:'강좌 탐색',icon:'library'},{id:'plan',name:'내 커리큘럼',short:'내 계획',icon:'checklist'},{id:'annual',name:'연간 로드맵',short:'연간',icon:'timeline'},{id:'monthly',name:'월별 계획',short:'월별',icon:'calendar'}];
 const STORE_KEY='dugae.curriculum.v2', EDITION='2028-20261125-458';

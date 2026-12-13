@@ -251,6 +251,8 @@ def present(item, academic_year, status):
     keep_offer = re.search(r"(?:공통\s*수학|통합\s*사회|통합\s*과학)\s*(?:[12ⅠⅡ]|I{1,2}|l{1,2})(?!\d)", name)
     return {
         **item,
+        "selected": False,
+        "months": [],
         **({"offerArea": area[0]} if len(area) == 1 and keep_offer else {}),
         "name": short_title(item["name"], item.get("subject")),
         "teacher": canonical_author(item["teacher"]),
