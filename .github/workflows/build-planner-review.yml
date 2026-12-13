@@ -2,9 +2,12 @@ name: Prepare planner UX review branch
 on:
   push:
     branches: [fix/planner-usability]
-    paths: [scripts/apply_planner_ux.py]
+    paths: [scripts/apply_planner_ux.py, .github/workflows/build-planner-review.yml]
 permissions:
   contents: write
+concurrency:
+  group: build-planner-review
+  cancel-in-progress: true
 jobs:
   build:
     if: github.repository == 'simhwna/dugae-curriculum-2028' && github.ref == 'refs/heads/fix/planner-usability'
@@ -14,6 +17,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Patch source and rebuild the Pages entry
         run: |
+          if [ ! -f scripts/apply_planner_ux.py ]; then exit 1; fi
           python3 scripts/apply_planner_ux.py
           python3 build.py
           python3 - <<'PY'
@@ -23,11 +27,11 @@ jobs:
           Path('/tmp/planner-bundle.js').write_text(a.rsplit('<script>',1)[1].split('</script>',1)[0])
           PY
           node --check /tmp/planner-bundle.js
-          git diff --check -- app.js passes.js account.js dug ae.css || exit 1
+          git diff --check -- app.js passes.js account.js dugae.css
       - name: Commit only to the feature branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add app.js passes.js account.js dug ae.css index.template.html index.html
+          git add app.js passes.js account.js dugae.css index.template.html index.html
           git commit -m 'Fix planner price, navigation, modal and search UX'
           git push origin HEAD:refs/heads/fix/planner-usability
