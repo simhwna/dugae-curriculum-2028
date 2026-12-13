@@ -365,6 +365,66 @@ def apply_lecture_detail(conn, detail, batch_id, reviewed):
     return item["source"]
 
 
+def apply_catalog_review(conn, review, batch_id, reviewed):
+    item_id = text(review.get("itemId"), 90, "catalog review ID")
+    item = conn.execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
+    if not item or item["source"] not in SOURCES or item["subject"] not in PLANNER_SUBJECTS:
+        raise ValueError(f"Unknown planner item: {item_id}")
+    fields = {"categories", "displayName", "searchNames", "duplicateOf", "hideFromBrowse",
+              "offerArea", "seriesName", "componentLabel"}
+    if not fields.intersection(review) or set(review) - fields - {"itemId", "evidenceUrl", "note"}:
+        raise ValueError("Invalid catalog review fields")
+    payload = json.loads(item["payload"])
+    audit = payload.get("catalogReview", {})
+    if audit.get("checkedOn", "") > reviewed:
+        raise ValueError("Catalog review is older than the saved review")
+    payload["catalogReview"] = {
+        "checkedOn": reviewed,
+        "sourceUrl": checked_url(text(review.get("evidenceUrl"), 2000, "catalog review evidence"), item["source"]),
+        "note": text(review.get("note"), 400, "catalog review note"),
+    }
+    if "categories" in review:
+        categories = review["categories"]
+        allowed = CATEGORIES[item["subject"]]
+        if not isinstance(categories, list) or any(label not in allowed for label in categories):
+            raise ValueError("Invalid reviewed categories for this subject")
+        payload["reviewedCategories"] = list(dict.fromkeys(categories))
+    for field in ("displayName", "offerArea", "seriesName", "componentLabel"):
+        if field in review:
+            payload[field] = text(review[field], 250, field)
+    if "searchNames" in review:
+        names = review["searchNames"]
+        if not isinstance(names, list) or len(names) > 20:
+            raise ValueError("Invalid alternate titles")
+        payload["searchNames"] = list(dict.fromkeys(text(name, 250, "alternate title") for name in names))
+    if "hideFromBrowse" in review:
+        if type(review["hideFromBrowse"]) is not bool:
+            raise ValueError("Invalid reviewed visibility")
+        payload["hiddenSeries"] = review["hideFromBrowse"]
+    if "duplicateOf" in review:
+        target_id = review["duplicateOf"]
+        if target_id is None:
+            payload.pop("duplicateOf", None)
+        else:
+            target_id = text(target_id, 90, "canonical item ID")
+            target = conn.execute("SELECT * FROM items WHERE id=?", (target_id,)).fetchone()
+            if (not target or target_id == item_id
+                    or any(target[key] != item[key] for key in ("source", "subject", "kind"))
+                    or target["academic_year"] not in (item["academic_year"], 2028)
+                    or item["academic_year"] not in (target["academic_year"], None)
+                    or target["status"] == "archived" or json.loads(target["payload"]).get("duplicateOf")
+                    or conn.execute("SELECT 1 FROM items WHERE json_extract(payload,'$.duplicateOf')=?",
+                                    (item_id,)).fetchone()):
+                raise ValueError("Duplicate must refer directly to an equivalent current product")
+            payload["duplicateOf"] = target_id
+    conn.execute("UPDATE items SET payload=? WHERE id=?", (compact(payload), item_id))
+    after = {**dict(item), "payload": compact(payload)}
+    conn.execute("""INSERT INTO history VALUES(?,?,?,?,?)
+                 ON CONFLICT(batch_id,item_id) DO UPDATE SET after_json=excluded.after_json""",
+                 (batch_id, item_id, "update", compact(dict(item)), compact(after)))
+    return item["source"]
+
+
 def apply_pass_price(conn, row, reviewed):
     key = text(row.get("id"), 80, "pass price ID")
     valid = {"mega":"mega", "daesung":"daesung", "etoos":"etoos", "yigam":"yigam",
@@ -409,9 +469,11 @@ def apply_batch(conn, path):
     book_passes = batch.get("bookPasses", [])
     details = batch.get("lectureDetails", [])
     prices = batch.get("passPrices", [])
+    reviews = batch.get("catalogReviews", [])
     if (not isinstance(items, list) or not isinstance(coverage, list) or len(items) > 6000
             or not isinstance(book_passes, list) or len(book_passes) > 80
-            or not isinstance(details, list) or len(details) > 6000 or not isinstance(prices, list) or len(prices) > 100):
+            or not isinstance(details, list) or len(details) > 6000 or not isinstance(prices, list) or len(prices) > 100
+            or not isinstance(reviews, list) or len(reviews) > 6000):
         raise ValueError("Invalid research batch")
     seen_markers = set()
     changed_ids = set()
@@ -445,6 +507,14 @@ def apply_batch(conn, path):
             detail_ids.add(item_id)
             provider = apply_lecture_detail(conn, detail, guid, reviewed)
             source_counts[provider] = source_counts.get(provider,0) + 1
+        review_ids = set()
+        for review in reviews:
+            item_id = review.get("itemId")
+            if item_id in review_ids:
+                raise ValueError("Repeated catalog review")
+            review_ids.add(item_id)
+            provider = apply_catalog_review(conn, review, guid, reviewed)
+            source_counts[provider] = source_counts.get(provider, 0) + 1
         price_ids = set()
         for row in prices:
             key = row.get("id")
@@ -491,7 +561,7 @@ def export(conn):
             item["coveredPasses"] = list(dict.fromkeys(item.get("coveredPasses", []) + memberships[row["id"]]))
         if row["subject"] in PLANNER_SUBJECTS:
             public.append(item)
-        if row["verified"] and not item["catalogExcluded"] and row["status"] != "archived":
+        if row["verified"] and not any(item.get(key) for key in ("catalogExcluded", "hiddenSeries", "duplicateOf")) and row["status"] != "archived":
             verified.append((row, item))
     latest = conn.execute("SELECT MAX(date) FROM batches").fetchone()[0] or "2026-11-25"
     coverage = [dict(row) for row in conn.execute("""

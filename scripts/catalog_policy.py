@@ -57,6 +57,8 @@ def category_label(label):
 
 def category_for(item):
     subject = item.get("subject")
+    if subject in {"ma", "so", "sc"} and re.search(r"기출\s*없는\s*기출", item.get("name", "")):
+        return "N제"
     reviewed_category = item.get("categoryOverride")
     if reviewed_category in CATEGORIES.get(subject, []):
         return reviewed_category
@@ -100,10 +102,15 @@ def category_for(item):
 def categories_for(item, primary):
     subject = item.get("subject")
     allowed = CATEGORIES.get(subject, [])
-    labels = {category_label(label) for label in item.get("categories", [])}
+    labels = {category_label(label) for label in item.get("categories", []) + item.get("reviewedCategories", [])}
     labels.add(primary)
+    name = item.get("name", "")
+    if subject == "ko" and item.get("lecture"):
+        if EBS.search(name) and PRACTICE.search(name):
+            labels.update(("EBS", "N제/주간지"))
+        if FINAL.search(name) and re.search(r"기출\s*(?:분석|정리)|(?<![가-힣])우기분", name):
+            labels.update(("기출", "파이널"))
     if subject == "ko" and not item.get("lecture"):
-        name = item.get("name", "")
         store = item.get("store", "")
         if (
             store == "상상" and re.search(r"이매진", name)
@@ -111,6 +118,12 @@ def categories_for(item, primary):
             or EBS.search(name) and PRACTICE.search(name)
         ):
             labels.update(("EBS", "N제/주간지"))
+    if subject in {"so", "sc"} and re.search(r"개념편\s*\+\s*기출편|기출(?:문제로|로)\s*(?:보는\s*)?개념\s*완성", name):
+        labels.update(("개념/기초", "기출"))
+    if subject == "en" and re.search(r"문법\s*독해|어법\s*[·&/+]\s*어휘", name):
+        labels.update(("문법", "독해") if re.search(r"문법\s*독해", name) else ("문법", "단어"))
+    if subject == "en" and primary == "기출" and item.get("store") == "시중 교재":
+        labels.update(label for label in ("듣기", "독해") if label in name)
     return [label for label in allowed if label in labels]
 
 
@@ -247,14 +260,18 @@ def present(item, academic_year, status):
         item = {**item, "name": "이매진", "lecture": False, "areas": ["독서", "문학"]}
     category = category_for(item)
     area = item.get("areas", [])
-    name = item["name"]
+    name = item.get("displayName", item["name"])
+    search_names = list(dict.fromkeys(item.get("searchNames", []) + (
+        [short_title(item["name"], item.get("subject"))] if "displayName" in item else []
+    )))
     keep_offer = re.search(r"(?:공통\s*수학|통합\s*사회|통합\s*과학)\s*(?:[12ⅠⅡ]|I{1,2}|l{1,2})(?!\d)", name)
     return {
         **item,
         "selected": False,
         "months": [],
         **({"offerArea": area[0]} if len(area) == 1 and keep_offer else {}),
-        "name": short_title(item["name"], item.get("subject")),
+        "name": short_title(name, item.get("subject")),
+        **({"searchNames": search_names} if search_names else {}),
         "teacher": canonical_author(item["teacher"]),
         "category": category,
         "categories": categories_for(item, category),

@@ -45,7 +45,7 @@ const PROVIDER_ORDER={
 };
 const OFFER_AREAS={
  ko:['화법·작문·언어','독서와 작문','화법과 언어','화법과 작문','언어와 매체','독서','비문학','문학','화법','작문','언어','문법','어휘'],
- ma:['대수','미적분Ⅰ','미적분I','미적분1','미적분l','확률과 통계','확통','공통수학1','공통수학2','공통수학','중학수학'],
+ ma:['대수','미적분Ⅰ','미적분I','미적분1','미적분l','확률과 통계','확률과통계','확통','공통수학1','공통수학2','공통수학','중학수학'],
  en:['듣기','영어 듣기','단어','어휘','문법','어법','독해','구문'],
  so:['통합사회Ⅰ','통합사회Ⅱ','통합사회1','통합사회2'],
  sc:['통합과학Ⅰ','통합과학Ⅱ','통합과학1','통합과학2']
@@ -214,6 +214,9 @@ function joinOffers(records){
  const common={
   ...primary,price,sourceIds:unique(records.flatMap(c=>c.sourceIds||[c.id])),
   categories:unique(records.flatMap(catalogCategories)),
+  searchNames:unique(records.flatMap(c=>[c.name,...(c.searchNames||[])])),
+  seriesName:records.find(c=>c.seriesName)?.seriesName,
+  componentLabel:records.find(c=>c.componentLabel)?.componentLabel,
   priceLinks:unique(records.flatMap(c=>c.priceLinks||[])),
   coveredPasses:unique(records.flatMap(c=>c.coveredPasses||[])),
   otUrl:records.find(c=>c.otUrl)?.otUrl,
@@ -240,13 +243,45 @@ function mergeAvailableOffers(list){
  return sorted.length>1?[joinOffers(sorted)]:sorted;
 }
 
+function mergeOfficialProduct(records){
+ const courses=records.filter(c=>c.lecture);
+ const books=groupBy(records.filter(c=>!c.lecture),offerKey).flatMap(mergeAvailableOffers);
+ if(!courses.length)return books;
+ const supplement=book=>book.componentLabel||/워크북|연필통|SYNAPSE|\bstep\s*[23]\b/iu.test(book.name);
+ if(!books.length||books.length===1&&!supplement(books[0]))return mergeAvailableOffers([...courses,...books]);
+ const course=courses[0];
+ const mainBook=books.find(book=>offerKey(book)===offerKey(course));
+ const main=mergeAvailableOffers(mainBook?[...courses,mainBook]:courses);
+ const seriesName=course.seriesName||variantInfo(course).name;
+ return [
+  ...main.map(item=>({...item,seriesName,componentLabel:item.componentLabel||'강좌 · 본교재'})),
+  ...books.filter(book=>book!==mainBook).map(book=>({
+   ...book,seriesName,componentLabel:book.componentLabel||variantInfo(book).name
+  }))
+ ];
+}
+
 function catalogOffers(){
  const unavailable=c=>c.status==='archived'||Boolean(c.catalogExcluded)||/시중\s*서점/.test(c.store);
- const records=[...SEED,...splitOffers].filter(c=>!unavailable(c)&&!splitItemIds.has(c.id));
+ const unsplit=new Map(SEED.filter(c=>!splitItemIds.has(c.id)).map(c=>[c.id,c]));
+ const aliases=new Map();
+ for(const item of unsplit.values()){
+  if(!unsplit.has(item.duplicateOf))continue;
+  const group=aliases.get(item.duplicateOf)||[];
+  group.push(item);
+  aliases.set(item.duplicateOf,group);
+ }
+ const reviewed=[...unsplit.values()].filter(c=>!unsplit.has(c.duplicateOf)).map(c=>{
+  const duplicates=aliases.get(c.id);
+  if(!duplicates)return c;
+  return {...c,sourceIds:[c.id,...duplicates.map(item=>item.id)],
+   searchNames:unique([...(c.searchNames||[]),...duplicates.flatMap(item=>[item.name,...(item.searchNames||[])])])};
+ });
+ const records=[...reviewed,...splitOffers].filter(c=>!unavailable(c));
  const byProduct=groupBy(records,c=>{
   const id=officialProduct(c);
   return id?JSON.stringify([c.store,c.subject,c.teacher,c.academicYear||2028,id]):c.id;
- }).flatMap(mergeAvailableOffers);
+ }).flatMap(mergeOfficialProduct);
  const merged=groupBy(byProduct,offerKey).flatMap(mergeAvailableOffers);
  const hiddenSeries=new Set();
  for(const group of groupBy(merged,c=>familyKey(c,variantInfo(c).name))){
@@ -260,7 +295,7 @@ function catalogOffers(){
   }
  }
  return [...merged.map(c=>hiddenSeries.has(c.id)?{...c,hiddenSeries:true}:c),
-  ...SEED.filter(c=>unavailable(c)||splitItemIds.has(c.id))];
+  ...reviewed.filter(unavailable),...SEED.filter(c=>splitItemIds.has(c.id))];
 }
 const catalogItems=catalogOffers();
 const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
@@ -271,7 +306,9 @@ function catalogVariant(course){
  const variant=numbered?variantInfo({...course,name:initial.name.slice(0,numbered.index).trim(),offerArea:initial.area}):initial;
  const token=numbered?.[1]||'';
  const edition=/^\d{1,2}$/u.test(token)&&/월간/u.test(variant.name)?Number(token)+'호':token;
- return {...variant,edition,label:[variant.area,edition].filter(Boolean).join(' · ')};
+ const component=course.componentLabel;
+ return {...variant,name:course.seriesName||variant.name,edition,
+  label:[variant.area,edition,component].filter(Boolean).join(' · ')};
 }
 
 function catalogGroups(records){
@@ -286,6 +323,7 @@ function catalogGroups(records){
    return Number(/프리뷰|preview/i.test(b.edition))-Number(/프리뷰|preview/i.test(a.edition))
     ||order.findIndex(x=>normalizeArea(x)===normalizeArea(a.area))
     -order.findIndex(x=>normalizeArea(x)===normalizeArea(b.area))
+    ||Number(b.course.componentLabel==='강좌 · 본교재')-Number(a.course.componentLabel==='강좌 · 본교재')
     ||a.edition.normalize('NFKC').localeCompare(b.edition.normalize('NFKC'),'ko',{numeric:true});
   });
   const first=offers[0];
@@ -373,7 +411,7 @@ function catalogGroup(group){
  const checked=group.offers.filter(o=>o.course.selected).length;
  return `<details class="catalog-family" data-catalog-family="${esc(group.key)}" data-subject-color="${first.subject}" ${ui.openGroups.has(group.key)?'open':''}>
   <summary><span class="catalog-family-icon">${icon('down')}</span><span class="catalog-family-body"><span class="catalog-family-title">${esc(group.name)}</span>${listingMeta(first,false,false)}</span>
-  <span class="catalog-family-count">${checked?checked+'개 선택':group.offers.length+(group.offers.some(o=>o.edition)?'개 종류':'개 영역')}</span></summary>
+  <span class="catalog-family-count">${checked?checked+'개 선택':group.offers.length+(group.offers.some(o=>o.edition||o.course.componentLabel)?'개 종류':'개 영역')}</span></summary>
   <div class="catalog-offers">${group.offers.map(o=>catalogRow(o.course,o.label)).join('')}</div>
  </details>`;
 }

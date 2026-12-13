@@ -1,0 +1,882 @@
+{
+  "id": "2026-12-13-multi-category-and-edition-audit",
+  "date": "2026-12-13",
+  "coverage": [
+    {
+      "source": "mega",
+      "scope": "5과목 복수 분류·동일 상품·교재 구성 검토",
+      "state": "partial",
+      "url": "https://www.megastudy.net/lecbookSearch/main.asp",
+      "note": "현재 등록된 카탈로그 제목과 영역을 전체 대조하고, 개별 공식 상품 상세와 연간 커리큘럼으로 확인 가능한 49개 레코드의 분류, 동일 상품 및 워크북 구성을 기록했습니다."
+    },
+    {
+      "source": "daesung",
+      "scope": "5과목 복수 분류·동일 상품·교재 구성 검토",
+      "state": "partial",
+      "url": "https://www.mimacstudy.com/main/main.ds",
+      "note": "현재 등록된 카탈로그 제목과 영역을 전체 대조하고, 개별 공식 상품 상세와 연간 커리큘럼으로 확인 가능한 17개 레코드의 분류, 동일 상품 및 워크북 구성을 기록했습니다."
+    },
+    {
+      "source": "etoos",
+      "scope": "5과목 복수 분류·동일 상품·교재 구성 검토",
+      "state": "partial",
+      "url": "https://www.etoos.com/lecture/TotalLecture.asp",
+      "note": "현재 등록된 카탈로그 제목과 영역을 전체 대조하고, 개별 공식 상품 상세와 연간 커리큘럼으로 확인 가능한 39개 레코드의 분류, 동일 상품 및 워크북 구성을 기록했습니다."
+    }
+  ],
+  "items": [],
+  "catalogReviews": [
+    {
+      "itemId": "423d5368-c6db-8107-ab0c-cf4f580a847e",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=mysig21&tt_num=32027",
+      "note": "공식 연간 안내의 방법론 기초·기본과 기출 분석 과정.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-8121-b109-db0855dd58db",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=mysig21&tt_num=32027",
+      "note": "공식 연간 안내의 방법론 기초·기본과 기출 분석 과정.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "d2895abfbe0337c41325a67c00b307fa",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=mysig21&tt_num=32027",
+      "note": "공식 연간 안내의 방법론 기초·기본과 기출 분석 과정.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-81e9-90e5-e46d14940368",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=mysig21&tt_num=32027",
+      "note": "기본 2단계에서 독해 방법론을 창작 N제로 체화하는 과정.",
+      "categories": [
+        "개념/기초",
+        "N제/주간지"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-81b3-82b1-de2a3252d5db",
+      "evidenceUrl": "https://www.megastudy.co.kr/teacher_v2/t_promotion/202612_pr/1204_kor_kmc/main.asp",
+      "note": "공식 페이지에서 정식명과 약칭을 함께 사용. 독서와 문학의 기존 선택 ID를 개별 정식 상품과 연결.",
+      "displayName": "강민철의 기출 분석"
+    },
+    {
+      "itemId": "87210380ed2e81c6157936d877305172",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61109&TEC_CD=megabori",
+      "note": "화법·작문·언어 개념과 기출 판단 순서가 개별 공식 상세에 명시.",
+      "searchNames": [
+        "강기분"
+      ],
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "d3ad5368-c6db-826a-9af7-018763dc612c",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/t_promotion/202512_pr/1230_kor_kmc/main.asp",
+      "note": "기본 독해·감상 방법과 평가원 기출 적용을 정규 구성으로 안내.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-81d0-902c-fc089c613e0b",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1019_mkor_kmc/main.asp",
+      "note": "공식 연간 안내의 기출 마무리 과정.",
+      "categories": [
+        "기출",
+        "파이널"
+      ]
+    },
+    {
+      "itemId": "139d5368-c6db-82a5-97db-81da9cf820ec",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1019_mkor_kmc/main.asp",
+      "note": "공식 연간 안내의 파이널 주간지.",
+      "categories": [
+        "N제/주간지",
+        "파이널"
+      ]
+    },
+    {
+      "itemId": "eda224c00e8fdc7dfd03702fa13661b0",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/t_promotion/2026/1019_mkor_kmc/main.asp",
+      "note": "공식 연간 안내의 EBS 연계 N제.",
+      "categories": [
+        "EBS",
+        "N제/주간지"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-8112-87bc-f915818b6b2a",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t970/2026/1119_2/590095_indexfull.ds",
+      "note": "공식 시그니처 개념 과정에서 기출 바탕으로 출제 패턴을 정리.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "3556cd1fabedbd5abe11ffd578986966",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "3f234a89913e10350ad1ccfce78a0f38",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "5cc028a8e742a99c8ee8204edd4b6950",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "936c1875038be74c7c82088e40b4db52",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "3a4b6f0d885da89adbfcd3eda0b42100",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "57923e4f4e641ce7659cf1987b9c4875",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "5883c966e39e5650e14ed8848df0a50e",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "8de25ac112f681b4b41753578a88554d",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "98b767acb134260d7ccbc8297f37bae7",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "e2a2f01e50a6fc770a5b80b521ebd2d2",
+      "evidenceUrl": "https://www10.etoos.com/Teacher/Main.asp?TEACHER_ID=200535",
+      "note": "공식 연간 표에서 평가원 기출로 세운 RULE을 단계별로 익히는 핵심 개념 과정으로 명시.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "869aa0d49d28dd10b487078ee9e0eac6",
+      "evidenceUrl": "https://www4.etoos.com/Lecture/LectureDetailN.asp?lecture_id=L71793",
+      "note": "공식 강좌 목차에서 평가원·LEET 기출과 창작 문항의 과학·기술 분석을 함께 확인.",
+      "categories": [
+        "기출",
+        "N제/주간지"
+      ]
+    },
+    {
+      "itemId": "a53cb0c285c76b4382c4447b5466242c",
+      "evidenceUrl": "https://www4.etoos.com/Lecture/LectureDetailN.asp?lecture_id=L71793",
+      "note": "공식 강좌 목차에서 평가원·LEET 기출과 창작 문항의 과학·기술 분석을 함께 확인.",
+      "categories": [
+        "기출",
+        "N제/주간지"
+      ]
+    },
+    {
+      "itemId": "05fc67ad6e6400c3f6a4c54ccfa37ce7",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61032&TEC_CD=megakse",
+      "note": "공식 안내의 교과·실전 개념 과정이며 개별 소개에 기출과 자체 문항 적용을 함께 구성.",
+      "categories": [
+        "개념/기초",
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "4d7a0c4e8c962593b018d7c3e4349887",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60921&TEC_CD=megakse",
+      "note": "공식 안내의 교과·실전 개념 과정이며 개별 소개에 기출과 자체 문항 적용을 함께 구성.",
+      "categories": [
+        "개념/기초",
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "d7c961196f753fa90416c1e77c14ee9b",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61033&TEC_CD=megakse",
+      "note": "공식 안내의 교과·실전 개념 과정이며 개별 소개에 기출과 자체 문항 적용을 함께 구성.",
+      "categories": [
+        "개념/기초",
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-8126-8031-c94a87e3ed45",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "note": "공식 시작하는 기출 과정의 100제와 백제가 같은 이름의 숫자 표기 차이.",
+      "duplicateOf": "f458c6e4abf3d63b65a86c27c8b6049a"
+    },
+    {
+      "itemId": "8cccb7a42620249ad2611f69ac27c878",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60935&TEC_CD=woojinmath",
+      "note": "개별 공식 강좌에서 실전 개념과 기출 풀이를 연결하는 정규 단계.",
+      "categories": [
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "bbbb5bbd6ea9dd1d7599a822867c3dee",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60934&TEC_CD=woojinmath",
+      "note": "개별 공식 강좌에서 실전 개념과 기출 풀이를 연결하는 정규 단계.",
+      "categories": [
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "fb4970a1efdbfd1e6eddc87b93447b0c",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60936&TEC_CD=woojinmath",
+      "note": "개별 공식 강좌에서 실전 개념과 기출 풀이를 연결하는 정규 단계.",
+      "categories": [
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "1ebd716b52601d026ebd2ef1b1d68e85",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60934&itemType=1",
+      "note": "뉴런 본교재는 기출 적용과 실전 개념으로 구성된 해당 강좌의 주교재.",
+      "categories": [
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "a46744b8584d552838a7b2049962b7bc",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60935&itemType=1",
+      "note": "뉴런 본교재는 기출 적용과 실전 개념으로 구성된 해당 강좌의 주교재.",
+      "categories": [
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "c5410dbc632c6fd670fc6f2711bab495",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60936&itemType=1",
+      "note": "뉴런 본교재는 기출 적용과 실전 개념으로 구성된 해당 강좌의 주교재.",
+      "categories": [
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-8108-808b-ea25471541c9",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/t_promotion/202612_pr/1203_math_hwj/main.asp",
+      "note": "공식 설명의 수능 실전 개념 적용과 N제 풀이 입문.",
+      "categories": [
+        "실전 개념/스킬",
+        "N제"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-8194-bc46-d5746e793e75",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60829&TEC_CD=sayyeah97",
+      "note": "커리큘럼 약칭과 공식 상품의 강좌·교재 판매가 및 구성이 일치.",
+      "duplicateOf": "917cd6e30b097cca01210ce361045df5"
+    },
+    {
+      "itemId": "917cd6e30b097cca01210ce361045df5",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60829&TEC_CD=sayyeah97",
+      "note": "공식 강좌 소개에 기출 지문으로 어휘·어법·문장·독해를 함께 학습하는 과정으로 명시.",
+      "displayName": "V 올인원 베이직",
+      "categories": [
+        "기출",
+        "단어",
+        "문법",
+        "독해"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-81a9-bb7b-d2de410f634b",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60981&TEC_CD=sayyeah97",
+      "note": "커리큘럼 약칭과 공식 상품의 강좌·교재 판매가 및 구성이 일치.",
+      "duplicateOf": "b4fbee371de2b2fb8c449d9c0f690d86"
+    },
+    {
+      "itemId": "b4fbee371de2b2fb8c449d9c0f690d86",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60981&TEC_CD=sayyeah97",
+      "note": "공식 강좌 소개에 기출 지문으로 어휘·어법·문장·독해를 함께 학습하는 과정으로 명시.",
+      "displayName": "V 올인원",
+      "categories": [
+        "기출",
+        "단어",
+        "문법",
+        "독해"
+      ]
+    },
+    {
+      "itemId": "2424b1e7bd3cb140992d082b922527bd",
+      "evidenceUrl": "https://www9.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71809",
+      "note": "공식 소개에 문법 개념부터 기출까지 연결하는 정규 구성.",
+      "categories": [
+        "기출",
+        "문법",
+        "독해"
+      ]
+    },
+    {
+      "itemId": "f0bb19f8c351e5cfa897869289d18bbc",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35481",
+      "note": "공식 목차의 문법 개념·기출 문장·기출 지문 구성.",
+      "categories": [
+        "기출",
+        "문법",
+        "독해"
+      ]
+    },
+    {
+      "itemId": "3905bd6100fd1c5edf7a5af860501057",
+      "evidenceUrl": "https://www11.etoos.com/books/bookdetail.asp?book_id=B35076",
+      "note": "공식 교재 소개에 기출 254문장으로 구문을 익힌다고 명시.",
+      "categories": [
+        "기출",
+        "독해"
+      ]
+    },
+    {
+      "itemId": "e2aa9552e9f8abf2ce79ff3f6eb4909b",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/megacast/list_view.asp?cls_cd=&dom_cd=A&tec_cd=kichery&tt_num=31983",
+      "note": "공식 커리큘럼의 기출 지문 해석 훈련.",
+      "categories": [
+        "기출",
+        "독해"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-8146-9d8b-cbd177ffbcb8",
+      "evidenceUrl": "https://www6.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71663",
+      "note": "진도별 기출 선별과 주제별 개념 복습을 공식 소개에 명시.",
+      "displayName": "진도개",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "eb7d043b8496a3c93786eec4bc79c37c",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35103",
+      "note": "진도별 기출 선별과 주제별 개념 복습을 공식 소개에 명시.",
+      "displayName": "진도개",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "bf4c106c88511e0220ef764055bf27c0",
+      "evidenceUrl": "https://www4.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71590",
+      "note": "공식 상세의 수능개념·스킬·기출 적용 구성.",
+      "categories": [
+        "개념/기초",
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-8167-a06b-ded78c9b803a",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61094&TEC_CD=gkswhdcjf",
+      "note": "연간 커리큘럼의 PRIMER와 공식 개설 상품 동일.",
+      "duplicateOf": "b174b9ba3dbae6168b90de0804cc0659"
+    },
+    {
+      "itemId": "b174b9ba3dbae6168b90de0804cc0659",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61094&TEC_CD=gkswhdcjf",
+      "note": "공식 강좌명과 기존 커리큘럼의 실전 개념·기본 기출 구성.",
+      "displayName": "PRIMER",
+      "categories": [
+        "개념/기초",
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "eb9beabd68d6005aed82f8628f366206",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61094&TEC_CD=gkswhdcjf",
+      "note": "같은 강좌의 공식 주교재인 본권과 문제편 세트.",
+      "displayName": "PRIMER",
+      "categories": [
+        "개념/기초",
+        "실전 개념/스킬",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-81b7-b945-dd1ec35ed0e3",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60707&TEC_CD=gkswhdcjf",
+      "note": "공식 BRIDGE 자료해석 입문 강좌와 연간 입문 표기 동일.",
+      "duplicateOf": "011a0a8d944adb76c86ed86324bd7cfe"
+    },
+    {
+      "itemId": "423d5368-c6db-815a-8e0c-f1c968b5f433",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "note": "무불개는 공식 무조건 되는 불꽃개념의 약칭.",
+      "duplicateOf": "eccb6b65a91d7aab8ffea641d09af1aa"
+    },
+    {
+      "itemId": "eccb6b65a91d7aab8ffea641d09af1aa",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "note": "대수·미적분Ⅰ·확률과 통계 개별 강좌 확인 후 종합 안내를 기존 계획용으로 보존.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-811d-82c2-e16970f4e307",
+      "evidenceUrl": "https://m.megastudy.net/mobile/smart/megacast/list_view.asp?tt_num=31919",
+      "note": "대수·미적분Ⅰ·확률과 통계 개별 개설 강좌와 함께 등록된 종합 안내.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-81d7-8b08-c68fdc69612c",
+      "evidenceUrl": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71546",
+      "note": "기존 연간 항목과 정식 2028 개설 강좌 동일.",
+      "duplicateOf": "c088672dfaee26cb095ba962bc4b5c92"
+    },
+    {
+      "itemId": "423d5368-c6db-8148-a623-c7a6af4f2545",
+      "evidenceUrl": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71584",
+      "note": "기존 연간 항목과 정식 2028 개설 강좌 동일.",
+      "duplicateOf": "8e5d1952fdd442cd5aab7d815b8b8adb"
+    },
+    {
+      "itemId": "423d5368-c6db-8198-ae8e-c0290879ba42",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60688&TEC_CD=jnbsci",
+      "note": "기존 연간 항목과 정식 2028 개설 강좌 동일.",
+      "duplicateOf": "0b4c15ed23fa295635531534c77a36a5"
+    },
+    {
+      "itemId": "423d5368-c6db-81c8-8455-dc048df9ce91",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60687&TEC_CD=jnbsci",
+      "note": "기존 연간 항목과 정식 2028 개설 강좌 동일.",
+      "duplicateOf": "7dbdc27a14ab37b618af040813b79327"
+    },
+    {
+      "itemId": "423d5368-c6db-81e6-9c32-cd35609ddfa8",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60627&TEC_CD=88tongsa",
+      "note": "기존 연간 항목과 정식 2028 개설 강좌 동일.",
+      "duplicateOf": "997a06f08130b33e19ef6f79dbcae702"
+    },
+    {
+      "itemId": "c088672dfaee26cb095ba962bc4b5c92",
+      "evidenceUrl": "https://www10.etoos.com/lecture/LectureDetailN.asp?AREA_CD=&CHOICE_CD=&CHOICE_LEVEL_ID=&GRADE_CD=0008&LECTURE_ID=L71546&LType=PROMOTION&PROMO_ID=034848",
+      "note": "공식 소개의 개념 구조·리터러시·기출·제작 문항 풀이 구성.",
+      "categories": [
+        "개념/기초",
+        "실전 개념/스킬",
+        "기출",
+        "N제"
+      ]
+    },
+    {
+      "itemId": "8e5d1952fdd442cd5aab7d815b8b8adb",
+      "evidenceUrl": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71584",
+      "note": "개념 체계 복습과 소단원별 기본 300문항 연습.",
+      "categories": [
+        "개념/기초",
+        "N제"
+      ]
+    },
+    {
+      "itemId": "997a06f08130b33e19ef6f79dbcae702",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60627&TEC_CD=88tongsa",
+      "note": "기출 25문제로 통합사회 기초 개념을 정리하는 과정.",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "869d5368-c6db-8205-8c6d-01be6a8aef0c",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60900&TEC_CD=kihyun6",
+      "note": "대수·미적분Ⅰ·확률과 통계 기출생각집 4점 개별 개설 확인.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "172d5368-c6db-83ce-b96b-019022e9a02c",
+      "evidenceUrl": "https://www.etoos.com/teacher/main.asp?teacher_id=200439",
+      "note": "공식 신규 상품과 연간 커리큘럼의 과정명 일치.",
+      "duplicateOf": "6429f9689db3a4453c1f5e46465e4095"
+    },
+    {
+      "itemId": "6429f9689db3a4453c1f5e46465e4095",
+      "evidenceUrl": "https://www.etoos.com/teacher/main.asp?teacher_id=200439",
+      "note": "공식 커리큘럼에서 사용하는 간결한 과정명.",
+      "displayName": "코드독해"
+    },
+    {
+      "itemId": "423d5368-c6db-8129-ba0b-f7a8a9677b73",
+      "evidenceUrl": "https://www.etoos.com/teacher/main.asp?teacher_id=200439",
+      "note": "공식 신규 상품과 연간 커리큘럼의 과정명 일치.",
+      "duplicateOf": "8ff8ca702c231f656d5a56e421a3bb89"
+    },
+    {
+      "itemId": "8ff8ca702c231f656d5a56e421a3bb89",
+      "evidenceUrl": "https://www.etoos.com/teacher/main.asp?teacher_id=200439",
+      "note": "공식 커리큘럼에서 사용하는 간결한 과정명.",
+      "displayName": "한줄독해"
+    },
+    {
+      "itemId": "423d5368-c6db-81c8-9421-f30ccdd2b26d",
+      "evidenceUrl": "https://www.etoos.com/teacher/main.asp?teacher_id=200439",
+      "note": "공식 신규 상품과 연간 커리큘럼의 과정명 일치.",
+      "duplicateOf": "e6e469eb577b34597d9844a64caa9f56"
+    },
+    {
+      "itemId": "e6e469eb577b34597d9844a64caa9f56",
+      "evidenceUrl": "https://www.etoos.com/teacher/main.asp?teacher_id=200439",
+      "note": "공식 커리큘럼에서 사용하는 간결한 과정명.",
+      "displayName": "다정한 기초"
+    },
+    {
+      "itemId": "423d5368-c6db-811c-8402-c2229055d45a",
+      "evidenceUrl": "https://www.etoos.com/teacher/main.asp?teacher_id=200439",
+      "note": "공식 신규 상품과 연간 커리큘럼의 과정명 일치.",
+      "duplicateOf": "6dea75b40664f0b41492ae4ada5adb92"
+    },
+    {
+      "itemId": "6dea75b40664f0b41492ae4ada5adb92",
+      "evidenceUrl": "https://www.etoos.com/teacher/main.asp?teacher_id=200439",
+      "note": "공식 커리큘럼에서 사용하는 간결한 과정명.",
+      "displayName": "중심을 잡다"
+    },
+    {
+      "itemId": "423d5368-c6db-81e8-b63e-e7f5db3ccf13",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "공식 신규 목록의 정식명과 연간 커리큘럼 약칭 동일.",
+      "duplicateOf": "98788c27c57322e4f14df4d28fe4ff46"
+    },
+    {
+      "itemId": "98788c27c57322e4f14df4d28fe4ff46",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "공식 교재와 강좌의 공통 상품명.",
+      "displayName": "KISSAVE"
+    },
+    {
+      "itemId": "9225ba1a6489aa0a19e74cedb0f1cb45",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "공식 교재와 강좌의 공통 상품명.",
+      "displayName": "KISSAVE"
+    },
+    {
+      "itemId": "423d5368-c6db-81cb-becc-f3d89af84d20",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60976&TEC_CD=pysyh0425",
+      "note": "준비 커리큘럼의 수능 개론 과정.",
+      "duplicateOf": "c41c5b80628dc5516052fd88d5f4c0ac"
+    },
+    {
+      "itemId": "219d5368-c6db-832b-9fb2-01a58316b94e",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=59852&TEC_CD=jjong3307",
+      "note": "강좌 번호 59852와 수강료가 일치.",
+      "duplicateOf": "3640fe78d9ebbdb21bbe331a497a5f8f"
+    },
+    {
+      "itemId": "785d5368-c6db-8350-92a6-818d8b4ceeeb",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60665&TEC_CD=goodwill96",
+      "note": "공식 부제가 붙은 동일 150제 상품이며 강좌·교재 가격 일치.",
+      "duplicateOf": "7944830c7e06d6197c393e50cc164872"
+    },
+    {
+      "itemId": "7944830c7e06d6197c393e50cc164872",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60665&TEC_CD=goodwill96",
+      "note": "공식 제목의 공통 시리즈명과 권차를 유지.",
+      "displayName": "기범적 출제N Vol.1"
+    },
+    {
+      "itemId": "423d5368-c6db-8141-9fda-d73826aa9ce5",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시.",
+      "displayName": "Pre 구문 시그널"
+    },
+    {
+      "itemId": "bb5ec6a08cd3c1655b7616f1259ea339",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시. 공식 주교재의 구문 영역.",
+      "displayName": "Pre 구문 시그널",
+      "offerArea": "구문"
+    },
+    {
+      "itemId": "423d5368-c6db-81e8-9842-ca39cab0f9ad",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시. 공식 신규 강좌와 본교재·손글씨 해설서의 공통 구성.",
+      "displayName": "구문 시그널",
+      "seriesName": "구문 시그널",
+      "componentLabel": "강좌 · 본교재"
+    },
+    {
+      "itemId": "1d6def02abfcd67dc0d6fc4444de8423",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시. 공식 주교재의 구문 영역.",
+      "displayName": "구문 시그널",
+      "offerArea": "구문"
+    },
+    {
+      "itemId": "53281630aabf1624e8d9fd596f8fbe11",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시. 공식 신규 강좌 및 문제·해설집은 수능 지문과 유형을 분석하는 기출 과정.",
+      "displayName": "이영수의 기출분석",
+      "categories": [
+        "기출",
+        "독해"
+      ]
+    },
+    {
+      "itemId": "487aa797f1c3bba1175252513c31e27c",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시. 공식 신규 강좌 및 문제·해설집은 수능 지문과 유형을 분석하는 기출 과정.",
+      "displayName": "이영수의 기출분석",
+      "categories": [
+        "기출",
+        "독해"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-815b-9674-c8d66b391bb1",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시.",
+      "displayName": "유베 가는 길"
+    },
+    {
+      "itemId": "a98ba5d9a02d60dce7e0e6b06edc5bf3",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시.",
+      "displayName": "유베 가는 길"
+    },
+    {
+      "itemId": "423d5368-c6db-8181-91f9-df4acb458e7e",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시.",
+      "displayName": "구문 20수 Air"
+    },
+    {
+      "itemId": "f1e3fa156c75dee5097f99099b1459ec",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시. 공식 주교재의 구문 영역.",
+      "displayName": "구문 20수 Air",
+      "offerArea": "구문"
+    },
+    {
+      "itemId": "3e9aab72381cede37143ac1847c086bf",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시. 공식 신규 과정과 세트의 0 gram 문법·0 voca 어휘 구성.",
+      "displayName": "0 gram & 0 voca",
+      "categories": [
+        "문법",
+        "단어"
+      ]
+    },
+    {
+      "itemId": "fdf3099cefa62c27c2cda678711de8e9",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시. 공식 신규 과정과 세트의 0 gram 문법·0 voca 어휘 구성.",
+      "displayName": "0 gram & 0 voca",
+      "categories": [
+        "문법",
+        "단어"
+      ]
+    },
+    {
+      "itemId": "3522e2309e0f82d58a66cbbe9ea4973c",
+      "evidenceUrl": "https://www6.etoos.com/lecture/promotion/2024/01/lecture/?areacd=0005&pview=tab&tabnum=1",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시.",
+      "displayName": "홍‘S SCIENCE ELEMENT"
+    },
+    {
+      "itemId": "7a4157c7d20f63285d12fe67cd898aed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35140",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시.",
+      "displayName": "홍‘S SCIENCE ELEMENT"
+    },
+    {
+      "itemId": "b7f9f96f892460f9d119d3e28e0ff57a",
+      "evidenceUrl": "https://www6.etoos.com/lecture/promotion/2024/01/lecture/?areacd=0005&pview=tab&tabnum=1",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시.",
+      "displayName": "TENET 개념완성"
+    },
+    {
+      "itemId": "52c3877826a2cc088ce24ba9786b38ed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35251",
+      "note": "판매처의 정규 강좌와 동일 구성의 공식 주교재를 공통명으로 표시.",
+      "displayName": "TENET 개념완성"
+    },
+    {
+      "itemId": "1dbc92257dfafaa4cf1e59cb0c849535",
+      "evidenceUrl": "https://www12.etoos.com/teacher/main.asp?teacher_id=200565",
+      "note": "시그니처 교재의 수능특강 기반 심화 개념 및 문제 적용 구성.",
+      "categories": [
+        "실전 개념/스킬",
+        "N제"
+      ]
+    },
+    {
+      "itemId": "9422b845d3fcdbe33816c6649c4ef201",
+      "evidenceUrl": "https://m.mimacstudy.com/main/main.ds",
+      "note": "공식 목록에 별도 교재로 등록된 구문 시그널 해설서.",
+      "seriesName": "구문 시그널",
+      "componentLabel": "손글씨 해설서"
+    },
+    {
+      "itemId": "423d5368-c6db-81dd-a606-f79c59fba36d",
+      "evidenceUrl": "https://www6.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71661",
+      "note": "이론편과 평가원 예시·기출 문항이 포함된 공식 본교재 및 개념 강좌.",
+      "displayName": "출제자의 눈, 개념완성",
+      "seriesName": "출제자의 눈, 개념완성",
+      "componentLabel": "강좌 · 본교재",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "2e63f561ca916a6d0701515f6a81cfc3",
+      "evidenceUrl": "https://www6.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71661",
+      "note": "이론편과 평가원 예시·기출 문항이 포함된 공식 본교재 및 개념 강좌.",
+      "displayName": "출제자의 눈, 개념완성",
+      "seriesName": "출제자의 눈, 개념완성",
+      "componentLabel": "강좌 · 본교재",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "423d5368-c6db-812c-a156-ec9eb61a2436",
+      "evidenceUrl": "https://www12.etoos.com/books/bookdetail.asp?book_id=B35102",
+      "note": "공식 부교재 소개의 본교재 복습과 기출 선지 OX 구성 및 복습 강좌 연계.",
+      "displayName": "출제자의 눈, 개념완성 워크북",
+      "seriesName": "출제자의 눈, 개념완성",
+      "componentLabel": "워크북",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "57ab23c7ecf8865b8432e5e28e24cd47",
+      "evidenceUrl": "https://www12.etoos.com/books/bookdetail.asp?book_id=B35102",
+      "note": "공식 부교재 소개의 본교재 복습과 기출 선지 OX 구성 및 복습 강좌 연계.",
+      "displayName": "출제자의 눈, 개념완성 워크북",
+      "seriesName": "출제자의 눈, 개념완성",
+      "componentLabel": "워크북",
+      "categories": [
+        "개념/기초",
+        "기출"
+      ]
+    },
+    {
+      "itemId": "5b8c4ece39bdbde34dd438b11d161940",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60936&itemType=1",
+      "note": "뉴런에 연계된 별도 실전 연습 교재.",
+      "componentLabel": "워크북 · SYNAPSE",
+      "categories": [
+        "실전 개념/스킬",
+        "N제"
+      ]
+    },
+    {
+      "itemId": "e910ee72ffd3738c6d1103d7d18a1618",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60935&itemType=1",
+      "note": "뉴런에 연계된 별도 실전 연습 교재.",
+      "componentLabel": "워크북 · SYNAPSE",
+      "categories": [
+        "실전 개념/스킬",
+        "N제"
+      ]
+    },
+    {
+      "itemId": "f1026260457f3dfce0770d21f36f097e",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60934&itemType=1",
+      "note": "뉴런에 연계된 별도 실전 연습 교재.",
+      "componentLabel": "워크북 · SYNAPSE",
+      "categories": [
+        "실전 개념/스킬",
+        "N제"
+      ]
+    },
+    {
+      "itemId": "4b95cb541e9fded4e6ada57771c7dbe9",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=60899&itemType=1",
+      "note": "공식 IDEA 연계 워크북.",
+      "componentLabel": "워크북"
+    },
+    {
+      "itemId": "64be4bebd3e27ff6a86d4085138da5a5",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61216&itemType=1",
+      "note": "공식 IDEA 연계 워크북.",
+      "componentLabel": "워크북"
+    },
+    {
+      "itemId": "8b115b70b157f2553ab1e41ffd647521",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61217&itemType=1",
+      "note": "공식 IDEA 연계 워크북.",
+      "componentLabel": "워크북"
+    },
+    {
+      "itemId": "db0de690cf2b0244108d4d7a03423ae7",
+      "evidenceUrl": "https://www.megastudy.net/lecmain/popup/pop_Infobook_new.asp?chr_cd=61084&itemType=1",
+      "note": "공식 CHECKMATE 연계 문항집.",
+      "componentLabel": "워크북 · 연필통"
+    }
+  ]
+}
