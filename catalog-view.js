@@ -293,13 +293,23 @@ function catalogOffers(){
   return c.status==='legacy'&&c.lecture&&!officialProduct(c)?canonicalByOffer.get(key)||key:key;
  }).flatMap(mergeAvailableOffers);
  const byId=new Map(combined.map(c=>[c.id,c]));
+ const bundledBooks=new Set();
  const merged=combined.map(c=>{
   const book=byId.get(c.mainBookId);
   if(!c.lecture||!c.componentGroup||!book||book.lecture||book.componentGroup!==c.componentGroup)return c;
-  const price=priceParts(c).filter(part=>!bookPrices(part).length&&!/^(?:주교재|부교재)(?=\s|$)/u.test(part)).join(' / ');
-  return {...c,price,courseOnly:true};
+  const coursePrice=priceParts(c).filter(part=>!bookPrices(part).length&&!/^(?:주교재|부교재)(?=\s|$)/u.test(part)).join(' / ');
+  if(!/^본교재(?:$|·)/u.test(book.componentLabel||''))return {...c,price:coursePrice,courseOnly:true};
+  bundledBooks.add(book.id);
+  const lecturePrice=coursePrice||'가격 미정';
+  const tuition=/^(?:강좌|수강료)(?=\s|$)/u.test(lecturePrice)?lecturePrice:'강좌 '+lecturePrice;
+  const bookPrice=book.price.trim()||bookPrices(c.price).join(' / ')||'가격 미정';
+  const textbook=bookPrices(bookPrice).length?bookPrice:'교재 '+bookPrice;
+  const edition=c.componentLabel?.replace(/^강좌(?: · )?/u,'');
+  return {...joinOffers([c,book]),price:tuition+' / '+textbook,sourceIds:c.sourceIds||[c.id],
+   bundledBookId:book.id,standaloneCoursePrice:coursePrice,
+   componentLabel:['강좌',book.componentLabel,edition].filter(Boolean).join(' · ')};
  });
- const hiddenSeries=new Set();
+ const hiddenSeries=new Set(bundledBooks);
  for(const group of groupBy(merged,c=>familyKey(c,variantInfo(c).name))){
   const courses=group.filter(c=>c.verifiedOn&&c.lecture);
   const verifiedAreas=new Set(courses.map(c=>normalizeArea(variantInfo(c).area)));
@@ -399,6 +409,7 @@ function hideCoveredSeriesOverviews(records){
 
 const catalogItems=hideCoveredSeriesOverviews(catalogOffers());
 const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
+const bundledCourseBooks=new Map(catalogItems.filter(c=>c.bundledBookId).map(c=>[c.id,c.bundledBookId]));
 const separateCourseBooks=catalogItems.filter(c=>c.courseOnly).map(c=>[c.id,c.mainBookId]);
 const coursesWithSeparateBooks=new Set(separateCourseBooks.map(([id])=>id));
 
@@ -456,7 +467,7 @@ function offerTitle(c){
 
 function selectionBox(c,context='catalog'){
  const label=offerTitle(c);
- return `<label class="select-check"><input type="checkbox" data-select="${esc(c.id)}" ${c.selected?'checked':''} aria-label="${esc(label)} ${context==='rail'?'선택 해제':'선택'}" data-focus-key="select-${context}-${esc(c.id)}">${icon('check')}</label>`;
+ return `<label class="select-check"><input type="checkbox" data-select="${esc(c.id)}" ${c.selected?'checked':''} ${context==='catalog'?'data-browse':''} aria-label="${esc(label)} ${context==='rail'?'선택 해제':'선택'}" data-focus-key="select-${context}-${esc(c.id)}">${icon('check')}</label>`;
 }
 function listingMeta(c,includeArea=true,includeRelease=true){
  const area=includeArea?displayAreas(c).join(' · '):'';
@@ -465,10 +476,10 @@ function listingMeta(c,includeArea=true,includeRelease=true){
  return `<span class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span>${c.teacher?'<span>'+esc(c.teacher)+'</span>':''}${area?'<span>'+esc(area)+'</span>':''}${runtime?'<span class="lecture-runtime">'+esc(runtime)+'</span>':''}${release?'<span class="release-label">'+esc(release)+'</span>':''}</span>`;
 }
 function catalogRow(c,area=''){
- const title=area||offerTitle(c);
+ const title=area||[offerTitle(c),c.bundledBookId&&c.componentLabel].filter(Boolean).join(' · ');
  return `<article class="course-row ${area?'offer-row':''} ${c.selected?'is-selected':''}" data-subject-color="${c.subject}">
   ${selectionBox(c)}
-  <button type="button" class="course-detail-trigger" data-action="detail" data-id="${esc(c.id)}" data-focus-key="detail-${esc(c.id)}" aria-label="${esc(offerTitle(c))} 상세 정보">
+  <button type="button" class="course-detail-trigger" data-action="detail" data-browse data-id="${esc(c.id)}" data-focus-key="detail-${esc(c.id)}" aria-label="${esc(offerTitle(c))} 상세 정보">
    <span class="course-main"><span class="course-title">${esc(title)}</span>
     ${area?[lectureRuntime(c),releaseText(c)].filter(Boolean).map(value=>'<span class="offer-extra">'+esc(value)+'</span>').join(''):listingMeta(c)}</span>
    <span class="course-price">${catalogPrice(c)}</span>

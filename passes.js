@@ -115,9 +115,16 @@ function costSummary(items){
  const books={min:0,max:0,known:0,unknown:0};
  const subjectAmounts=Object.fromEntries(SUBJECTS.map(subject=>[subject.id,0]));
  let unpriced=0;
+ const countedBooks=new Set();
+ const standaloneBooks=new Set(items.filter(item=>!isCourse(item)).map(item=>item.id));
  for(const item of items){
   const costs=itemCosts(item);
-  if(costs.tuition?.unknown||costs.books.unknown)unpriced++;
+  const bookId=item.bundledBookId;
+  if(bookId&&!item.courseOnly){
+   if(standaloneBooks.has(bookId)||countedBooks.has(bookId))costs.books=null;
+   countedBooks.add(bookId);
+  }
+  if(costs.tuition?.unknown||costs.books?.unknown)unpriced++;
   for(const [total,part] of [[tuition,costs.tuition],[books,costs.books]]){
    if(!part)continue;
    if(part.min!==undefined){
