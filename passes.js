@@ -101,7 +101,7 @@ function costChart(subjectAmounts,passTotal,sum,totalText){
   const percent=sum.min?formatter.format(amount/sum.min):'–';
   return `<li><span class="cost-chart-dot" style="--slice:${color}"></span><span>${name}</span><span>${percent}</span></li>`;
  }).join('');
- const notes=[sum.max>sum.min?'확인된 최저가 기준':'',sum.unknown?'미정 가격 제외':''].filter(Boolean);
+ const notes=[sum.max>sum.min?'확인된 최저가 기준':'',sum.unknown?'가격 미정 항목 제외':''].filter(Boolean);
  return `<figure class="rail-cost-section cost-chart">
   <figcaption>과목별 비용 비율</figcaption>
   <div class="cost-donut" aria-hidden="true" style="--slices:${background}"><span>총 비용<strong>${totalText}</strong></span></div>
@@ -146,7 +146,7 @@ function costSummary(items){
  const sum={min:tuition.min+books.min+passTotal.min,max:tuition.max+books.max+passTotal.max,
   known:tuition.known+books.known+passTotal.known,unknown:unpriced+passTotal.unknown};
  const won=n=>n.toLocaleString('ko-KR')+'원';
- const price=p=>!p.known&&p.unknown?'미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
+ const price=p=>!p.known&&p.unknown?'가격 미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
  const rows=selectedPasses.map(pass=>{
   const cost=state.passCosts[pass.id];
   return `<div><span class="pass-cost-label">${passLabel(pass)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,'cost')}</span></div>`;
@@ -158,32 +158,40 @@ function costSummary(items){
   ${costChart(subjectAmounts,passTotal,sum,price(sum))}`;
 }
 
+// Format UI text only; leave input values and cost calculations untouched.
+function formatPriceText(value){
+ return value.trim().replace(/[₩￦]\s*(\d[\d,]*)|(\d[\d,]*)\s*원/gu,(_,prefix,suffix)=>{
+  const amount=wholeWon(prefix||suffix);
+  return amount===null?(prefix||suffix)+'원':amount.toLocaleString('ko-KR')+'원';
+ }).replace(/(?:개별\s*)?(?:가격\s*)?미정/gu,'가격 미정')||'가격 미정';
+}
+
 function purchasePrice(course){
  const pass=activePass(course);
  if(!pass)return null;
- const books=[...new Set(bookPrices(course.price))];
+ const books=[...new Set(bookPrices(course.price).map(formatPriceText))];
  const bookSummary=books.length===1?books[0]:books.length>1?'교재 가격 상세':'';
  return {pass,books,bookSummary};
 }
 
 function priceParts(course){
  const price=course.price.trim()||'가격 미정';
- return price.split(/\s+\/\s+|\s+·\s+(?=(?:강좌|수강료|주교재|부교재|교재|전자책|e[ -]?book|워크북)(?=\s|[:₩￦]|$))/iu);
+ return price.split(/\s+\/\s+|\s+·\s+(?=(?:강좌|수강료|주교재|부교재|교재|전자책|e[ -]?book|워크북)(?=\s|[:₩￦]|$))/iu).map(formatPriceText);
 }
 
 function catalogPrice(course){
  const book=activeBookPass(course);
- if(book)return '<span class="pass-zero">교재 ₩0</span>';
+ if(book)return '<span class="pass-zero">교재 0원</span>';
  const pricing=purchasePrice(course);
  if(!pricing)return priceParts(course).map(part=>`<span>${esc(part)}</span>`).join('');
- return `<span class="pass-zero">강좌 ₩0</span>${pricing.bookSummary?`<span class="pass-book">${esc(pricing.bookSummary)}</span>`:''}`;
+ return `<span class="pass-zero">강좌 0원</span>${pricing.bookSummary?`<span class="pass-book">${esc(pricing.bookSummary)}</span>`:''}`;
 }
 
 function fullPrices(course){
  const book=activeBookPass(course);
- if(book)return `<p class="price-with-pass"><span class="pass-zero">교재 ₩0</span></p>`;
+ if(book)return `<p class="price-with-pass"><span class="pass-zero">교재 0원</span></p>`;
  const pricing=purchasePrice(course);
- if(pricing)return `<p class="price-with-pass"><span class="pass-zero">강좌 ₩0</span></p>
+ if(pricing)return `<p class="price-with-pass"><span class="pass-zero">강좌 0원</span></p>
   ${pricing.books.map(book=>`<p>${esc(book)}</p>`).join('')}`;
  return priceParts(course).map(part=>`<p>${esc(part)}</p>`).join('');
 }
@@ -242,7 +250,7 @@ async function openPassPrice(id){
   ${quote?`<p class="pass-price-status">공식 가격 확인일 ${esc(quote.checkedOn)}</p>`:''}
   <div class="pass-price-fields">
    ${quote?.options?.length?`<label class="form-field">공식 가격 참고<select data-pass-quote><option value="">가격 선택</option>${quote.options.map(option=>`<option value="${option.amount}">${esc(option.label)} · ${option.amount.toLocaleString('ko-KR')}원</option>`).join('')}</select></label>`:''}
-   <label class="form-field">선택 시점 가격 원<input type="number" name="amount" min="0" max="100000000" step="1" inputmode="numeric" placeholder="가격 미정" value="${recorded?.amount??suggested}"></label>
+   <label class="form-field">선택 시점 가격 (원)<input type="number" name="amount" min="0" max="100000000" step="1" inputmode="numeric" placeholder="가격 미정" value="${recorded?.amount??suggested}"></label>
   </div>
  </div><footer class="dialog-foot"><button class="btn" type="button" data-action="close-dialog" data-dialog="pass-price-dialog">취소</button><button class="btn primary" type="submit">${state.passes.includes(id)?'가격 저장':'패스 적용'}</button></footer></form>`;
  dialog.querySelector('input[name="amount"]').focus({preventScroll:true});

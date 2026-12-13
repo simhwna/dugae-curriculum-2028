@@ -246,7 +246,7 @@ function showAccountDialog(){
   panel.innerHTML=`<div class="account-guest"><div class="account-guest-header"><h2 id="account-dialog-title">계획을 계정에 저장</h2>${close}</div>
    <p>Google 계정으로 로그인하면 다른 기기에서 계획을 이어서 쓸 수 있습니다. 비로그인 계획은 다시 접속하면 초기화됩니다.</p>${status}
    <button class="btn primary account-google" data-action="google-sign-in">Google로 로그인</button>
-   <a class="privacy-link" href="./privacy.html">개인정보 안내</a></div>`;
+   <a class="privacy-link" href="./privacy.html" target="_blank" rel="noopener noreferrer" aria-label="개인정보 안내 (새 탭)">개인정보 안내</a></div>`;
  }
  if(!accountPanelOpen()){
   const anchor=document.getElementById('account-button');
