@@ -22,6 +22,8 @@ SOURCES = {
     "daesung": ("대성마이맥", "https://www.mimacstudy.com/main/main.ds", ("mimacstudy.com",)),
     "etoos": ("이투스", "https://www.etoos.com/lecture/TotalLecture.asp", ("etoos.com",)),
     "ebs": ("EBS", "https://book.ebs.co.kr/roadmap/high", ("ebs.co.kr", "ebsi.co.kr")),
+    "xistory": ("시중 교재", "https://www.book-sk.co.kr/book/index.asp?schSection=1&schSeries=221", ("book-sk.co.kr", "yes24.com", "kobic.net", "kyobobook.co.kr")),
+    "mothertong": ("시중 교재", "https://www.toptutor.co.kr/book/book_list.jsp?tcid=1", ("toptutor.co.kr", "yes24.com", "kobic.net", "kyobobook.co.kr")),
     "books": ("시대인재북스", "https://www.sdijbooks.com/books/main", ("sdijbooks.com",)),
     "sdijc": ("시대인재C", "https://contents.sdij.com/", ("contents.sdij.com", "sdijc.com")),
     "sdijlive": ("시대인재 라이브", "https://www.sdijon.com/course/curriculum", ("sdijon.com", "sdij.com")),
@@ -192,6 +194,11 @@ def apply_row(conn, row, batch_id, reviewed):
     payload.update(name=title, subject=subject, teacher=teacher, store=SOURCES[source][0], lecture=kind=="course")
     if "category" in row or "category" not in payload:
         payload["category"] = category_label(text(row.get("category","미분류"), 120, "category"))
+    if "categoryOverride" in row:
+        label = category_label(row["categoryOverride"])
+        if label not in CATEGORIES.get(subject, []):
+            raise ValueError("Invalid editorial category")
+        payload["categoryOverride"] = label
     if "categories" in row:
         if not isinstance(row["categories"], list):
             raise ValueError("Invalid catalog category")
@@ -213,6 +220,8 @@ def apply_row(conn, row, batch_id, reviewed):
         if not isinstance(areas, list) or any(area not in FILTER_AREAS.get(subject, []) for area in areas):
             raise ValueError("Invalid display area")
         payload["filterAreas"] = list(dict.fromkeys(areas))
+    if "offerArea" in row:
+        payload["offerArea"] = text(row["offerArea"], 120, "offer area")
     # Absence leaves the last cited amount intact; an explicit unknown value can replace it.
     if "price" in row:
         payload["price"] = text(row["price"], 2000, "price", required=False)
@@ -267,6 +276,11 @@ def apply_row(conn, row, batch_id, reviewed):
         conn.execute("INSERT INTO history VALUES(?,?,?,?,?)", (
             batch_id, payload["id"], action, compact(before) if before else None, compact(dict(after))
         ))
+    if "lectureDetail" in row:
+        detail = row["lectureDetail"]
+        if not isinstance(detail, dict):
+            raise ValueError("Invalid course details")
+        apply_lecture_detail(conn, {**detail, "itemId": payload["id"], "evidenceUrl": evidence}, batch_id, reviewed)
     return source, payload["id"]
 
 

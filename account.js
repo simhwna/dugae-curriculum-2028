@@ -5,7 +5,7 @@ const FIREBASE_CONFIG={
  appId:'1:942504497403:web:7b11e83d101573c99aa05e'
 };
 const ACCOUNT_FLAG='dugae.account.connected';
-let firebaseConnection,accountSession,guestState,accountTimer;
+let firebaseConnection,accountSession,accountTimer;
 let accountStatus='',accountBusy=false,authGeneration=0;
 
 function getCloud(){
@@ -70,7 +70,6 @@ async function connectPlan(cloud,user){
   remote={revision:cached.revision,state:null};
  }
  if(generation!==authGeneration||cloud.session.currentUser?.uid!==user.uid)return;
- if(!accountSession)guestState=state;
  accountSession?.unsubscribe?.();
  const local=cached&&(cached.dirty||offline)?cached.state:null;
  const session={
@@ -80,7 +79,7 @@ async function connectPlan(cloud,user){
   offline,retryDelay:1200
  };
  accountSession=session;
- state=local||remote.state||validateState(guestState);
+ state=local||remote.state||validateState(state);
  writeAccountCache(session);
  detailId=null;
  if(document.getElementById('detail-dialog').open)closeDialog('detail-dialog');
@@ -245,7 +244,7 @@ function showAccountDialog(){
    <button data-action="google-sign-out">${icon('logout')}로그아웃</button></div>`;
  }else{
   panel.innerHTML=`<div class="account-guest"><div class="account-guest-header"><h2 id="account-dialog-title">계획을 계정에 저장</h2>${close}</div>
-   <p>같은 계정으로 다른 기기에서 계획을 이어서 쓰세요.</p>${status}
+   <p>Google 계정으로 로그인하면 다른 기기에서 계획을 이어서 쓸 수 있습니다. 비로그인 계획은 다시 접속하면 초기화됩니다.</p>${status}
    <button class="btn primary account-google" data-action="google-sign-in">Google로 로그인</button>
    <a class="privacy-link" href="./privacy.html">개인정보 안내</a></div>`;
  }
@@ -314,7 +313,7 @@ async function signOutPlan(){
   clearTimeout(accountTimer);
   ++authGeneration;
   accountSession=null;
-  state=guestState||blankState();
+  state=blankState();
   accountStatus='';
   try{localStorage.removeItem(ACCOUNT_FLAG);}catch{}
   hideAccountPanel();

@@ -51,10 +51,26 @@ const OFFER_AREAS={
  sc:['통합과학Ⅰ','통합과학Ⅱ','통합과학1','통합과학2']
 };
 
+const AREA_TITLE_TAG=/^(?:국어|수학|영어|통합사회[12ⅠⅡ]?|통합과학[12ⅠⅡ]?|독서와작문|독서|비문학|문학|화법과언어|화법과작문|언어와매체|화작|언매|화법|작문|언어|문법|대수|미적분[1ⅠI]?|확률과통계|확통|공통수학[12ⅠⅡ]?|중학수학|듣기|독해|어휘|단어|윤리|지리|경제|법과사회|법|사회|물리|화학|생명과학|지구과학)$/iu;
 function cleanTitle(value){
- return value.replace(/(?<!\d)20(?:27|28)(?!\d)\s*(?:학년도)?\s*(?:수능\s*대비|대비)?/gi,'')
-  .replace(/\[\s*\]|\(\s*\)/g,'').replace(/^\s*(?:\[\s*NEW\s*\]|NEW\b)[\s:·-]*/i,'')
-  .replace(/\s+/g,' ').trim().replace(/^[-_:· ]+|[-_:· ]+$/g,'')||value;
+ let title=value.replace(/(?<!\d)20(?:27|28)(?!\d)\s*(?:학년도)?\s*(?:수능\s*대비|대비)?/gi,'')
+  .replace(/\[\s*\]|\(\s*\)/g,'').replace(/\s+/g,' ').trim();
+ const leadingTag=/^(?:\[([^\]]+)\]|［([^］]+)］|\(([^)]+)\)|<([^>]+)>)/u;
+ const edge=/^[\s,;:·_–—-]+|[\s,;:·_–—-]+$/gu;
+ while(title){
+  title=title.replace(edge,'');
+  const tag=title.match(leadingTag);
+  if(tag){
+   const parts=tag.slice(1).find(Boolean).split(/[+&·/,|]/u).map(part=>part.replace(/\s+/g,''));
+   if(parts.every(part=>/^(?:NEW|(?:28)?수능대비)$/iu.test(part)||AREA_TITLE_TAG.test(part))){
+    title=title.slice(tag[0].length);
+    continue;
+   }
+  }
+  if(/^NEW\b/i.test(title)){title=title.slice(3);continue;}
+  break;
+ }
+ return title||value;
 }
 function displayTeacher(value){
  return /^강은양(?:\s*[（(]?\s*KEY\s*국어\s*연구소\s*[）)]?)?$/i.test(value.trim())?'강은양':value;
@@ -72,7 +88,8 @@ function catalogCategories(c){
 }
 function displayAreas(c){
  const options=FILTER_AREAS[c.subject];
- const explicit=(c.filterAreas?.length?c.filterAreas:c.id.startsWith('custom-')?c.areas:[]).filter(area=>options.includes(area));
+ if(c.editedAreas||c.id.startsWith('custom-'))return c.areas.filter(area=>options.includes(area));
+ const explicit=(c.filterAreas||[]).filter(area=>options.includes(area));
  if(explicit.length)return explicit;
  return c.subject==='ma'?options.filter(area=>!['공통수학','중학수학'].includes(area)):options;
 }
@@ -107,7 +124,7 @@ function normalizeArea(s){
   .replace(/(통합사회|통합과학)ii$/,'$12').replace(/(미적분|통합사회|통합과학)[il]$/,'$11');
 }
 function variantInfo(c,inferArea=true){
- const areas=OFFER_AREAS[c.subject]||[];
+ const areas=unique([...(OFFER_AREAS[c.subject]||[]),c.offerArea]);
  const matchArea=s=>areas.find(a=>normalizeArea(a)===normalizeArea(s));
  const packageNote=c.name.match(/\s*(\[(?:본교재|교재)\s*\+\s*해설지\])$/u);
  let name=packageNote?c.name.slice(0,packageNote.index):c.name;
@@ -157,7 +174,7 @@ function compactTitle(value){
 function familyKey(c, name){
  const prefix=c.teacher+'의 ';
  const title=c.teacher&&name.startsWith(prefix)?name.slice(prefix.length):name;
- return JSON.stringify([c.subject,c.store,c.teacher,c.academicYear||2028,compactTitle(cleanTitle(title).replace(/\s+수능\s*개념(?=\s)/gu,''))]);
+ return JSON.stringify([c.subject,c.store,c.teacher,c.academicYear||2028,compactTitle(cleanTitle(title).replace(/\s+수능\s*개념(?=\s)/gu,'').replace(/\s+편$/u,''))]);
 }
 
 function officialProduct(c){
@@ -228,7 +245,7 @@ function catalogOffers(){
  const records=[...SEED,...splitOffers].filter(c=>!unavailable(c)&&!splitItemIds.has(c.id));
  const byProduct=groupBy(records,c=>{
   const id=officialProduct(c);
-  return id&&c.store==='메가스터디'?JSON.stringify([c.store,c.subject,c.teacher,c.academicYear||2028,id]):c.id;
+  return id?JSON.stringify([c.store,c.subject,c.teacher,c.academicYear||2028,id]):c.id;
  }).flatMap(mergeAvailableOffers);
  const merged=groupBy(byProduct,offerKey).flatMap(mergeAvailableOffers);
  const hiddenSeries=new Set();

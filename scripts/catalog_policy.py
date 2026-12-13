@@ -57,6 +57,9 @@ def category_label(label):
 
 def category_for(item):
     subject = item.get("subject")
+    reviewed_category = item.get("categoryOverride")
+    if reviewed_category in CATEGORIES.get(subject, []):
+        return reviewed_category
     name = item.get("name", "")
     original = category_label(item.get("category", ""))
     info = f"{name} {original}"
@@ -118,11 +121,28 @@ def clean_catalog_price(price):
     return re.sub(r"^\s*[·/]\s*", "", filtered).strip() or "개별 가격 미정"
 
 
+AREA_TITLE_TAG = re.compile(r"(?:국어|수학|영어|통합사회[12ⅠⅡ]?|통합과학[12ⅠⅡ]?|독서와작문|독서|비문학|문학|화법과언어|화법과작문|언어와매체|화작|언매|화법|작문|언어|문법|대수|미적분[1ⅠI]?|확률과통계|확통|공통수학[12ⅠⅡ]?|중학수학|듣기|독해|어휘|단어|윤리|지리|경제|법과사회|법|사회|물리|화학|생명과학|지구과학)", re.I)
+LEADING_TITLE_TAG = re.compile(r"^(?:\[([^\]]+)\]|［([^］]+)］|\(([^)]+)\)|<([^>]+)>)")
+TITLE_EDGE = " ,;:·_–—-"
+
+
 def normalized_title(title):
-    cleaned = EXAM_YEAR.sub("", title)
-    cleaned = re.sub(r"\[\s*\]|\(\s*\)", "", cleaned)
-    cleaned = re.sub(r"^\s*(?:\[\s*NEW\s*\]|NEW\b)[\s:·-]*", "", cleaned, flags=re.I)
-    return re.sub(r"\s+", " ", cleaned).strip(" -_:·") or title
+    cleaned = re.sub(r"\[\s*\]|\(\s*\)", "", EXAM_YEAR.sub("", title))
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(TITLE_EDGE)
+    while cleaned:
+        match = LEADING_TITLE_TAG.match(cleaned)
+        if match:
+            tag = next(value for value in match.groups() if value is not None)
+            parts = [re.sub(r"\s+", "", part) for part in re.split(r"[+&·/,|]", tag)]
+            if all(part.upper() in {"NEW", "수능대비", "28수능대비"} or AREA_TITLE_TAG.fullmatch(part) for part in parts):
+                cleaned = cleaned[match.end():].strip(TITLE_EDGE)
+                continue
+        match = re.match(r"NEW\b", cleaned, re.I)
+        if not match:
+            break
+        cleaned = cleaned[match.end():].strip(TITLE_EDGE)
+    return cleaned or title
+
 
 
 def short_title(title, subject):
@@ -138,7 +158,7 @@ def short_title(title, subject):
         cleaned = re.sub(r"(?:" + prefix + r")\s*(?:[12ⅠⅡ]|I{1,2}|l{1,2})(?:\s*[·&/]\s*(?:[12ⅠⅡ]|I{1,2}|l{1,2}))?(?!\d)", "", cleaned)
     cleaned = re.sub(pattern, "", cleaned)
     cleaned = re.sub(r"\[\s*\]|\(\s*\)|<\s*>", "", cleaned)
-    cleaned = re.sub(r"\s+", " ", cleaned).strip(" -_:·")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(TITLE_EDGE)
     return cleaned or title
 
 
@@ -185,6 +205,8 @@ def exclusion(item, academic_year):
     title = normalize("NFKC", item.get("name", ""))
     if re.fullmatch(r"시중\s*서점", item.get("store", "")):
         return "일반 서점"
+    if item.get("store") == "시중 교재" and (academic_year != 2028 or item.get("lecture")):
+        return "2028 수능 대비 시중 기출 교재 범위에 해당하지 않음"
     if academic_year and academic_year < 2028:
         return "이전 학년도"
     if MOCK.search(title):
