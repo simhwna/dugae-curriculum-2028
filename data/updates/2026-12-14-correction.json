@@ -1,0 +1,91 @@
+{
+  "id": "2026-12-14-correction",
+  "date": "2026-12-14",
+  "coverage": [
+    {
+      "source": "etoos",
+      "scope": "2028 이투스 킬픽 대수 삼각함수·원픽 대수 구성 표기와 강의 시간 정정",
+      "state": "partial",
+      "url": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71811",
+      "note": "공식 상품 상세의 '65분씩 총 10강' 표기를 다시 읽어 전체 본강 시간을 39,000초로 바로잡고, 강좌와 함께 파는 책을 본교재·부교재로 구분했습니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "etoos",
+      "sourceKey": "김성호:[개념] New 2028 킬픽(대수)-삼각함수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "[개념] New 2028 킬픽(대수)-삼각함수",
+      "teacher": "김성호",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71811",
+      "componentGroup": "etoos-kilpick-algebra-trig",
+      "componentLabel": "강좌",
+      "mainBookId": "4d25318feab001b07cc03b5cc7cfe54b",
+      "lectureDetail": {
+        "summary": "대수 삼각함수 단원의 개념과 필수예제를 10강으로 정리하는 개념완성 강좌입니다.",
+        "lessonCount": 10,
+        "durationSeconds": 39000,
+        "runtimeKind": "estimate",
+        "correctionConfirmed": true
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35383",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "킬픽 [대수] - 삼각함수",
+      "teacher": "김성호",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35383",
+      "componentGroup": "etoos-kilpick-algebra-trig",
+      "componentLabel": "본교재"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35390",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "리픽 [대수]-삼각함수",
+      "teacher": "김성호",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35390",
+      "componentGroup": "etoos-kilpick-algebra-trig",
+      "componentLabel": "부교재"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71758",
+      "existingId": "eb7cd3e330d319bce7dc7e2567fecdc8",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "NEW 2028 원픽 대수",
+      "teacher": "최하나",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71758",
+      "componentGroup": "etoos-one-pick-algebra",
+      "componentLabel": "강좌",
+      "mainBookId": "1ef3ca77b64590ace5596548dabf271b"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35117",
+      "existingId": "1ef3ca77b64590ace5596548dabf271b",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "New 2028 원픽 [대수]",
+      "teacher": "최하나",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35117",
+      "componentGroup": "etoos-one-pick-algebra",
+      "componentLabel": "본교재"
+    }
+  ]
+}
