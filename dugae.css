@@ -440,3 +440,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .subject-tabs .subject-tab { grid-column:auto; }
  .category-tabs,.category-tabs:has(> .category-tab:nth-child(4):last-child) { grid-template-columns:repeat(var(--category-count),minmax(0,1fr)); }
 }
+
+.catalog-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.catalog-footer .source-note { margin:0; }
+.catalog-footer .btn { min-height:36px; font-size:13px; }

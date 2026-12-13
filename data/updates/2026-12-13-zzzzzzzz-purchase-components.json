@@ -1,0 +1,435 @@
+{
+  "id": "2026-12-13-separate-retail-components",
+  "date": "2026-12-13",
+  "coverage": [
+    {
+      "source": "mega",
+      "scope": "개별 구매 교재·워크북과 강좌",
+      "state": "partial",
+      "url": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60934&TEC_CD=woojinmath",
+      "note": "뉴런·시냅스, IDEA, 무불개와 CHECKMATE의 실제 개별 교재 구성을 확인했습니다."
+    },
+    {
+      "source": "daesung",
+      "scope": "개별 구매 교재 및 영역별 시리즈 대표 항목",
+      "state": "partial",
+      "url": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "note": "N티켓, 미친기분, 미친개념과 하지웅 구문 시그널, 오픈런의 공개 구성을 확인했습니다."
+    },
+    {
+      "source": "etoos",
+      "scope": "강좌와 주교재·부교재의 개별 판매",
+      "state": "partial",
+      "url": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71661",
+      "note": "이지영 출제자의 눈 개념완성과 복습 과정의 본교재·워크북을 확인했습니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "mega",
+      "sourceKey": "book:30557",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "김기현의 IDEA 본교재 - 대수",
+      "teacher": "김기현",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61216&TEC_CD=kihyun6",
+      "areas": [
+        "대수"
+      ],
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "price": "교재 26,000원",
+      "seriesName": "김기현의 IDEA",
+      "componentGroup": "mega-idea-0",
+      "componentLabel": "본교재",
+      "evidenceNote": "공식 강좌 상세에서 별도 선택하는 주교재의 상품 번호와 개별 교재비 확인."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30558",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "김기현의 IDEA 본교재 - 미적분Ⅰ",
+      "teacher": "김기현",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61217&TEC_CD=kihyun6",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "price": "교재 27,000원",
+      "seriesName": "김기현의 IDEA",
+      "componentGroup": "mega-idea-1",
+      "componentLabel": "본교재",
+      "evidenceNote": "공식 강좌 상세에서 별도 선택하는 주교재의 상품 번호와 개별 교재비 확인."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30509",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "무불개 확률과 통계 step1 강의편",
+      "teacher": "김성은",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60921&TEC_CD=megakse",
+      "areas": [
+        "확률과 통계"
+      ],
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초",
+        "실전 개념/스킬",
+        "기출"
+      ],
+      "price": "교재 26,000원",
+      "seriesName": "All in one 수능개념 무.불.개",
+      "componentGroup": "mega-mubulgae-probability",
+      "componentLabel": "본교재",
+      "evidenceNote": "공식 강좌 상세에서 별도 선택하는 주교재의 상품 번호와 개별 교재비 확인."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30559",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 IDEA 확률과 통계",
+      "teacher": "김기현",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60899&TEC_CD=kihyun6",
+      "price": "교재 26,000원",
+      "evidenceNote": "공식 강좌 상세에서 IDEA 확률과 통계 본교재 개별 판매가 26,000원 확인."
+    }
+  ],
+  "catalogReviews": [
+    {
+      "itemId": "bbbb5bbd6ea9dd1d7599a822867c3dee",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60934&TEC_CD=woojinmath",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "현우진의 뉴런",
+      "componentLabel": "강좌",
+      "componentGroup": "mega-neuron-0",
+      "mainBookId": "1ebd716b52601d026ebd2ef1b1d68e85"
+    },
+    {
+      "itemId": "1ebd716b52601d026ebd2ef1b1d68e85",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60934&TEC_CD=woojinmath",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "현우진의 뉴런",
+      "componentLabel": "본교재",
+      "componentGroup": "mega-neuron-0"
+    },
+    {
+      "itemId": "f1026260457f3dfce0770d21f36f097e",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60934&TEC_CD=woojinmath",
+      "note": "공식 상세의 뉴런 본교재와 별도 선택 교재인 SYNAPSE.",
+      "seriesName": "현우진의 뉴런",
+      "componentLabel": "워크북 · SYNAPSE",
+      "componentGroup": "mega-neuron-0",
+      "searchNames": [
+        "SYNAPSE",
+        "시냅스"
+      ]
+    },
+    {
+      "itemId": "8cccb7a42620249ad2611f69ac27c878",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60935&TEC_CD=woojinmath",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "현우진의 뉴런",
+      "componentLabel": "강좌",
+      "componentGroup": "mega-neuron-1",
+      "mainBookId": "a46744b8584d552838a7b2049962b7bc"
+    },
+    {
+      "itemId": "a46744b8584d552838a7b2049962b7bc",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60935&TEC_CD=woojinmath",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "현우진의 뉴런",
+      "componentLabel": "본교재",
+      "componentGroup": "mega-neuron-1"
+    },
+    {
+      "itemId": "e910ee72ffd3738c6d1103d7d18a1618",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60935&TEC_CD=woojinmath",
+      "note": "공식 상세의 뉴런 본교재와 별도 선택 교재인 SYNAPSE.",
+      "seriesName": "현우진의 뉴런",
+      "componentLabel": "워크북 · SYNAPSE",
+      "componentGroup": "mega-neuron-1",
+      "searchNames": [
+        "SYNAPSE",
+        "시냅스"
+      ]
+    },
+    {
+      "itemId": "fb4970a1efdbfd1e6eddc87b93447b0c",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60936&TEC_CD=woojinmath",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "현우진의 뉴런",
+      "componentLabel": "강좌",
+      "componentGroup": "mega-neuron-2",
+      "mainBookId": "c5410dbc632c6fd670fc6f2711bab495"
+    },
+    {
+      "itemId": "c5410dbc632c6fd670fc6f2711bab495",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60936&TEC_CD=woojinmath",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "현우진의 뉴런",
+      "componentLabel": "본교재",
+      "componentGroup": "mega-neuron-2"
+    },
+    {
+      "itemId": "5b8c4ece39bdbde34dd438b11d161940",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60936&TEC_CD=woojinmath",
+      "note": "공식 상세의 뉴런 본교재와 별도 선택 교재인 SYNAPSE.",
+      "seriesName": "현우진의 뉴런",
+      "componentLabel": "워크북 · SYNAPSE",
+      "componentGroup": "mega-neuron-2",
+      "searchNames": [
+        "SYNAPSE",
+        "시냅스"
+      ]
+    },
+    {
+      "itemId": "66845934c25da0bbbc6984585dfd3772",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61216&TEC_CD=kihyun6",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김기현의 IDEA",
+      "componentLabel": "강좌 · 스튜디오",
+      "componentGroup": "mega-idea-0",
+      "mainBookId": "d08416c8ecaa022f5aea5414947ac319"
+    },
+    {
+      "itemId": "8395089a22208f8ad7179c2f2236a125",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61216&TEC_CD=kihyun6",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김기현의 IDEA",
+      "componentLabel": "강좌 · 현장",
+      "componentGroup": "mega-idea-0",
+      "mainBookId": "d08416c8ecaa022f5aea5414947ac319"
+    },
+    {
+      "itemId": "64be4bebd3e27ff6a86d4085138da5a5",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61216&TEC_CD=kihyun6",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김기현의 IDEA",
+      "componentLabel": "워크북",
+      "componentGroup": "mega-idea-0"
+    },
+    {
+      "itemId": "26ce5102e97b62b2c05718cebf444b39",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61217&TEC_CD=kihyun6",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김기현의 IDEA",
+      "componentLabel": "강좌 · 스튜디오",
+      "componentGroup": "mega-idea-1",
+      "mainBookId": "ff222fadebbeda226f947a7f533c6bf2"
+    },
+    {
+      "itemId": "fd8eb57f9257cc6db66b8b65b1a09687",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61217&TEC_CD=kihyun6",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김기현의 IDEA",
+      "componentLabel": "강좌 · 현장",
+      "componentGroup": "mega-idea-1",
+      "mainBookId": "ff222fadebbeda226f947a7f533c6bf2"
+    },
+    {
+      "itemId": "8b115b70b157f2553ab1e41ffd647521",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61217&TEC_CD=kihyun6",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김기현의 IDEA",
+      "componentLabel": "워크북",
+      "componentGroup": "mega-idea-1"
+    },
+    {
+      "itemId": "28c8f925ca40682b049cb9ef83b2dd7e",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60899&TEC_CD=kihyun6",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김기현의 IDEA",
+      "componentLabel": "강좌",
+      "componentGroup": "mega-idea-2",
+      "mainBookId": "ba8c6e1cf090249a41f9313a2c8311e2"
+    },
+    {
+      "itemId": "4b95cb541e9fded4e6ada57771c7dbe9",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60899&TEC_CD=kihyun6",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김기현의 IDEA",
+      "componentLabel": "워크북",
+      "componentGroup": "mega-idea-2"
+    },
+    {
+      "itemId": "ba8c6e1cf090249a41f9313a2c8311e2",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60899&TEC_CD=kihyun6",
+      "note": "공식 상세의 IDEA 확률과 통계 본교재.",
+      "seriesName": "김기현의 IDEA",
+      "componentGroup": "mega-idea-2",
+      "componentLabel": "본교재"
+    },
+    {
+      "itemId": "4d7a0c4e8c962593b018d7c3e4349887",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60921&TEC_CD=megakse",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "All in one 수능개념 무.불.개",
+      "componentLabel": "강좌",
+      "componentGroup": "mega-mubulgae-probability",
+      "mainBookId": "4670c8affe188d37dfc30dc4708473b3"
+    },
+    {
+      "itemId": "b3b09ef6befe6402fd254967c1b59933",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60921&TEC_CD=megakse",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "All in one 수능개념 무.불.개",
+      "componentLabel": "워크북 · 계산력",
+      "componentGroup": "mega-mubulgae-probability"
+    },
+    {
+      "itemId": "167522937b131919a3f8e6d80ef3bc2b",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60921&TEC_CD=megakse",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "All in one 수능개념 무.불.개",
+      "componentLabel": "워크북 · 복복습",
+      "componentGroup": "mega-mubulgae-probability"
+    },
+    {
+      "itemId": "70f61b30c627a2e1f5aa268ac3ff2cd1",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61084&TEC_CD=megakdw",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김동욱의 CHECKMATE",
+      "componentLabel": "강좌",
+      "componentGroup": "mega-checkmate-language",
+      "mainBookId": "58a678d04429b17a0ede8af68088f5d9"
+    },
+    {
+      "itemId": "58a678d04429b17a0ede8af68088f5d9",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61084&TEC_CD=megakdw",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김동욱의 CHECKMATE",
+      "componentLabel": "본교재",
+      "componentGroup": "mega-checkmate-language"
+    },
+    {
+      "itemId": "db0de690cf2b0244108d4d7a03423ae7",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61084&TEC_CD=megakdw",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "김동욱의 CHECKMATE",
+      "componentLabel": "워크북 · 연필통",
+      "componentGroup": "mega-checkmate-language"
+    },
+    {
+      "itemId": "423d5368-c6db-81dd-a606-f79c59fba36d",
+      "evidenceUrl": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71661",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "출제자의 눈, 개념완성",
+      "componentLabel": "강좌 · 개념완성",
+      "componentGroup": "etoos-lee-eyes",
+      "mainBookId": "2e63f561ca916a6d0701515f6a81cfc3"
+    },
+    {
+      "itemId": "2e63f561ca916a6d0701515f6a81cfc3",
+      "evidenceUrl": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71661",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "출제자의 눈, 개념완성",
+      "componentLabel": "본교재",
+      "componentGroup": "etoos-lee-eyes"
+    },
+    {
+      "itemId": "57ab23c7ecf8865b8432e5e28e24cd47",
+      "evidenceUrl": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71661",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "출제자의 눈, 개념완성",
+      "componentLabel": "워크북",
+      "componentGroup": "etoos-lee-eyes"
+    },
+    {
+      "itemId": "423d5368-c6db-812c-a156-ec9eb61a2436",
+      "evidenceUrl": "https://m.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71662",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "출제자의 눈, 개념완성",
+      "componentLabel": "강좌 · 워크북 복습",
+      "componentGroup": "etoos-lee-eyes",
+      "mainBookId": "57ab23c7ecf8865b8432e5e28e24cd47"
+    },
+    {
+      "itemId": "423d5368-c6db-81e8-9842-ca39cab0f9ad",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds?p=3",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "구문 시그널",
+      "componentLabel": "강좌",
+      "componentGroup": "daesung-signal",
+      "mainBookId": "1d6def02abfcd67dc0d6fc4444de8423"
+    },
+    {
+      "itemId": "1d6def02abfcd67dc0d6fc4444de8423",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds?p=3",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "구문 시그널",
+      "componentLabel": "본교재",
+      "componentGroup": "daesung-signal"
+    },
+    {
+      "itemId": "9422b845d3fcdbe33816c6649c4ef201",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds?p=3",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "구문 시그널",
+      "componentLabel": "손글씨 해설서",
+      "componentGroup": "daesung-signal"
+    },
+    {
+      "itemId": "5692233e0b52e901fd2332d3598cfa17",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t1049/2026/1204_2/200269_indexfull.ds",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "오픈런",
+      "componentLabel": "강좌",
+      "componentGroup": "daesung-openrun-algebra",
+      "mainBookId": "aa3c6104665a700f5a54b7c7b02204bb"
+    },
+    {
+      "itemId": "aa3c6104665a700f5a54b7c7b02204bb",
+      "evidenceUrl": "https://m.mimacstudy.com/mobile/ex/t1049/2026/1204_2/200269_indexfull.ds",
+      "note": "판매처 공식 상품 정보에 별도 선택이 가능한 강좌 또는 개별 교재로 표시.",
+      "seriesName": "오픈런",
+      "componentLabel": "본교재·워크북 세트",
+      "componentGroup": "daesung-openrun-algebra"
+    },
+    {
+      "itemId": "0ebd5368-c6db-8294-a507-0101483b62da",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "note": "대수·미적분Ⅰ·확률과 통계 개별 교재가 확인된 같은 단계의 종합 안내. 기존 학습 계획용 원본 ID는 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-8135-bb9e-ef33e545025c",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "note": "대수·미적분Ⅰ·확률과 통계 개별 교재가 확인된 같은 단계의 종합 안내. 기존 학습 계획용 원본 ID는 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-819d-b3c0-e67f3078f064",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "note": "대수·미적분Ⅰ·확률과 통계 개별 교재가 확인된 같은 단계의 종합 안내. 기존 학습 계획용 원본 ID는 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-81a8-97d8-c925459ad74d",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "note": "대수·미적분Ⅰ·확률과 통계 개별 교재가 확인된 같은 단계의 종합 안내. 기존 학습 계획용 원본 ID는 유지.",
+      "hideFromBrowse": true
+    },
+    {
+      "itemId": "423d5368-c6db-81e7-af31-e38ce0a2f25b",
+      "evidenceUrl": "https://www.mimacstudy.com/ex/t998/2026/1119/917561_indexfull.ds",
+      "note": "대수·미적분Ⅰ·확률과 통계 개별 교재가 확인된 같은 단계의 종합 안내. 기존 학습 계획용 원본 ID는 유지.",
+      "hideFromBrowse": true
+    }
+  ]
+}

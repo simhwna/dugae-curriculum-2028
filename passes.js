@@ -80,7 +80,8 @@ function itemCosts(item,applyPasses=true){
  const tuition=course?(applyPasses&&activePass(item)?free:quotedCost(
   lectureParts.length?lectureParts:bookParts.length?[]:parts
  )):null;
- const books=applyPasses&&activeBookPass(item)?free:quotedCost(course?bookParts:parts);
+ const books=(course&&item.courseOnly&&!bookParts.length)||(applyPasses&&activeBookPass(item))
+  ?free:quotedCost(course?bookParts:parts);
  return {tuition,books};
 }
 

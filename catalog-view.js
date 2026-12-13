@@ -217,6 +217,7 @@ function joinOffers(records){
   searchNames:unique(records.flatMap(c=>[c.name,...(c.searchNames||[])])),
   seriesName:records.find(c=>c.seriesName)?.seriesName,
   seriesPart:records.find(c=>c.seriesPart)?.seriesPart,
+  componentGroup:records.find(c=>c.componentGroup)?.componentGroup,
   seriesOrder:records.find(c=>c.seriesOrder!==undefined)?.seriesOrder,
   componentLabel:records.find(c=>c.componentLabel)?.componentLabel,
   priceLinks:unique(records.flatMap(c=>c.priceLinks||[])),
@@ -281,10 +282,23 @@ function catalogOffers(){
  });
  const records=[...reviewed,...splitOffers].filter(c=>!unavailable(c));
  const byProduct=groupBy(records,c=>{
-  const id=officialProduct(c);
+  const id=c.componentGroup?'':officialProduct(c);
   return id?JSON.stringify([c.store,c.subject,c.teacher,c.academicYear||2028,id]):c.id;
  }).flatMap(mergeOfficialProduct);
- const merged=groupBy(byProduct,offerKey).flatMap(mergeAvailableOffers);
+ const separatedCourses=groupBy(byProduct.filter(c=>c.componentGroup&&c.lecture),offerKey);
+ const canonicalByOffer=new Map(separatedCourses.filter(group=>group.length===1).map(([course])=>[offerKey(course),course.id]));
+ const combined=groupBy(byProduct,c=>{
+  if(c.componentGroup)return c.id;
+  const key=offerKey(c);
+  return c.status==='legacy'&&c.lecture&&!officialProduct(c)?canonicalByOffer.get(key)||key:key;
+ }).flatMap(mergeAvailableOffers);
+ const byId=new Map(combined.map(c=>[c.id,c]));
+ const merged=combined.map(c=>{
+  const book=byId.get(c.mainBookId);
+  if(!c.lecture||!c.componentGroup||!book||book.lecture||book.componentGroup!==c.componentGroup)return c;
+  const price=priceParts(c).filter(part=>!bookPrices(part).length&&!/^(?:주교재|부교재)(?=\s|$)/u.test(part)).join(' / ');
+  return {...c,price,courseOnly:true};
+ });
  const hiddenSeries=new Set();
  for(const group of groupBy(merged,c=>familyKey(c,variantInfo(c).name))){
   const courses=group.filter(c=>c.verifiedOn&&c.lecture);
@@ -299,9 +313,6 @@ function catalogOffers(){
  return [...merged.map(c=>hiddenSeries.has(c.id)?{...c,hiddenSeries:true}:c),
   ...reviewed.filter(unavailable),...SEED.filter(c=>splitItemIds.has(c.id))];
 }
-const catalogItems=catalogOffers();
-const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
-
 const SERIES_STAGES=[
  ['PREVIEW','프리뷰'],['PRE','프리'],['ZERO','제로'],['START','STARTER','스타트','시작','입문'],
  ['BASIC','베이직','기초','기본'],['CORE','코어'],['ORIGINAL','오리지널'],['ALPHA','알파'],
@@ -327,8 +338,9 @@ function catalogVariant(course){
  const edition=course.seriesPart||inferredPart;
  const stageOrder=STAGE_ORDER.get(edition.replace(/\s*편$/u,'').toUpperCase());
  const component=course.componentLabel;
- return {...variant,name:course.seriesName||variant.name,edition,order:course.seriesOrder??stageOrder??1000,
-  label:[edition,variant.area,component].filter(Boolean).join(' · ')};
+ const area=course.subject==='ma'&&normalizeArea(variant.area)==='미적분1'?'미적분Ⅰ':variant.area;
+ return {...variant,area,name:course.seriesName||variant.name,edition,order:course.seriesOrder??stageOrder??1000,
+  label:[edition,area,component].filter(Boolean).join(' · ')};
 }
 
 function areaOrder(subject,area){
@@ -355,7 +367,8 @@ function catalogGroups(records){
   family.sort((a,b)=>a.order-b.order
    ||a.edition.normalize('NFKC').localeCompare(b.edition.normalize('NFKC'),'ko',{numeric:true})
    ||areaOrder(a.course.subject,a.area)-areaOrder(b.course.subject,b.area)
-   ||Number(b.course.componentLabel==='강좌 · 본교재')-Number(a.course.componentLabel==='강좌 · 본교재')
+   ||Number(b.course.lecture)-Number(a.course.lecture)
+   ||Number(b.course.componentLabel==='본교재')-Number(a.course.componentLabel==='본교재')
    ||a.course.name.localeCompare(b.course.name,'ko',{numeric:true}));
   const first=family.find(offer=>offer.course.seriesName)||family[0];
   for(const offer of family){
@@ -364,6 +377,30 @@ function catalogGroups(records){
   return [{key:familyKey(first.course,first.name),name:first.name,offers:family}];
  });
 }
+
+function hideCoveredSeriesOverviews(records){
+ const visible=records.filter(c=>!c.hiddenSeries&&!c.catalogExcluded&&c.status!=='archived'&&!splitItemIds.has(c.id));
+ const families=groupBy(visible,c=>{
+  const variant=catalogVariant(c);
+  return JSON.stringify([familyKey(c,variant.name),compactTitle(variant.edition)]);
+ });
+ const hidden=new Set();
+ for(const family of families){
+  const areas=new Set(family.filter(c=>c.verifiedOn&&c.areas.length===1)
+    .map(c=>normalizeArea(c.areas[0])));
+  for(const c of family){
+   if(c.status!=='scheduled'||!c.lecture||c.componentGroup||c.areas.length<2||officialProduct(c)||/\d/u.test(c.price))continue;
+   if(!/커리큘럼|로드맵|편성|예고/u.test(c.sourceNote||''))continue;
+   if(c.areas.every(area=>areas.has(normalizeArea(area))))hidden.add(c.id);
+  }
+ }
+ return records.map(c=>hidden.has(c.id)?{...c,hiddenSeries:true}:c);
+}
+
+const catalogItems=hideCoveredSeriesOverviews(catalogOffers());
+const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
+const separateCourseBooks=catalogItems.filter(c=>c.courseOnly).map(c=>[c.id,c.mainBookId]);
+const coursesWithSeparateBooks=new Set(separateCourseBooks.map(([id])=>id));
 
 function durationText(seconds){
  const minutes=Math.round(seconds/60),hours=Math.floor(minutes/60);

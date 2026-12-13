@@ -518,6 +518,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .category-tabs,.category-tabs:has(> .category-tab:nth-child(4):last-child) { grid-template-columns:repeat(var(--category-count),minmax(0,1fr)); }
 }
 
+.catalog-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.catalog-footer .source-note { margin:0; }
+.catalog-footer .btn { min-height:36px; font-size:13px; }
+
 </style>
 </head>
 <body>
@@ -592,6 +596,7 @@ if(!CATALOG){
 const SEED=CATALOG.items.map(item=>({...item,selected:false,months:[]}));
 const SUBJECTS = [{id:'ko',name:'국어'},{id:'ma',name:'수학'},{id:'en',name:'영어'},{id:'so',name:'통합사회'},{id:'sc',name:'통합과학'}];
 const NAV = [{id:'catalog',name:'강좌·교재 탐색',short:'강좌 탐색',icon:'library'},{id:'plan',name:'내 커리큘럼',short:'내 계획',icon:'checklist'},{id:'annual',name:'연간 로드맵',short:'연간',icon:'timeline'},{id:'monthly',name:'월별 계획',short:'월별',icon:'calendar'}];
+const FEEDBACK_URL='https://simhwna.notion.site/e97baff9c52f8378aea2816f53fa208d?pvs=105';
 const STORE_KEY='dugae.curriculum.v2', EDITION='2028-20261125-458';
 const MONTHS=Array.from({length:12},(_,index)=>index);
 const PERIOD_LABEL='2026년 12월부터 2027년 11월까지';
@@ -847,6 +852,7 @@ function joinOffers(records){
   searchNames:unique(records.flatMap(c=>[c.name,...(c.searchNames||[])])),
   seriesName:records.find(c=>c.seriesName)?.seriesName,
   seriesPart:records.find(c=>c.seriesPart)?.seriesPart,
+  componentGroup:records.find(c=>c.componentGroup)?.componentGroup,
   seriesOrder:records.find(c=>c.seriesOrder!==undefined)?.seriesOrder,
   componentLabel:records.find(c=>c.componentLabel)?.componentLabel,
   priceLinks:unique(records.flatMap(c=>c.priceLinks||[])),
@@ -911,10 +917,23 @@ function catalogOffers(){
  });
  const records=[...reviewed,...splitOffers].filter(c=>!unavailable(c));
  const byProduct=groupBy(records,c=>{
-  const id=officialProduct(c);
+  const id=c.componentGroup?'':officialProduct(c);
   return id?JSON.stringify([c.store,c.subject,c.teacher,c.academicYear||2028,id]):c.id;
  }).flatMap(mergeOfficialProduct);
- const merged=groupBy(byProduct,offerKey).flatMap(mergeAvailableOffers);
+ const separatedCourses=groupBy(byProduct.filter(c=>c.componentGroup&&c.lecture),offerKey);
+ const canonicalByOffer=new Map(separatedCourses.filter(group=>group.length===1).map(([course])=>[offerKey(course),course.id]));
+ const combined=groupBy(byProduct,c=>{
+  if(c.componentGroup)return c.id;
+  const key=offerKey(c);
+  return c.status==='legacy'&&c.lecture&&!officialProduct(c)?canonicalByOffer.get(key)||key:key;
+ }).flatMap(mergeAvailableOffers);
+ const byId=new Map(combined.map(c=>[c.id,c]));
+ const merged=combined.map(c=>{
+  const book=byId.get(c.mainBookId);
+  if(!c.lecture||!c.componentGroup||!book||book.lecture||book.componentGroup!==c.componentGroup)return c;
+  const price=priceParts(c).filter(part=>!bookPrices(part).length&&!/^(?:주교재|부교재)(?=\s|$)/u.test(part)).join(' / ');
+  return {...c,price,courseOnly:true};
+ });
  const hiddenSeries=new Set();
  for(const group of groupBy(merged,c=>familyKey(c,variantInfo(c).name))){
   const courses=group.filter(c=>c.verifiedOn&&c.lecture);
@@ -929,9 +948,6 @@ function catalogOffers(){
  return [...merged.map(c=>hiddenSeries.has(c.id)?{...c,hiddenSeries:true}:c),
   ...reviewed.filter(unavailable),...SEED.filter(c=>splitItemIds.has(c.id))];
 }
-const catalogItems=catalogOffers();
-const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
-
 const SERIES_STAGES=[
  ['PREVIEW','프리뷰'],['PRE','프리'],['ZERO','제로'],['START','STARTER','스타트','시작','입문'],
  ['BASIC','베이직','기초','기본'],['CORE','코어'],['ORIGINAL','오리지널'],['ALPHA','알파'],
@@ -957,8 +973,9 @@ function catalogVariant(course){
  const edition=course.seriesPart||inferredPart;
  const stageOrder=STAGE_ORDER.get(edition.replace(/\s*편$/u,'').toUpperCase());
  const component=course.componentLabel;
- return {...variant,name:course.seriesName||variant.name,edition,order:course.seriesOrder??stageOrder??1000,
-  label:[edition,variant.area,component].filter(Boolean).join(' · ')};
+ const area=course.subject==='ma'&&normalizeArea(variant.area)==='미적분1'?'미적분Ⅰ':variant.area;
+ return {...variant,area,name:course.seriesName||variant.name,edition,order:course.seriesOrder??stageOrder??1000,
+  label:[edition,area,component].filter(Boolean).join(' · ')};
 }
 
 function areaOrder(subject,area){
@@ -985,7 +1002,8 @@ function catalogGroups(records){
   family.sort((a,b)=>a.order-b.order
    ||a.edition.normalize('NFKC').localeCompare(b.edition.normalize('NFKC'),'ko',{numeric:true})
    ||areaOrder(a.course.subject,a.area)-areaOrder(b.course.subject,b.area)
-   ||Number(b.course.componentLabel==='강좌 · 본교재')-Number(a.course.componentLabel==='강좌 · 본교재')
+   ||Number(b.course.lecture)-Number(a.course.lecture)
+   ||Number(b.course.componentLabel==='본교재')-Number(a.course.componentLabel==='본교재')
    ||a.course.name.localeCompare(b.course.name,'ko',{numeric:true}));
   const first=family.find(offer=>offer.course.seriesName)||family[0];
   for(const offer of family){
@@ -994,6 +1012,30 @@ function catalogGroups(records){
   return [{key:familyKey(first.course,first.name),name:first.name,offers:family}];
  });
 }
+
+function hideCoveredSeriesOverviews(records){
+ const visible=records.filter(c=>!c.hiddenSeries&&!c.catalogExcluded&&c.status!=='archived'&&!splitItemIds.has(c.id));
+ const families=groupBy(visible,c=>{
+  const variant=catalogVariant(c);
+  return JSON.stringify([familyKey(c,variant.name),compactTitle(variant.edition)]);
+ });
+ const hidden=new Set();
+ for(const family of families){
+  const areas=new Set(family.filter(c=>c.verifiedOn&&c.areas.length===1)
+    .map(c=>normalizeArea(c.areas[0])));
+  for(const c of family){
+   if(c.status!=='scheduled'||!c.lecture||c.componentGroup||c.areas.length<2||officialProduct(c)||/\d/u.test(c.price))continue;
+   if(!/커리큘럼|로드맵|편성|예고/u.test(c.sourceNote||''))continue;
+   if(c.areas.every(area=>areas.has(normalizeArea(area))))hidden.add(c.id);
+  }
+ }
+ return records.map(c=>hidden.has(c.id)?{...c,hiddenSeries:true}:c);
+}
+
+const catalogItems=hideCoveredSeriesOverviews(catalogOffers());
+const catalogItemIds=new Map(catalogItems.map(c=>[c.id,c.sourceIds||[c.id]]));
+const separateCourseBooks=catalogItems.filter(c=>c.courseOnly).map(c=>[c.id,c.mainBookId]);
+const coursesWithSeparateBooks=new Set(separateCourseBooks.map(([id])=>id));
 
 function durationText(seconds){
  const minutes=Math.round(seconds/60),hours=Math.floor(minutes/60);
@@ -1161,7 +1203,8 @@ function itemCosts(item,applyPasses=true){
  const tuition=course?(applyPasses&&activePass(item)?free:quotedCost(
   lectureParts.length?lectureParts:bookParts.length?[]:parts
  )):null;
- const books=applyPasses&&activeBookPass(item)?free:quotedCost(course?bookParts:parts);
+ const books=(course&&item.courseOnly&&!bookParts.length)||(applyPasses&&activeBookPass(item))
+  ?free:quotedCost(course?bookParts:parts);
  return {tuition,books};
 }
 
@@ -1389,6 +1432,17 @@ function validateState(v){
  for(const [id,r]of Object.entries(v.overrides)){
   if(!/^[a-z0-9][a-z0-9-]{0,89}$/i.test(id)||id==='constructor'||id==='prototype')throw Error('강좌 식별자를 확인할 수 없습니다.');
   out.overrides[id]=validateRecord(r,false);
+  if(r.bookSelectionSeparate===true)out.overrides[id].bookSelectionSeparate=true;
+ }
+ for(const [courseId,bookId] of separateCourseBooks){
+  const previous=(catalogItemIds.get(courseId)||[courseId]).map(id=>out.overrides[id]).filter(Boolean);
+  if(!previous.length||previous.some(record=>record.bookSelectionSeparate))continue;
+  if(previous.some(record=>record.selected)&&!previous.some(record=>record.price!==undefined)
+     &&out.overrides[bookId]?.selected===undefined){
+   const months=uniqueMonths(previous.filter(record=>record.selected).flatMap(record=>record.months||[]));
+   out.overrides[bookId]={...out.overrides[bookId],selected:true,months};
+  }
+  for(const record of previous)record.bookSelectionSeparate=true;
  }
  const customIds=new Set();for(const c of v.custom){if(!c||!safeString(c.id,90)||!/^custom-[a-zA-Z0-9-]+$/.test(c.id)||customIds.has(c.id))throw Error('직접 추가 항목의 ID가 중복되거나 잘못되었습니다.');customIds.add(c.id);out.custom.push({id:c.id,...validateRecord(c,true)});}
  return out;
@@ -1419,7 +1473,19 @@ function browsable(){return all().filter(c=>c.status!=='archived'&&!c.catalogExc
 function selected(){return all().filter(c=>c.selected);}
 function subjectScope(records=all()){return records.filter(c=>ui.subject==='all'||c.subject===ui.subject);}
 function sorted(records,byCategory=true){return sortRecords(records,byCategory);}
-function filtered(){const q=ui.query.trim().toLocaleLowerCase();return sortRecords(subjectScope(browsable()).filter(c=>catalogCategories(c).includes(ui.category)&&(ui.teacher==='all'||c.teacher===ui.teacher)&&(ui.store==='all'||c.store===ui.store)&&(ui.lecture==='all'||String(isCourse(c))===ui.lecture)&&(ui.area==='all'||displayAreas(c).includes(ui.area))&&(!q||[c.name,c.seriesName,...(c.searchNames||[]),c.teacher,c.store,...catalogCategories(c),...c.areas,...displayAreas(c)].join(' ').toLocaleLowerCase().includes(q))),false,ui.category);}
+function filtered(){
+ const q=ui.query.trim().toLocaleLowerCase();
+ const available=subjectScope(browsable()).filter(c=>
+  (ui.teacher==='all'||c.teacher===ui.teacher)&&(ui.store==='all'||c.store===ui.store)
+  &&(ui.lecture==='all'||String(isCourse(c))===ui.lecture)&&(ui.area==='all'||displayAreas(c).includes(ui.area)));
+ const matches=c=>catalogCategories(c).includes(ui.category)&&
+  (!q||[c.name,c.seriesName,...(c.searchNames||[]),c.teacher,c.store,...catalogCategories(c),...c.areas,...displayAreas(c)]
+    .join(' ').toLocaleLowerCase().includes(q));
+ const matched=available.filter(matches);
+ const related=new Set(matched.map(c=>c.componentGroup).filter(Boolean));
+ const matchingIds=new Set(matched.map(c=>c.id));
+ return sortRecords(available.filter(c=>matchingIds.has(c.id)||related.has(c.componentGroup)),false,ui.category);
+}
 function persist(){
  if(accountSession)queueAccountSave();
  else updateSaveBadge();
@@ -1436,6 +1502,7 @@ function change(id,patch,save=true){
  if(id.startsWith('custom-'))state.custom=state.custom.map(c=>c.id===id?{...c,...patch}:c);
  else{
   state.overrides[id]={...catalogOverride(id),...patch};
+  if(coursesWithSeparateBooks.has(id))state.overrides[id].bookSelectionSeparate=true;
   for(const sourceId of catalogItemIds.get(id)||[])if(sourceId!==id)delete state.overrides[sourceId];
  }
  if(save)persist();
@@ -1559,7 +1626,7 @@ function catalogView(){
   <div class="results-meta"><span id="catalog-result-count" role="status">${groups.length}개 항목</span></div>
   ${categoryTabs()}
   <div id="catalog-results">${catalogResults(groups)}</div>
-  <p class="source-note"><a href="./data/verified-courses.csv" target="_blank" rel="noopener noreferrer" title="공식 출처 목록">업데이트: ${esc(CATALOG.reviewedOn)}</a></p>
+  <div class="catalog-footer"><p class="source-note"><a href="./data/verified-courses.csv" target="_blank" rel="noopener noreferrer" title="공식 출처 목록">업데이트: ${esc(CATALOG.reviewedOn)}</a></p>${feedbackButton()}</div>
  </section>${rail()}</div>`;
 }
 function planCard(c){return `<article class="plan-card" data-subject-color="${c.subject}"><div><h3><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></h3><div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span><span>${esc(c.teacher||'저자 미정')}</span><span class="divider-dot">${esc(c.category)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div>${priceDisplay(c)}</div><div class="plan-period"><button class="month-pill ${c.months.length?'':'unset'}" data-action="detail" data-id="${esc(c.id)}">${icon('calendar')}${esc(monthsText(c.months))}</button></div><button class="icon-btn" data-action="remove" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 선택 해제">${icon('close')}</button></article>`;}
@@ -1607,11 +1674,14 @@ function annualView(){
  ${noMonth.length?`<section class="unscheduled-box"><h3>학습 월 미지정 · ${noMonth.length}개</h3><div class="row">${noMonth.map(c=>`<button class="btn soft" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))} ${icon('plus')}</button>`).join('')}</div></section>`:''}`:scopeEmpty());
 }
 function monthlyView(){const records=subjectScope(selected()),inMonth=records.filter(c=>c.months.includes(ui.month));return heading('월별 계획')+subjectTabs()+`<div class="month-selector" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button class="month-select-btn ${ui.month===m?'active':''}" data-action="month" data-month="${m}" aria-pressed="${ui.month===m}">${monthLabel(m,m===0)}<span class="small">${records.filter(c=>c.months.includes(m)).length}개</span></button>`).join('')}</div><div class="month-heading"><div><h2>${monthLabel(ui.month,true)} 커리큘럼</h2><p>${rangeText([ui.month])} · ${inMonth.length}개 항목</p></div><button class="text-btn" data-action="navigate" data-route="annual">연간 보기 ${icon('arrow')}</button></div>${inMonth.length?`<div class="monthly-grid">${SUBJECTS.filter(s=>(ui.subject==='all'||s.id===ui.subject)&&inMonth.some(c=>c.subject===s.id)).map(s=>`<section class="panel month-subject" data-subject-color="${s.id}"><header><h3><span class="subject-marker" aria-hidden="true"></span>${s.name}</h3><span class="small muted">${inMonth.filter(c=>c.subject===s.id).length}개</span></header>${sorted(inMonth.filter(c=>c.subject===s.id)).map(c=>`<article class="month-course"><div><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button><p class="small muted">${esc(c.teacher)} · ${esc(c.category)}</p><button class="month-pill" data-action="detail" data-id="${esc(c.id)}">${icon('calendar')}${esc(monthsText(c.months))}</button></div><button class="icon-btn" data-action="detail" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 학습 월 수정">${icon('right')}</button></article>`).join('')}</section>`).join('')}</div>`:`<div class="panel">${emptyBlock(`${monthLabel(ui.month,true)}에 배정한 교재가 없습니다`,'선택한 강좌의 학습 월을 지정하면 이곳에 모입니다.','<button class="btn primary" data-action="navigate" data-route="plan">내 커리큘럼에서 배정하기</button>','wide-empty')}</div>`}`;}
+function feedbackButton(){
+ return `<a class="btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer">${icon('message')}오류 제보·피드백</a>`;
+}
 function helpView(){
  return heading('사용 가이드')+`<article class="help-article">
  <section class="help-section"><h2>교재 선택 및 월 배정</h2><ol><li>과목과 검색어로 강좌 또는 교재를 찾습니다.</li><li>체크박스로 교재를 선택하고, 내 커리큘럼의 상세 정보에서 학습할 월을 지정합니다.</li><li>연간 로드맵에서는 표의 월 칸에서 직접 배정할 수 있습니다.</li></ol><p>선택을 해제하면 배정한 학습 월도 함께 지워집니다.</p></section>
  <section class="help-section"><h2>계획 저장 및 이미지</h2><p>비로그인 계획은 페이지를 다시 열거나 새로고침하면 초기화됩니다. Google로 로그인하면 계정에 계획이 저장됩니다.</p><p>이미지로 저장을 누르면 모든 과목의 선택 교재, 연간 로드맵, 월별 계획을 내려받습니다.</p></section>
- <section class="help-section"><h2>피드백</h2><p>오류나 교재 정보 수정은 두 개 인스타그램으로 알려주세요.</p><a class="btn" href="https://www.instagram.com/du_gae/" target="_blank" rel="noopener noreferrer">@du_gae</a></section>
+ <section class="help-section"><h2>오류 제보 및 건의사항</h2>${feedbackButton()}</section>
  </article>`;
 }
 function rememberOpenGroups(){

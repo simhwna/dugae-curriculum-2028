@@ -166,7 +166,8 @@ def find_existing(conn, row, source, source_key, subject, teacher, title, kind):
 
 
 def apply_series_fields(payload, changes):
-    for field, limit in (("seriesName", 250), ("seriesPart", 120), ("componentLabel", 250)):
+    for field, limit in (("seriesName", 250), ("seriesPart", 120), ("componentLabel", 250),
+                         ("componentGroup", 160), ("mainBookId", 90)):
         if field in changes:
             payload[field] = text(changes[field], limit, field)
     if "seriesOrder" in changes:
@@ -388,7 +389,8 @@ def apply_catalog_review(conn, review, batch_id, reviewed):
     if not item or item["source"] not in SOURCES or item["subject"] not in PLANNER_SUBJECTS:
         raise ValueError(f"Unknown planner item: {item_id}")
     fields = {"categories", "displayName", "searchNames", "duplicateOf", "hideFromBrowse",
-              "offerArea", "seriesName", "seriesPart", "seriesOrder", "componentLabel"}
+              "offerArea", "seriesName", "seriesPart", "seriesOrder", "componentLabel",
+              "componentGroup", "mainBookId"}
     if not fields.intersection(review) or set(review) - fields - {"itemId", "evidenceUrl", "note"}:
         raise ValueError("Invalid catalog review fields")
     payload = json.loads(item["payload"])
@@ -536,6 +538,12 @@ def apply_batch(conn, path):
             price_ids.add(key)
             provider = apply_pass_price(conn, row, reviewed)
             source_counts[provider] = source_counts.get(provider,0) + 1
+        for review in reviews + items:
+            if "mainBookId" not in review:
+                continue
+            book = conn.execute("SELECT * FROM items WHERE id=?", (review["mainBookId"],)).fetchone()
+            if not book or book["kind"] != "book" or json.loads(book["payload"]).get("componentGroup") != review.get("componentGroup"):
+                raise ValueError("A separated course must reference a book in the same purchase group")
         declared = set()
         for row in coverage:
             provider = row.get("source")
