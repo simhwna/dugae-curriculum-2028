@@ -93,11 +93,13 @@ html { scrollbar-gutter:stable; }
 [data-subject-color="sc"] { --subject:var(--subject-sc); --subject-soft:#eaf4f8; }
 svg { color:var(--icon); }
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible { outline-width:2px; }
-.btn.primary { color:#29221c; background:#f5c6a2; border-color:#e8b890; }
-.btn.primary:not(:disabled):hover { background:#f2ba90; }
+.btn.primary { color:#fff; background:#963c1c; border-color:#963c1c; }
+.btn.primary:not(:disabled):hover { background:#7e3116; border-color:#7e3116; }
 .btn.primary:disabled { opacity:1; background:#f1efed; border-color:#e2dfdc; color:#756e69; cursor:not-allowed; filter:none; }
 .btn.primary:disabled svg { color:inherit; }
-.btn.primary svg { color:var(--icon); }
+.btn.primary svg { color:currentColor; }
+.empty-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+#detail-dialog .dialog-foot { flex-wrap:wrap; }
 .sidebar { padding-top:26px; background:#faf9f7; }
 .brand { display:grid; gap:4px; padding:0 14px; margin:1px 0 30px; color:var(--ink); }
 .brand .brand-ko { color:inherit; font:750 29px/1.08 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; letter-spacing:-.095em; }
@@ -306,7 +308,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  line-height:1.3;
 }
 .plan-card .price-preview > span + span::before { content:"·"; margin-right:7px; color:var(--muted); }
-.plan-card .month-pill { margin:0; min-height:32px; font-size:13px; line-height:1.3; }
+.plan-card .month-pill { margin:0; min-height:32px; font-size:13px; line-height:1.3; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .plan-card > .icon-btn { width:36px; min-width:36px; height:36px; }
 .detail-select-label { display:flex; align-items:center; gap:8px; min-height:38px; padding:4px; font-size:14px; cursor:pointer; }
 .detail-select-label input { width:17px; height:17px; margin:0; accent-color:var(--subject); }
@@ -417,9 +419,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  .course-row { grid-template-columns:38px minmax(0,1fr); }
  .course-detail-trigger { grid-template-columns:minmax(0,1fr); gap:3px; padding:7px 10px 7px 0; }
  .course-price { align-items:flex-start; text-align:left; }
- .plan-card { grid-template-columns:minmax(0,1fr) minmax(65px,92px) 34px; gap:6px; padding-inline:9px; }
+ .plan-card { grid-template-columns:minmax(0,1fr) auto 34px; gap:6px; padding-inline:9px; }
  .plan-card .plan-period { grid-column:2; grid-row:1; }
- .plan-card .month-pill { min-height:30px; max-width:100%; font-size:12px; overflow-wrap:anywhere; }
+ .plan-card .month-pill { min-height:30px; font-size:12px; }
  .plan-card > .icon-btn { grid-column:3; grid-row:1; align-self:center; width:34px; min-width:34px; }
  .catalog-family summary { padding-inline:6px 8px; }
  .catalog-offers { margin-left:17px; }
@@ -535,7 +537,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  </nav>
  <div class="sidebar-spacer"></div>
  <nav id="utility-nav" aria-label="도움과 설정"><a class="nav-item" href="#help">사용 가이드</a></nav>
- <div class="sidebar-foot"><div>© 2027 Dugae</div><a href="./privacy.html">개인정보 안내</a></div>
+ <div class="sidebar-foot"><div>© 2027 Dugae</div><a href="./privacy.html" target="_blank" rel="noopener noreferrer" aria-label="개인정보 안내 (새 탭)">개인정보 안내</a></div>
 </aside>
 <div class="main-shell">
  <header class="topbar">
@@ -1235,7 +1237,7 @@ function costChart(subjectAmounts,passTotal,sum,totalText){
   const percent=sum.min?formatter.format(amount/sum.min):'–';
   return `<li><span class="cost-chart-dot" style="--slice:${color}"></span><span>${name}</span><span>${percent}</span></li>`;
  }).join('');
- const notes=[sum.max>sum.min?'확인된 최저가 기준':'',sum.unknown?'미정 가격 제외':''].filter(Boolean);
+ const notes=[sum.max>sum.min?'확인된 최저가 기준':'',sum.unknown?'가격 미정 항목 제외':''].filter(Boolean);
  return `<figure class="rail-cost-section cost-chart">
   <figcaption>과목별 비용 비율</figcaption>
   <div class="cost-donut" aria-hidden="true" style="--slices:${background}"><span>총 비용<strong>${totalText}</strong></span></div>
@@ -1280,7 +1282,7 @@ function costSummary(items){
  const sum={min:tuition.min+books.min+passTotal.min,max:tuition.max+books.max+passTotal.max,
   known:tuition.known+books.known+passTotal.known,unknown:unpriced+passTotal.unknown};
  const won=n=>n.toLocaleString('ko-KR')+'원';
- const price=p=>!p.known&&p.unknown?'미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
+ const price=p=>!p.known&&p.unknown?'가격 미정':p.min===p.max?won(p.min):won(p.min)+'–'+won(p.max);
  const rows=selectedPasses.map(pass=>{
   const cost=state.passCosts[pass.id];
   return `<div><span class="pass-cost-label">${passLabel(pass)}</span><span class="pass-cost-value">${cost?won(cost.amount):'가격 미정'}${passPriceEdit(pass,'cost')}</span></div>`;
@@ -1292,32 +1294,40 @@ function costSummary(items){
   ${costChart(subjectAmounts,passTotal,sum,price(sum))}`;
 }
 
+// Format UI text only; leave input values and cost calculations untouched.
+function formatPriceText(value){
+ return value.trim().replace(/[₩￦]\s*(\d[\d,]*)|(\d[\d,]*)\s*원/gu,(_,prefix,suffix)=>{
+  const amount=wholeWon(prefix||suffix);
+  return amount===null?(prefix||suffix)+'원':amount.toLocaleString('ko-KR')+'원';
+ }).replace(/(?:개별\s*)?(?:가격\s*)?미정/gu,'가격 미정')||'가격 미정';
+}
+
 function purchasePrice(course){
  const pass=activePass(course);
  if(!pass)return null;
- const books=[...new Set(bookPrices(course.price))];
+ const books=[...new Set(bookPrices(course.price).map(formatPriceText))];
  const bookSummary=books.length===1?books[0]:books.length>1?'교재 가격 상세':'';
  return {pass,books,bookSummary};
 }
 
 function priceParts(course){
  const price=course.price.trim()||'가격 미정';
- return price.split(/\s+\/\s+|\s+·\s+(?=(?:강좌|수강료|주교재|부교재|교재|전자책|e[ -]?book|워크북)(?=\s|[:₩￦]|$))/iu);
+ return price.split(/\s+\/\s+|\s+·\s+(?=(?:강좌|수강료|주교재|부교재|교재|전자책|e[ -]?book|워크북)(?=\s|[:₩￦]|$))/iu).map(formatPriceText);
 }
 
 function catalogPrice(course){
  const book=activeBookPass(course);
- if(book)return '<span class="pass-zero">교재 ₩0</span>';
+ if(book)return '<span class="pass-zero">교재 0원</span>';
  const pricing=purchasePrice(course);
  if(!pricing)return priceParts(course).map(part=>`<span>${esc(part)}</span>`).join('');
- return `<span class="pass-zero">강좌 ₩0</span>${pricing.bookSummary?`<span class="pass-book">${esc(pricing.bookSummary)}</span>`:''}`;
+ return `<span class="pass-zero">강좌 0원</span>${pricing.bookSummary?`<span class="pass-book">${esc(pricing.bookSummary)}</span>`:''}`;
 }
 
 function fullPrices(course){
  const book=activeBookPass(course);
- if(book)return `<p class="price-with-pass"><span class="pass-zero">교재 ₩0</span></p>`;
+ if(book)return `<p class="price-with-pass"><span class="pass-zero">교재 0원</span></p>`;
  const pricing=purchasePrice(course);
- if(pricing)return `<p class="price-with-pass"><span class="pass-zero">강좌 ₩0</span></p>
+ if(pricing)return `<p class="price-with-pass"><span class="pass-zero">강좌 0원</span></p>
   ${pricing.books.map(book=>`<p>${esc(book)}</p>`).join('')}`;
  return priceParts(course).map(part=>`<p>${esc(part)}</p>`).join('');
 }
@@ -1376,7 +1386,7 @@ async function openPassPrice(id){
   ${quote?`<p class="pass-price-status">공식 가격 확인일 ${esc(quote.checkedOn)}</p>`:''}
   <div class="pass-price-fields">
    ${quote?.options?.length?`<label class="form-field">공식 가격 참고<select data-pass-quote><option value="">가격 선택</option>${quote.options.map(option=>`<option value="${option.amount}">${esc(option.label)} · ${option.amount.toLocaleString('ko-KR')}원</option>`).join('')}</select></label>`:''}
-   <label class="form-field">선택 시점 가격 원<input type="number" name="amount" min="0" max="100000000" step="1" inputmode="numeric" placeholder="가격 미정" value="${recorded?.amount??suggested}"></label>
+   <label class="form-field">선택 시점 가격 (원)<input type="number" name="amount" min="0" max="100000000" step="1" inputmode="numeric" placeholder="가격 미정" value="${recorded?.amount??suggested}"></label>
   </div>
  </div><footer class="dialog-foot"><button class="btn" type="button" data-action="close-dialog" data-dialog="pass-price-dialog">취소</button><button class="btn primary" type="submit">${state.passes.includes(id)?'가격 저장':'패스 적용'}</button></footer></form>`;
  dialog.querySelector('input[name="amount"]').focus({preventScroll:true});
@@ -1539,6 +1549,14 @@ function monthsText(months){
  if(continuous)return `${monthLabel(ordered[0],ordered[0]===0)}–${monthLabel(ordered.at(-1),ordered[0]===0)}`;
  return ordered.map(month=>monthLabel(month,month===0)).join(' · ');
 }
+function planMonthsBadge(months){
+ if(!months.length)return '월 미지정';
+ const ordered=[...months].sort((a,b)=>a-b);
+ const short=m=>m===0?'26.12':`27.${String(m).padStart(2,'0')}`;
+ if(ordered.length===1)return short(ordered[0]);
+ if(ordered.every((m,i)=>i===0||m===ordered[i-1]+1))return `${short(ordered[0])}–${short(ordered.at(-1))}`;
+ return `${ordered.length}개월 배정`;
+}
 function range(months){
  if(!months.length)return null;
  const first=Math.min(...months),last=Math.max(...months);
@@ -1611,7 +1629,10 @@ function catalogResults(groups){
  const visible=groups.slice(0,ui.limit);
  return `<div class="catalog-list">${visible.length?`<div id="catalog-scroll">${visible.map(catalogGroup).join('')}</div>
    ${groups.length>visible.length?'<div id="catalog-end" class="catalog-end" aria-hidden="true"></div>':''}
-  `:emptyBlock('일치하는 교재가 없습니다','다른 분류나 검색어를 사용해 보세요.','')}</div>`;
+  `:emptyBlock('일치하는 강좌·교재가 없습니다','다른 분류를 선택하거나 필요한 항목을 직접 추가해 보세요.',`<div class="empty-actions">
+   ${ui.query||[ui.teacher,ui.store,ui.lecture,ui.area].some(value=>value!=='all')?'<button type="button" class="btn" data-action="search-reset-all">검색어·필터 초기화</button>':''}
+   <button type="button" class="btn primary" data-action="add" data-focus-key="empty-add">${icon('plus')}강좌·교재 직접 추가</button>
+  </div>`)}</div>`;
 }
 
 function observeCatalogEnd(){
@@ -1651,7 +1672,7 @@ function catalogView(){
   <div class="catalog-footer"><p class="source-note"><a href="./data/verified-courses.csv" target="_blank" rel="noopener noreferrer" title="공식 출처 목록">업데이트: ${esc(CATALOG.reviewedOn)}</a></p>${feedbackButton()}</div>
  </section>${rail()}</div>`;
 }
-function planCard(c){return `<article class="plan-card" data-subject-color="${c.subject}"><div><h3><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></h3><div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span><span>${esc(c.teacher||'저자 미정')}</span><span class="divider-dot">${esc(c.category)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div>${priceDisplay(c)}</div><div class="plan-period"><button class="month-pill ${c.months.length?'':'unset'}" data-action="detail" data-id="${esc(c.id)}">${icon('calendar')}${esc(monthsText(c.months))}</button></div><button class="icon-btn" data-action="remove" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 선택 해제">${icon('close')}</button></article>`;}
+function planCard(c){return `<article class="plan-card" data-subject-color="${c.subject}"><div><h3><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></h3><div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span><span>${esc(c.teacher||'저자 미정')}</span><span class="divider-dot">${esc(c.category)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div>${priceDisplay(c)}</div><div class="plan-period"><button class="month-pill ${c.months.length?'':'unset'}" data-action="detail" data-id="${esc(c.id)}" title="${esc(monthsText(c.months))}" aria-label="${esc(offerTitle(c)+' 학습 월: '+monthsText(c.months))}"><span>${esc(planMonthsBadge(c.months))}</span></button></div><button class="icon-btn" data-action="remove" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 선택 해제">${icon('close')}</button></article>`;}
 function scopeEmpty(){return emptyBlock('아직 선택한 강좌가 없어요',ui.subject==='all'?'필요한 강좌·교재를 고르고 학습 계획을 시작하세요.':`${subjectName(ui.subject)}에서 필요한 강좌·교재를 골라보세요.`,`<button class="btn primary" data-action="navigate" data-route="catalog">강좌·교재 탐색 ${icon('arrow')}</button>`,'wide-empty');}
 function planView(){
  const items=selected(),records=subjectScope(items);
@@ -1697,7 +1718,7 @@ function annualView(){
 }
 function monthlyView(){const records=subjectScope(selected()),inMonth=records.filter(c=>c.months.includes(ui.month));return heading('월별 계획')+subjectTabs()+`<div class="month-selector" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button class="month-select-btn ${ui.month===m?'active':''}" data-action="month" data-month="${m}" aria-pressed="${ui.month===m}">${monthLabel(m,m===0)}<span class="small">${records.filter(c=>c.months.includes(m)).length}개</span></button>`).join('')}</div><div class="month-heading"><div><h2>${monthLabel(ui.month,true)} 커리큘럼</h2><p>${rangeText([ui.month])} · ${inMonth.length}개 항목</p></div><button class="text-btn" data-action="navigate" data-route="annual">연간 보기 ${icon('arrow')}</button></div>${inMonth.length?`<div class="monthly-grid">${SUBJECTS.filter(s=>(ui.subject==='all'||s.id===ui.subject)&&inMonth.some(c=>c.subject===s.id)).map(s=>`<section class="panel month-subject" data-subject-color="${s.id}"><header><h3><span class="subject-marker" aria-hidden="true"></span>${s.name}</h3><span class="small muted">${inMonth.filter(c=>c.subject===s.id).length}개</span></header>${sorted(inMonth.filter(c=>c.subject===s.id)).map(c=>`<article class="month-course"><div><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button><p class="small muted">${esc(c.teacher)} · ${esc(c.category)}</p><button class="month-pill" data-action="detail" data-id="${esc(c.id)}">${icon('calendar')}${esc(monthsText(c.months))}</button></div><button class="icon-btn" data-action="detail" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 학습 월 수정">${icon('right')}</button></article>`).join('')}</section>`).join('')}</div>`:`<div class="panel">${emptyBlock(`${monthLabel(ui.month,true)}에 배정한 교재가 없습니다`,'선택한 강좌의 학습 월을 지정하면 이곳에 모입니다.','<button class="btn primary" data-action="navigate" data-route="plan">내 커리큘럼에서 배정하기</button>','wide-empty')}</div>`}`;}
 function feedbackButton(){
- return `<a class="btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer">${icon('message')}오류 제보·피드백</a>`;
+ return `<a class="btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer" aria-label="오류 제보·피드백 (새 탭)">${icon('message')}오류 제보·피드백</a>`;
 }
 function helpView(){
  return heading('사용 가이드')+`<article class="help-article">
@@ -1765,24 +1786,24 @@ function setSelected(id,on,announce=true,forBrowse=false){
   toast('선택을 되돌렸습니다.');
  });
 }
-function toggleMonth(id,m){const c=get(id);if(!c?.selected||ui.route==='catalog'||!MONTHS.includes(m))return;const months=c.months.includes(m)?c.months.filter(n=>n!==m):[...c.months,m].sort((a,b)=>a-b);change(id,{months});render();if(detailId===id&&document.getElementById('detail-dialog').open)updateDetail();}
+function toggleMonth(id,m){const c=get(id);if(!c?.selected||ui.route==='catalog'||!MONTHS.includes(m))return;const months=c.months.includes(m)?c.months.filter(n=>n!==m):[...c.months,m].sort((a,b)=>a-b);change(id,{months});render();if(detailId===id&&document.getElementById('detail-dialog').open)updateDetail(true);}
 function showDialog(id){const d=document.getElementById(id);if(!d.open){dismissToast();const el=document.activeElement;const attrs=el?.dataset||{};dialogFocus.set(id,{el,id:el?.id,key:attrs.focusKey,action:attrs.action,item:attrs.id});d.showModal();}document.body.style.overflow='hidden';placeToast();}
 function closeDialog(id){const d=document.getElementById(id);if(!d.open)return;const a=dialogFocus.get(id);dialogFocus.delete(id);d.close();placeToast();const openDialogs=[...document.querySelectorAll('dialog[open]')];if(!openDialogs.length)document.body.style.overflow='';const main=document.getElementById('main-content'),current=openDialogs.at(-1)||document;let target=a?.el?.isConnected&&current.contains(a.el)?a.el:null;if(!target&&a?.id)target=current.querySelector('#'+CSS.escape(a.id));if(!target&&a?.key)target=current.querySelector('[data-focus-key="'+CSS.escape(a.key)+'"]');if(!target&&a?.action){const q='[data-action="'+CSS.escape(a.action)+'"]'+(a.item?'[data-id="'+CSS.escape(a.item)+'"]':'');target=current.querySelector(q);}if(!target||target===document.body)target=current===document?main:current.querySelector('button:not([disabled])');target?.focus({preventScroll:true});}
 function orientationLink(c){
  if(!c.otUrl||!safeURL(c.otUrl))return '';
  return `<a class="price-source" href="${esc(c.otUrl)}" target="_blank" rel="noopener noreferrer">공개 OT 보기 ${icon('external')}</a>`;
 }
-function openDetail(id,forBrowse=false){detailId=id;detailBrowse=forBrowse;const c=get(id,detailBrowse);if(!c)return;document.getElementById('detail-dialog').innerHTML=`<div class="dialog-layout"><header class="dialog-head"><h2 id="detail-dialog-title">강좌·교재 상세</h2><button class="icon-btn" data-action="close-dialog" data-dialog="detail-dialog" aria-label="상세 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="row wrap"><span class="badge orange">${subjectName(c.subject)}</span>${catalogCategories(c).map(label=>`<span class="badge">${esc(label)}</span>`).join('')}${releaseText(c)?'<span class="badge orange">'+esc(releaseText(c))+'</span>':''}${c.id.startsWith('custom-')?'<span class="badge">직접 추가</span>':''}</div>${c.status==='archived'?'<p class="detail-subnote">판매처에서 종료를 확인한 항목입니다.</p>':''}<h3 class="detail-title">${esc([offerTitle(c),c.bundledBookId&&c.componentLabel].filter(Boolean).join(' · '))}</h3><div class="detail-meta"><span>${esc(c.teacher||'저자 미정')}</span><span class="catalog-vendor">${vendorMark(c.store)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div><section class="detail-section"><h3 >영역</h3><div class="areas">${displayAreas(c).length?displayAreas(c).map(a=>`<span class="badge">${esc(a)}</span>`).join(''):'<span class="muted small">미지정</span>'}</div></section>${ui.route!=='catalog'&&c.selected?`<section class="detail-section"><div class="between"><h3>학습 월 <span class="muted small">2026–2027년</span></h3><button class="text-btn" data-action="clear-months" data-id="${esc(c.id)}" id="clear-months-button">월 지우기</button></div><div class="month-picker" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button data-action="toggle-month" data-id="${esc(c.id)}" data-month="${m}" aria-pressed="${c.months.includes(m)}" aria-label="${monthLabel(m,m===0)} 학습" data-detail-month="${m}">${monthLabel(m)}</button>`).join('')}</div><p class="period-preview" id="period-preview">${esc(monthsText(c.months))}</p></section>`:''}${lectureDetails(c)}${c.sessions?.length?`<section class="detail-section"><h3>개강 일정</h3>${c.sessions.map(session=>`<p>${esc(session)}</p>`).join('')}</section>`:''}<section class="detail-section"><h3>가격</h3><div class="price-full">${fullPrices(c)}</div>${c.store==='EBS'&&c.status==='scheduled'?'<p class="detail-subnote">권별 구성과 가격은 공개 후 반영합니다.</p>':''}<div class="detail-links">${orientationLink(c)}${(c.priceLinks||[]).filter(safeURL).map((url,i)=>`<a class="price-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">바로가기 링크${c.priceLinks.length>1?' '+(i+1):''} ${icon('external')}</a>`).join('')}</div></section>${c.id.startsWith('custom-')?`<button class="text-btn" style="color:var(--danger)" data-action="delete-custom" data-id="${esc(c.id)}">${icon('trash')}직접 추가 항목 삭제</button>`:''}</div><footer class="dialog-foot"><button class="btn" data-action="edit" data-id="${esc(c.id)}">${icon('edit')}정보 수정</button>${ui.route==='catalog'?detailSelectionBox(c):`<button class="btn primary" data-action="toggle-selection" data-id="${esc(c.id)}" id="detail-selection-button"></button>`}</footer></div>`;updateDetail();showDialog('detail-dialog');}
+function openDetail(id,forBrowse=false){detailId=id;detailBrowse=forBrowse;const c=get(id,detailBrowse);if(!c)return;document.getElementById('detail-dialog').innerHTML=`<div class="dialog-layout"><header class="dialog-head"><h2 id="detail-dialog-title">강좌·교재 상세</h2><button class="icon-btn" data-action="close-dialog" data-dialog="detail-dialog" aria-label="상세 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="row wrap"><span class="badge orange">${subjectName(c.subject)}</span>${catalogCategories(c).map(label=>`<span class="badge">${esc(label)}</span>`).join('')}${releaseText(c)?'<span class="badge orange">'+esc(releaseText(c))+'</span>':''}${c.id.startsWith('custom-')?'<span class="badge">직접 추가</span>':''}</div>${c.status==='archived'?'<p class="detail-subnote">판매처에서 종료를 확인한 항목입니다.</p>':''}<h3 class="detail-title">${esc([offerTitle(c),c.bundledBookId&&c.componentLabel].filter(Boolean).join(' · '))}</h3><div class="detail-meta"><span>${esc(c.teacher||'저자 미정')}</span><span class="catalog-vendor">${vendorMark(c.store)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div><section class="detail-section"><h3 >영역</h3><div class="areas">${displayAreas(c).length?displayAreas(c).map(a=>`<span class="badge">${esc(a)}</span>`).join(''):'<span class="muted small">미지정</span>'}</div></section>${ui.route!=='catalog'&&c.selected?`<section class="detail-section"><div class="between"><h3>학습 월 <span class="muted small">2026–2027년</span></h3><button class="text-btn" data-action="clear-months" data-id="${esc(c.id)}" id="clear-months-button">월 지우기</button></div><div class="month-picker" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button data-action="toggle-month" data-id="${esc(c.id)}" data-month="${m}" aria-pressed="${c.months.includes(m)}" aria-label="${monthLabel(m,m===0)} 학습" data-detail-month="${m}">${monthLabel(m)}</button>`).join('')}</div><p class="detail-subnote">월을 누르면 현재 계획에 바로 반영됩니다.</p><p class="period-preview" id="period-preview" role="status" aria-atomic="true">${esc(monthsText(c.months))}</p></section>`:''}${lectureDetails(c)}${c.sessions?.length?`<section class="detail-section"><h3>개강 일정</h3>${c.sessions.map(session=>`<p>${esc(session)}</p>`).join('')}</section>`:''}<section class="detail-section"><h3>가격</h3><div class="price-full">${fullPrices(c)}</div>${c.store==='EBS'&&c.status==='scheduled'?'<p class="detail-subnote">권별 구성과 가격은 공개 후 반영합니다.</p>':''}<div class="detail-links">${orientationLink(c)}${(c.priceLinks||[]).filter(safeURL).map((url,i)=>`<a class="price-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">바로가기 링크${c.priceLinks.length>1?' '+(i+1):''} ${icon('external')}</a>`).join('')}</div></section>${c.id.startsWith('custom-')?`<button class="text-btn" style="color:var(--danger)" data-action="delete-custom" data-id="${esc(c.id)}">${icon('trash')}직접 추가 항목 삭제</button>`:''}</div><footer class="dialog-foot"><button class="btn" data-action="edit" data-id="${esc(c.id)}">${icon('edit')}정보 수정</button>${ui.route==='catalog'?detailSelectionBox(c):`<button class="btn primary" data-action="toggle-selection" data-id="${esc(c.id)}" id="detail-selection-button"></button>`}${ui.route!=='catalog'&&c.selected?'<button type="button" class="btn" data-action="close-dialog" data-dialog="detail-dialog">완료</button>':''}</footer></div>`;updateDetail();showDialog('detail-dialog');}
 function detailSelectionBox(c){
  return `<label class="detail-select-label" data-subject-color="${c.subject}"><input type="checkbox" id="detail-select-checkbox" data-select="${esc(c.id)}" ${detailBrowse?'data-browse':''} ${c.selected?'checked':''}>내 커리큘럼에 담기</label>`;
 }
-function updateDetail(){const c=get(detailId,detailBrowse);if(!c)return;const d=document.getElementById('detail-dialog');d.querySelectorAll('[data-detail-month]').forEach(b=>b.setAttribute('aria-pressed',String(c.months.includes(Number(b.dataset.detailMonth)))));const period=d.querySelector('#period-preview');if(period)period.textContent=monthsText(c.months);const clear=d.querySelector('#clear-months-button');if(clear)clear.disabled=!c.months.length;const checkbox=d.querySelector('#detail-select-checkbox');if(checkbox)checkbox.checked=c.selected;const btn=d.querySelector('#detail-selection-button');if(btn){btn.innerHTML=icon(c.selected?'check':'plus')+(c.selected?'선택됨 · 해제':'내 커리큘럼에 추가');btn.classList.toggle('soft',c.selected);btn.classList.toggle('primary',!c.selected);btn.setAttribute('aria-pressed',String(c.selected));}}
-function openForm(id){formEditId=id||null;if(id&&document.getElementById('detail-dialog').open)closeDialog('detail-dialog');const c=id?get(id):{name:'',subject:ui.subject==='all'?'ko':ui.subject,teacher:'',store:'',category:'',lecture:false,areas:[],price:'',priceLinks:[]};const cats=unique(all().map(x=>x.category));
+function updateDetail(monthsChanged=false){const c=get(detailId,detailBrowse);if(!c)return;const d=document.getElementById('detail-dialog');d.querySelectorAll('[data-detail-month]').forEach(b=>b.setAttribute('aria-pressed',String(c.months.includes(Number(b.dataset.detailMonth)))));const period=d.querySelector('#period-preview');if(period)period.textContent=(monthsChanged?'반영됨 · ':'')+monthsText(c.months);const clear=d.querySelector('#clear-months-button');if(clear)clear.disabled=!c.months.length;const checkbox=d.querySelector('#detail-select-checkbox');if(checkbox)checkbox.checked=c.selected;const btn=d.querySelector('#detail-selection-button');if(btn){btn.innerHTML=icon(c.selected?'check':'plus')+(c.selected?'선택됨 · 해제':'내 커리큘럼에 추가');btn.classList.toggle('soft',c.selected);btn.classList.toggle('primary',!c.selected);btn.setAttribute('aria-pressed',String(c.selected));}}
+function openForm(id){formEditId=id||null;const c=id?get(id):{name:'',subject:ui.subject==='all'?'ko':ui.subject,teacher:'',store:'',category:'',lecture:false,areas:[],price:'',priceLinks:[]};const cats=unique(all().map(x=>x.category));
  const costs=itemCosts(c,false);
  const exact=cost=>cost?.min!==undefined&&!cost.unknown&&cost.min===cost.max?String(cost.min):'';
  const tuition=exact(costs.tuition),book=exact(costs.books);
  const previousPrice=c.price&&(c.lecture&&!tuition||!book)?c.price:'';
- document.getElementById('form-dialog').innerHTML=`<form id="item-form" class="dialog-layout"><header class="dialog-head"><h2 id="form-dialog-title">${id?'항목 정보 수정':'강좌·교재 직접 추가'}</h2><button type="button" class="icon-btn" data-action="close-dialog" data-dialog="form-dialog" aria-label="입력 창 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="form-error" id="item-error" role="alert"></div><div class="form-grid"><label class="form-field full"><span>이름 <span class="required-mark" aria-hidden="true">*</span></span><input name="name" type="text" required maxlength="250" value="${esc(c.name)}" placeholder="강좌 또는 교재 이름" autofocus></label><label class="form-field"><span>과목 <span class="required-mark" aria-hidden="true">*</span></span><select name="subject" required>${SUBJECTS.map(s=>`<option value="${s.id}" ${c.subject===s.id?'selected':''}>${s.name}</option>`).join('')}</select></label><label class="form-field">분류<input name="category" type="text" maxlength="120" value="${esc(c.category)}" list="category-options" placeholder="선택 사항"><datalist id="category-options">${cats.map(v=>`<option value="${esc(v)}">`).join('')}</datalist></label><label class="form-field">강사·저자<input name="teacher" type="text" maxlength="120" value="${esc(c.teacher)}" placeholder="선택 사항"></label><label class="form-field">구매처<input name="store" type="text" maxlength="120" value="${esc(c.store)}" placeholder="선택 사항"></label><label class="form-field">강의 유무<select name="lecture"><option value="false" ${!c.lecture?'selected':''}>강의 없음</option><option value="true" ${c.lecture?'selected':''}>강의 있음</option></select></label><fieldset class="form-field form-areas full"><legend>영역</legend><div class="area-choices" data-area-choices>${areaChoices(c.subject,id?displayAreas(c):[])}</div></fieldset><label class="form-field"><span>강좌비 <span class="muted">원</span></span><input name="tuition" type="number" min="0" step="1" inputmode="numeric" placeholder="미정" value="${tuition}"></label><label class="form-field"><span>교재비 <span class="muted">원</span></span><input name="bookCost" type="number" min="0" step="1" inputmode="numeric" placeholder="미정" value="${book}"></label>${previousPrice?'<p class="form-price-original">현재 가격 · '+esc(previousPrice)+'</p>':''}<label class="form-field full">판매처 URL<input name="priceLink" type="url" value="${esc(c.priceLinks?.[0]||'')}" maxlength="2000" placeholder="https://… (선택 사항)"></label></div><p class="detail-subnote">${id?'수정 사항이 내 계획에 반영됩니다.':'추가한 항목은 내 커리큘럼에 담깁니다.'}</p></div><footer class="dialog-foot"><button type="button" class="btn" data-action="close-dialog" data-dialog="form-dialog">취소</button><button type="submit" class="btn primary">${id?'수정 저장':'추가'}</button></footer></form>`;
+ document.getElementById('form-dialog').innerHTML=`<form id="item-form" class="dialog-layout"><header class="dialog-head"><h2 id="form-dialog-title">${id?'항목 정보 수정':'강좌·교재 직접 추가'}</h2><button type="button" class="icon-btn" data-action="close-dialog" data-dialog="form-dialog" aria-label="입력 창 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="form-error" id="item-error" role="alert"></div><div class="form-grid"><label class="form-field full"><span>이름 <span class="required-mark" aria-hidden="true">*</span></span><input name="name" type="text" required maxlength="250" value="${esc(c.name)}" placeholder="강좌 또는 교재 이름" autofocus></label><label class="form-field"><span>과목 <span class="required-mark" aria-hidden="true">*</span></span><select name="subject" required>${SUBJECTS.map(s=>`<option value="${s.id}" ${c.subject===s.id?'selected':''}>${s.name}</option>`).join('')}</select></label><label class="form-field">분류<input name="category" type="text" maxlength="120" value="${esc(c.category)}" list="category-options" placeholder="선택 사항"><datalist id="category-options">${cats.map(v=>`<option value="${esc(v)}">`).join('')}</datalist></label><label class="form-field">강사·저자<input name="teacher" type="text" maxlength="120" value="${esc(c.teacher)}" placeholder="선택 사항"></label><label class="form-field">구매처<input name="store" type="text" maxlength="120" value="${esc(c.store)}" placeholder="선택 사항"></label><label class="form-field">강의 유무<select name="lecture"><option value="false" ${!c.lecture?'selected':''}>강의 없음</option><option value="true" ${c.lecture?'selected':''}>강의 있음</option></select></label><fieldset class="form-field form-areas full"><legend>영역</legend><div class="area-choices" data-area-choices>${areaChoices(c.subject,id?displayAreas(c):[])}</div></fieldset><label class="form-field"><span>강좌비 <span class="muted">(원)</span></span><input name="tuition" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${tuition}"></label><label class="form-field"><span>교재비 <span class="muted">(원)</span></span><input name="bookCost" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${book}"></label>${previousPrice?'<p class="form-price-original">현재 가격 · '+esc(formatPriceText(previousPrice))+'</p>':''}<label class="form-field full">판매처 URL<input name="priceLink" type="url" value="${esc(c.priceLinks?.[0]||'')}" maxlength="2000" placeholder="https://… (선택 사항)"></label></div><p class="detail-subnote">${id?'수정 사항이 내 계획에 반영됩니다.':'추가한 항목은 내 커리큘럼에 담깁니다.'}</p></div><footer class="dialog-foot"><button type="button" class="btn" data-action="close-dialog" data-dialog="form-dialog">취소</button><button type="submit" class="btn primary">${id?'수정 저장':'추가'}</button></footer></form>`;
  updateItemForm(document.getElementById('item-form'));
  showDialog('form-dialog');
 }
@@ -1817,7 +1838,10 @@ function submitItem(form){
  const price=updatePrice?amounts.join(' / '):existing.price;
  const patch={name,subject:String(d.get('subject')),teacher:String(d.get('teacher')).trim(),store:String(d.get('store')).trim(),category:String(d.get('category')).trim(),lecture,areas,price,priceLinks};
  let newId=id;if(id){change(id,patch);}else{newId='custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);state.custom.push({id:newId,...patch,selected:true,months:[]});persist();}
- closeDialog('form-dialog');render();openDetail(newId);toast(id?'내 계획의 항목 정보를 수정했습니다.':'새 항목을 추가했습니다.');
+ const returningToDetail=Boolean(id&&detailId===id&&document.getElementById('detail-dialog').open);
+ closeDialog('form-dialog');render();openDetail(newId,returningToDetail&&detailBrowse);
+ if(returningToDetail)document.querySelector('#detail-dialog [data-action="edit"]')?.focus({preventScroll:true});
+ toast(id?'내 계획의 항목 정보를 수정했습니다.':'새 항목을 추가했습니다.');
 }
 function confirmAction(title,body,label,fn,danger=false){pendingConfirm=fn;document.getElementById('confirm-dialog').innerHTML=`<div class="dialog-layout"><header class="dialog-head"><h2 id="confirm-dialog-title">${title}</h2><button class="icon-btn" data-action="close-dialog" data-dialog="confirm-dialog" aria-label="확인 창 닫기">${icon('close')}</button></header><div class="dialog-body confirm-body">${body}</div><footer class="dialog-foot"><button class="btn" data-action="close-dialog" data-dialog="confirm-dialog">취소</button><button class="btn ${danger?'danger':'primary'}" data-action="confirm" id="confirm-action">${label}</button></footer></div>`;showDialog('confirm-dialog');}
 function clearScope(){
@@ -1850,6 +1874,10 @@ document.addEventListener('click',e=>{
  else if(a==='category'){ui.category=b.dataset.value;ui.limit=CATALOG_PAGE_SIZE;render();}
  else if(a==='filters'){ui.advanced=!ui.advanced;render();}
  else if(a==='filters-reset'){Object.assign(ui,{teacher:'all',store:'all',lecture:'all',area:'all',limit:CATALOG_PAGE_SIZE});render();}
+ else if(a==='search-reset-all'){
+  Object.assign(ui,{query:'',teacher:'all',store:'all',lecture:'all',area:'all',limit:CATALOG_PAGE_SIZE});
+  render();document.getElementById('catalog-search')?.focus({preventScroll:true});
+ }
  else if(a==='search-clear'){
   const input=document.getElementById('catalog-search');
   input.value='';input.focus();updateCatalogQuery('');
@@ -2160,7 +2188,7 @@ function showAccountDialog(){
   panel.innerHTML=`<div class="account-guest"><div class="account-guest-header"><h2 id="account-dialog-title">계획을 계정에 저장</h2>${close}</div>
    <p>Google 계정으로 로그인하면 다른 기기에서 계획을 이어서 쓸 수 있습니다. 비로그인 계획은 다시 접속하면 초기화됩니다.</p>${status}
    <button class="btn primary account-google" data-action="google-sign-in">Google로 로그인</button>
-   <a class="privacy-link" href="./privacy.html">개인정보 안내</a></div>`;
+   <a class="privacy-link" href="./privacy.html" target="_blank" rel="noopener noreferrer" aria-label="개인정보 안내 (새 탭)">개인정보 안내</a></div>`;
  }
  if(!accountPanelOpen()){
   const anchor=document.getElementById('account-button');
