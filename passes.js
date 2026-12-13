@@ -190,9 +190,8 @@ function passPriceEdit(pass,scope){
 }
 
 function passLabel(pass){
- const replaceName=pass.books&&pass.label.startsWith(pass.store+' ')&&VENDOR_ICONS[pass.store];
- const name=replaceName?pass.label.slice(pass.store.length+1):pass.label;
- return `${VENDOR_ICONS[pass.store]?vendorMark(pass.store,Boolean(replaceName)):''}<span>${esc(name)}</span>`;
+ const logo=Object.hasOwn(VENDOR_ICONS,pass.store)?vendorMark(pass.store,false):'';
+ return `${logo}<span>${esc(pass.label)}</span>`;
 }
 
 function passControls(){
