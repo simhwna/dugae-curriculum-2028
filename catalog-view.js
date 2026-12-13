@@ -117,7 +117,7 @@ function releaseText(c){
 }
 function vendorMark(store,announce=true){
  const source=Object.hasOwn(VENDOR_ICONS,store)?VENDOR_ICONS[store]:null;
- return source?`<img class="vendor-icon" src="${source}" alt="${announce?esc(store):''}" title="${esc(store)}" width="18" height="18" referrerpolicy="no-referrer">`:esc(store);
+ return source?`<img class="vendor-icon" src="${source}" alt="${announce?esc(store):''}"${announce?'':' aria-hidden="true"'} title="${esc(store)}" width="18" height="18" referrerpolicy="no-referrer">`:esc(store);
 }
 function normalizeArea(s){
  return s.normalize('NFKC').toLowerCase().replace(/\s+/g,'').replace(/^확통$/,'확률과통계')
