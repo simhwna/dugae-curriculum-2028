@@ -1,0 +1,568 @@
+{
+ "id": "2026-12-14-lecture-durations",
+ "date": "2026-12-14",
+ "coverage": [
+  {
+   "source": "mega",
+   "scope": "2028 정규 강좌 본강 수강 시간 미표시분 일괄 등록",
+   "state": "partial",
+   "url": "https://www.megastudy.net/lecbookSearch/main.asp",
+   "note": "메가스터디 강좌 상세의 강의 목록에서 확인한 본강 실제 수강 시간을 완강 28개·미완강 34개 강좌에 등록했습니다. OT와 보충 영상은 제외했고, 전체 2028 강좌를 모두 조사한 것은 아닙니다."
+  },
+  {
+   "source": "etoos",
+   "scope": "2028 정규 강좌 본강 수강 시간 미표시분 일괄 등록",
+   "state": "partial",
+   "url": "https://www.etoos.com/lecture/TotalLecture.asp",
+   "note": "이투스 꼭잡공 강좌 상세의 본강 누적 수강 시간 9시간 4분을 등록했습니다."
+  }
+ ],
+ "items": [],
+ "lectureDetails": [
+  {
+   "itemId": "423d5368-c6db-81fb-bfad-cfdb79a17718",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=59949&TEC_CD=kingofmega",
+   "lessonCount": 26,
+   "durationSeconds": 55383,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "c41c5b80628dc5516052fd88d5f4c0ac",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60976&TEC_CD=pysyh0425",
+   "lessonCount": 12,
+   "durationSeconds": 24228,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "93f05bbab26e163f24f25ba95455fa13",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=56794&TEC_CD=pysyh0425",
+   "lessonCount": 7,
+   "durationSeconds": 12019,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "423d5368-c6db-81c6-865c-fdab67047b11",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=58394&MAKE_FLG=1&tec_cd=pysyh0425",
+   "lessonCount": 21,
+   "durationSeconds": 12954,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "423d5368-c6db-817a-bba0-e793d8720126",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60587&TEC_CD=hellohw2",
+   "lessonCount": 9,
+   "durationSeconds": 21504,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "5657e57de7b33f8fcb0a8064631757c7",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60653&TEC_CD=kasuwon2",
+   "lessonCount": 39,
+   "durationSeconds": 15794,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 8
+  },
+  {
+   "itemId": "3640fe78d9ebbdb21bbe331a497a5f8f",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=59852&TEC_CD=jjong3307",
+   "lessonCount": 42,
+   "durationSeconds": 62292,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 31
+  },
+  {
+   "itemId": "7de2a83b5c2ebdbf523f9f5c6e885027",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60693&TEC_CD=hnp42w",
+   "lessonCount": 19,
+   "durationSeconds": 63721,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 19
+  },
+  {
+   "itemId": "997a06f08130b33e19ef6f79dbcae702",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60627&TEC_CD=88tongsa",
+   "lessonCount": 25,
+   "durationSeconds": 24804,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 14
+  },
+  {
+   "itemId": "011a0a8d944adb76c86ed86324bd7cfe",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60707&TEC_CD=gkswhdcjf",
+   "lessonCount": 16,
+   "durationSeconds": 40125,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "41559f9c2fcc131b0bc97f45e73a9d57",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61130&TEC_CD=vudda77",
+   "lessonCount": 25,
+   "durationSeconds": 9520,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 3
+  },
+  {
+   "itemId": "7dbdc27a14ab37b618af040813b79327",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60687&TEC_CD=jnbsci",
+   "lessonCount": 80,
+   "durationSeconds": 138749,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 48
+  },
+  {
+   "itemId": "0b4c15ed23fa295635531534c77a36a5",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60688&TEC_CD=jnbsci",
+   "lessonCount": 50,
+   "durationSeconds": 38307,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 11
+  },
+  {
+   "itemId": "1ffb054c3672269822b84fdb25eb249b",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60662&TEC_CD=kodori15th",
+   "lessonCount": 60,
+   "durationSeconds": 51603,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 22
+  },
+  {
+   "itemId": "0fe1faff765397aa7209efc3bf96be67",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60689&TEC_CD=vudda77",
+   "lessonCount": 60,
+   "durationSeconds": 57754,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 22
+  },
+  {
+   "itemId": "f140209df6576cbbceb2ba444a408167",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60661&TEC_CD=wjddnwjd81",
+   "lessonCount": 45,
+   "durationSeconds": 3005,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 4
+  },
+  {
+   "itemId": "198eeb50b4bd1b93d929c6813cb809ac",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61096&TEC_CD=vudda77",
+   "lessonCount": 30,
+   "durationSeconds": 13858,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 6
+  },
+  {
+   "itemId": "917cd6e30b097cca01210ce361045df5",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60829&TEC_CD=sayyeah97",
+   "lessonCount": 13,
+   "durationSeconds": 44687,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "b4fbee371de2b2fb8c449d9c0f690d86",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60981&TEC_CD=sayyeah97",
+   "lessonCount": 22,
+   "durationSeconds": 48017,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 12
+  },
+  {
+   "itemId": "423d5368-c6db-8171-a32a-c6a5ad1f3977",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61000&TEC_CD=megatddo",
+   "lessonCount": 50,
+   "durationSeconds": 14539,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 44
+  },
+  {
+   "itemId": "29e2864b6567a6b8f641ea8987d958ec",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61226&TEC_CD=secondsense",
+   "lessonCount": 80,
+   "durationSeconds": 4252,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 7
+  },
+  {
+   "itemId": "4b285bb29e04917894ec36849cfc41a5",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60993&TEC_CD=secondsense",
+   "lessonCount": 60,
+   "durationSeconds": 9471,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 12
+  },
+  {
+   "itemId": "1ccf30d8040f1528b92f51a9b834470f",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60955&TEC_CD=suhyuneda3657",
+   "lessonCount": 40,
+   "durationSeconds": 12210,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 10
+  },
+  {
+   "itemId": "8b0157a14bab758d0887b1ad0492a710",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60958&TEC_CD=suhyuneda3657",
+   "lessonCount": 40,
+   "durationSeconds": 15563,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 13
+  },
+  {
+   "itemId": "71a27e0b2e613483c0e5f6e493ca6ee3",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61227&TEC_CD=suhyuneda3657",
+   "lessonCount": 11,
+   "durationSeconds": 16093,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "423d5368-c6db-81ce-a968-ef0d7330faf2",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60927&TEC_CD=kichery",
+   "lessonCount": 42,
+   "durationSeconds": 65427,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "423d5368-c6db-81d5-9e4d-f17325c3b808",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60907&TEC_CD=kichery",
+   "lessonCount": 30,
+   "durationSeconds": 44327,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "423d5368-c6db-812f-b742-f880770a64e7",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60999&TEC_CD=megatddo",
+   "lessonCount": 10,
+   "durationSeconds": 28154,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "8ea69336248ad4c3977e31c3c590f47c",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61098&TEC_CD=megatddo",
+   "lessonCount": 20,
+   "durationSeconds": 34414,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 10
+  },
+  {
+   "itemId": "509e6753667f01dcfab2bdddb98b3c61",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61041&TEC_CD=thedeok",
+   "lessonCount": 10,
+   "durationSeconds": 1435,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 1
+  },
+  {
+   "itemId": "afc60de732f75b3f67d9eada2e468115",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60928&TEC_CD=thedeok",
+   "lessonCount": 10,
+   "durationSeconds": 8965,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 5
+  },
+  {
+   "itemId": "93de94275955be3d5ee01440bc9f0880",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61039&TEC_CD=thedeok",
+   "lessonCount": 11,
+   "durationSeconds": 27219,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "e33a4e9798fc199394ea69ba10410444",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61040&TEC_CD=thedeok",
+   "lessonCount": 20,
+   "durationSeconds": 25496,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 10
+  },
+  {
+   "itemId": "9be7ee89d324a10a0980891e5e3a4d48",
+   "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=57593&MAKE_FLG=1&tec_cd=woojinmath",
+   "lessonCount": 12,
+   "durationSeconds": 38082,
+   "runtimeKind": "actual",
+   "completed": true,
+   "correctionConfirmed": true
+  },
+  {
+   "itemId": "e5369730133e6bae9a58751cb8cba5e7",
+   "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=57594&MAKE_FLG=1&tec_cd=woojinmath",
+   "lessonCount": 11,
+   "durationSeconds": 39992,
+   "runtimeKind": "actual",
+   "completed": true,
+   "correctionConfirmed": true
+  },
+  {
+   "itemId": "93fd48bf79b9a71d40d78956d49dd270",
+   "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=57595&MAKE_FLG=1&tec_cd=woojinmath",
+   "lessonCount": 10,
+   "durationSeconds": 34785,
+   "runtimeKind": "actual",
+   "completed": true,
+   "correctionConfirmed": true
+  },
+  {
+   "itemId": "b61bb0bc084199d9f67357f05797d88a",
+   "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=58809&MAKE_FLG=1&tec_cd=woojinmath",
+   "lessonCount": 8,
+   "durationSeconds": 29008,
+   "runtimeKind": "actual",
+   "completed": true,
+   "correctionConfirmed": true
+  },
+  {
+   "itemId": "c584a637365afdeb1ee9a7157668c8f2",
+   "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=58810&MAKE_FLG=1&tec_cd=woojinmath",
+   "lessonCount": 10,
+   "durationSeconds": 34836,
+   "runtimeKind": "actual",
+   "completed": true,
+   "correctionConfirmed": true
+  },
+  {
+   "itemId": "d275685fab50a5ad73a5565a0e82e550",
+   "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=58811&MAKE_FLG=1&tec_cd=woojinmath",
+   "lessonCount": 8,
+   "durationSeconds": 23727,
+   "runtimeKind": "actual",
+   "completed": true,
+   "correctionConfirmed": true
+  },
+  {
+   "itemId": "66845934c25da0bbbc6984585dfd3772",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60897&TEC_CD=kihyun6",
+   "lessonCount": 33,
+   "durationSeconds": 29996,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 7
+  },
+  {
+   "itemId": "26ce5102e97b62b2c05718cebf444b39",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60898&TEC_CD=kihyun6",
+   "lessonCount": 42,
+   "durationSeconds": 47315,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 11
+  },
+  {
+   "itemId": "3164ca754b1c9f103027bd679baa0e8a",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61045&TEC_CD=triptych",
+   "lessonCount": 20,
+   "durationSeconds": 32412,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 14
+  },
+  {
+   "itemId": "d9a5f0180fb29f47a7700ac518d13fe7",
+   "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=52477&MAKE_FLG=1&tec_cd=woojinmath",
+   "lessonCount": 43,
+   "durationSeconds": 101912,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "45fb0cbb198651ac28fb7aca772a012f",
+   "evidenceUrl": "https://www.megastudy.net/lecmain/mains/chr_detail/lecture_detailview.asp?CHR_CD=52478&MAKE_FLG=1&tec_cd=woojinmath",
+   "lessonCount": 51,
+   "durationSeconds": 142318,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "1b38218fc8e6059eb9be2a83d00e8eaa",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=58185&TEC_CD=bulbaiyang1",
+   "lessonCount": 23,
+   "durationSeconds": 81485,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "1d1fca884aba79a3c76aba40829dc1cb",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=59075&TEC_CD=bulbaiyang1",
+   "lessonCount": 26,
+   "durationSeconds": 98876,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "f78c612dcc6bf528268cea5306b43187",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60920&TEC_CD=megakse",
+   "lessonCount": 28,
+   "durationSeconds": 26500,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 11
+  },
+  {
+   "itemId": "e43f7a7dd221409141160b97472c8e91",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=59743&TEC_CD=megakse",
+   "lessonCount": 32,
+   "durationSeconds": 61672,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 26
+  },
+  {
+   "itemId": "afc071ad3c3fe1622ab116ff90df7061",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=55635&TEC_CD=megakse",
+   "lessonCount": 40,
+   "durationSeconds": 86849,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "e3f1f62ad1d084b451679521d555b7a7",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60303&TEC_CD=triptych",
+   "lessonCount": 14,
+   "durationSeconds": 19954,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "c3b0130c8cfed2b0eef8f6e182a5c923",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=58093&TEC_CD=triptych",
+   "lessonCount": 19,
+   "durationSeconds": 32448,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "77c8f6976ba2a87d0cb11ec974420ad6",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60893&TEC_CD=triptych",
+   "lessonCount": 19,
+   "durationSeconds": 39853,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "a835b190373fe3bbd6066c85ce31ba67",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60304&TEC_CD=triptych",
+   "lessonCount": 22,
+   "durationSeconds": 26848,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "3fc615ae4723c6367ed39aef46256e50",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60854&TEC_CD=goatyeon",
+   "lessonCount": 22,
+   "durationSeconds": 31712,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 13
+  },
+  {
+   "itemId": "312924aa38b8b5f29da6e42b9f66db9b",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60855&TEC_CD=goatyeon",
+   "lessonCount": 30,
+   "durationSeconds": 39393,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 15
+  },
+  {
+   "itemId": "b08a050cd7a2203b761070913aa612ba",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60856&TEC_CD=goatyeon",
+   "lessonCount": 24,
+   "durationSeconds": 26897,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 15
+  },
+  {
+   "itemId": "e5a8b124c37a73d3393096d39aad446d",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60857&TEC_CD=goatyeon",
+   "lessonCount": 27,
+   "durationSeconds": 30413,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 11
+  },
+  {
+   "itemId": "440ac9f0652c965e82c13eaafd477f83",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60858&TEC_CD=goatyeon",
+   "lessonCount": 33,
+   "durationSeconds": 95046,
+   "runtimeKind": "actual",
+   "completed": true
+  },
+  {
+   "itemId": "3f7c4322771d417603b540c38bba5de3",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60859&TEC_CD=goatyeon",
+   "lessonCount": 24,
+   "durationSeconds": 61988,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 21
+  },
+  {
+   "itemId": "d502b1c2651bd014481d73d9ffc9aed3",
+   "evidenceUrl": "https://www12.etoos.com/lecture/LectureDetailN.asp?LECTURE_ID=L71657",
+   "lessonCount": 16,
+   "durationSeconds": 32640,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 11
+  },
+  {
+   "itemId": "1c5b704bdac37fcc5057468a175dabf6",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60984&TEC_CD=ycmath",
+   "lessonCount": 25,
+   "durationSeconds": 53201,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 17
+  },
+  {
+   "itemId": "9b13cc0de525fb35d662ba617f000506",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61001&TEC_CD=ycmath",
+   "lessonCount": 27,
+   "durationSeconds": 49907,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 14
+  },
+  {
+   "itemId": "d7a0a78f58e6e10da1d36547ad1183ac",
+   "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61005&TEC_CD=ycmath",
+   "lessonCount": 20,
+   "durationSeconds": 11752,
+   "runtimeKind": "partial",
+   "completed": false,
+   "measuredLessons": 4
+  }
+ ]
+}
