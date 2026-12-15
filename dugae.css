@@ -33,7 +33,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .profile-links a { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; border-radius:8px; }
 .profile-links a:hover img { opacity:.8; }
 .profile-links img { display:block; }
-.sidebar-foot .profile-links { margin-bottom:10px; }
+.sidebar > .profile-links { margin:0 14px 6px; }
 .main-shell { display:flex; flex-direction:column; min-height:100dvh; }
 .main-shell > .topbar,.main-shell > .content,.main-shell > .site-footer { flex:none; }
 .main-shell > .content { width:100%; margin-block:0; }

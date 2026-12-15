@@ -110,7 +110,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .profile-links a { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; border-radius:8px; }
 .profile-links a:hover img { opacity:.8; }
 .profile-links img { display:block; }
-.sidebar-foot .profile-links { margin-bottom:10px; }
+.sidebar > .profile-links { margin:0 14px 6px; }
 .main-shell { display:flex; flex-direction:column; min-height:100dvh; }
 .main-shell > .topbar,.main-shell > .content,.main-shell > .site-footer { flex:none; }
 .main-shell > .content { width:100%; margin-block:0; }
@@ -563,12 +563,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   <a class="nav-item" href="#catalog">강좌·교재 탐색</a><a class="nav-item" href="#plan">내 커리큘럼</a><a class="nav-item" href="#annual">연간 로드맵</a><a class="nav-item" href="#monthly">월별 계획</a>
  </nav>
  <div class="sidebar-spacer"></div>
+ <nav class="profile-links" aria-label="두 개 채널">
+  <a href="https://app.notion.com/@du_gae" target="_blank" rel="noopener noreferrer" aria-label="두 개 노션 프로필 새 탭에서 열기" title="두 개 노션"><img src="./notion-profile-icon.svg" width="22" height="22" alt=""></a>
+  <a href="https://www.instagram.com/dugae_notion" target="_blank" rel="noopener noreferrer" aria-label="두 개 인스타그램 프로필 새 탭에서 열기" title="두 개 인스타그램"><img src="./instagram-profile-icon.svg" width="22" height="22" alt=""></a>
+ </nav>
  <nav id="utility-nav" aria-label="도움과 설정"><a class="nav-item" href="#help">사용 가이드</a></nav>
  <div class="sidebar-foot">
-  <nav class="profile-links" aria-label="두 개 채널">
-   <a href="https://app.notion.com/@du_gae" target="_blank" rel="noopener noreferrer" aria-label="두 개 노션 프로필 새 탭에서 열기" title="두 개 노션"><img src="./notion-profile-icon.svg" width="22" height="22" alt=""></a>
-   <a href="https://www.instagram.com/dugae_notion" target="_blank" rel="noopener noreferrer" aria-label="두 개 인스타그램 프로필 새 탭에서 열기" title="두 개 인스타그램"><img src="./instagram-profile-icon.svg" width="22" height="22" alt=""></a>
-  </nav>
   <div>© 2027 Dugae</div><a href="./privacy.html" target="_blank" rel="noopener noreferrer" aria-label="개인정보 안내 (새 탭)">개인정보 안내</a>
  </div>
 </aside>
