@@ -100,12 +100,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .btn.primary svg { color:currentColor; }
 .empty-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
 #detail-dialog .dialog-foot { flex-wrap:wrap; }
-.sidebar { padding-top:26px; background:#faf9f7; }
+.sidebar { padding-top:26px; background:#faf9f7; overflow-y:auto; }
 .brand { display:grid; gap:4px; padding:0 14px; margin:1px 0 30px; color:var(--ink); }
 .brand .brand-ko { color:inherit; font:750 29px/1.08 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; letter-spacing:-.095em; }
 .brand .brand-en { color:inherit; font:650 19px/1.1 system-ui,sans-serif; letter-spacing:-.055em; }
 .sidebar-foot { font-size:13px; line-height:1.6; }
-.sidebar-foot a { display:block; width:max-content; max-width:100%; margin-top:5px; color:var(--muted); }
+.sidebar-foot > a { display:block; width:max-content; max-width:100%; margin-top:5px; color:var(--muted); }
+.profile-links { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.profile-links a { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+.profile-links a:hover { background:var(--soft); border-color:var(--strong-line); }
+.profile-links img { display:block; }
+.sidebar-foot .profile-links { margin-bottom:10px; }
+.main-shell { display:flex; flex-direction:column; min-height:100dvh; }
+.main-shell > .topbar,.main-shell > .content,.main-shell > .site-footer { flex:none; }
+.main-shell > .content { width:100%; margin-block:0; }
+.site-footer { display:flex; justify-content:center; margin-block-start:auto; border-top:1px solid var(--line); padding:14px 12px 18px; }
 .nav-item.active { color:var(--accent-ink); }
 .sidebar .nav-item { column-gap:8px; padding-inline:10px; white-space:nowrap; }
 .sidebar .nav-item > .nav-count { flex:none; }
@@ -415,7 +424,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:990px) { .library-grid { grid-template-columns:1fr; } .month-selector { grid-template-columns:repeat(6,minmax(0,1fr)); } }
 @media(max-width:720px) {
  html { scrollbar-gutter:auto; }
- .main-shell { scrollbar-gutter:stable; }
+ .main-shell { min-height:0; scrollbar-gutter:stable; }
  body:has(dialog[open]) .main-shell { overflow-y:hidden; }
  .topbar { height:60px; padding-inline:12px; }
  .topbar .save-status { display:none; }
@@ -552,7 +561,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
  </nav>
  <div class="sidebar-spacer"></div>
  <nav id="utility-nav" aria-label="도움과 설정"><a class="nav-item" href="#help">사용 가이드</a></nav>
- <div class="sidebar-foot"><div>© 2027 Dugae</div><a href="./privacy.html" target="_blank" rel="noopener noreferrer" aria-label="개인정보 안내 (새 탭)">개인정보 안내</a></div>
+ <div class="sidebar-foot">
+  <nav class="profile-links" aria-label="두 개 채널">
+   <a href="https://app.notion.com/@du_gae" target="_blank" rel="noopener noreferrer" aria-label="두 개 노션 프로필 새 탭에서 열기" title="두 개 노션"><img src="./notion-profile-icon.svg" width="22" height="22" alt=""></a>
+   <a href="https://www.instagram.com/dugae_notion" target="_blank" rel="noopener noreferrer" aria-label="두 개 인스타그램 프로필 새 탭에서 열기" title="두 개 인스타그램"><img src="./instagram-profile-icon.svg" width="22" height="22" alt=""></a>
+  </nav>
+  <div>© 2027 Dugae</div><a href="./privacy.html" target="_blank" rel="noopener noreferrer" aria-label="개인정보 안내 (새 탭)">개인정보 안내</a>
+ </div>
 </aside>
 <div class="main-shell">
  <header class="topbar">
@@ -564,6 +579,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   <p id="catalog-loading" class="loading-status" role="status">강좌·교재 목록을 불러오는 중입니다.</p>
   <div class="loading-preview" aria-hidden="true"><div></div><div></div><div></div></div>
  </main>
+ <footer class="site-footer">
+  <nav class="profile-links" aria-label="두 개 채널">
+   <a href="https://app.notion.com/@du_gae" target="_blank" rel="noopener noreferrer" aria-label="두 개 노션 프로필 새 탭에서 열기" title="두 개 노션"><img src="./notion-profile-icon.svg" width="22" height="22" alt=""></a>
+   <a href="https://www.instagram.com/dugae_notion" target="_blank" rel="noopener noreferrer" aria-label="두 개 인스타그램 프로필 새 탭에서 열기" title="두 개 인스타그램"><img src="./instagram-profile-icon.svg" width="22" height="22" alt=""></a>
+  </nav>
+ </footer>
 </div>
 <nav id="mobile-nav" class="mobile-nav" aria-label="빠른 이동"></nav>
 <dialog id="detail-dialog" aria-labelledby="detail-dialog-title"></dialog>
