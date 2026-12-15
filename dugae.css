@@ -512,11 +512,11 @@ body:has(.tracker-promo[open]) { overflow:hidden; }
 }
 .tracker-promo-link:hover .tracker-promo-cta { background:#d9efc9; }
 .tracker-promo-preview {
-  min-width:0; overflow:hidden; background:#fff;
+  min-width:0; overflow:hidden; background:#e9eae6;
   height:clamp(152px, calc(80vh - 65px), 392px);
   height:clamp(152px, calc(80dvh - 65px), 392px);
 }
-.tracker-promo-shot { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
+.tracker-promo-shot { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
 .tracker-promo-actions {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
   padding:9px 18px; background:#fff; border-top:1px solid #e4e5e1;
