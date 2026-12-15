@@ -6,8 +6,8 @@ CATEGORIES = {
     "ko": ["개념/기초", "기출", "EBS", "N제/주간지", "파이널"],
     "ma": ["개념/기초", "실전 개념/스킬", "기출", "N제"],
     "en": ["기출", "EBS", "듣기", "단어", "문법", "독해"],
-    "so": ["개념/기초", "실전 개념/스킬", "기출", "N제"],
-    "sc": ["개념/기초", "실전 개념/스킬", "기출", "N제"],
+    "so": ["개념/기초", "실전 개념/스킬", "기출", "EBS", "N제"],
+    "sc": ["개념/기초", "실전 개념/스킬", "기출", "EBS", "N제"],
 }
 FILTER_AREAS = {
     "ko": ["독서와 작문", "문학", "화법과 언어"],
@@ -36,6 +36,7 @@ SUBJECT_NAMES = {
 
 EXAM_YEAR = re.compile(r"(?<!\d)20(?:27|28)(?!\d)\s*(?:학년도)?\s*(?:수능\s*대비|대비)?", re.I)
 EBS = re.compile(r"\bEBS\b|연계교재|수능\s*특강|수능\s*완성|수특|수완|RE\s*:\s*BS", re.I)
+EBS_LINKED_BOOK = re.compile(r"^(?:EBS\s+)?수능\s*(?:특강|완성)(?:\s|$)", re.I)
 PAST = re.compile(r"기출|수분감|강기분|새기분|기출생각집|한완기|평가원.{0,8}분석|PAST\s*PAPER", re.I)
 PRACTICE = re.compile(r"N\s*제|주간지|월간지|일일\s*학습|문제\s*풀이|문제집|DRILL|워드마스터.*TEST", re.I)
 FINAL = re.compile(r"파이널|\bFINAL\b|직전\s*정리|우기분|마무리", re.I)
@@ -55,8 +56,19 @@ def category_label(label):
     return "실전 개념/스킬" if label == "실전개념/스킬" else label
 
 
+def integrated_linked_book(item):
+    return (
+        item.get("subject") in {"so", "sc"}
+        and item.get("store") == "EBS"
+        and not item.get("lecture")
+        and EBS_LINKED_BOOK.match(normalized_title(item.get("name", ""))) is not None
+    )
+
+
 def category_for(item):
     subject = item.get("subject")
+    if integrated_linked_book(item):
+        return "EBS"
     if subject in {"ma", "so", "sc"} and re.search(r"기출\s*없는\s*기출", item.get("name", "")):
         return "N제"
     reviewed_category = item.get("categoryOverride")
@@ -101,6 +113,8 @@ def category_for(item):
 
 def categories_for(item, primary):
     subject = item.get("subject")
+    if integrated_linked_book(item):
+        return ["EBS"]
     allowed = CATEGORIES.get(subject, [])
     labels = {category_label(label) for label in item.get("categories", []) + item.get("reviewedCategories", [])}
     labels.add(primary)
@@ -118,8 +132,11 @@ def categories_for(item, primary):
             or EBS.search(name) and PRACTICE.search(name)
         ):
             labels.update(("EBS", "N제/주간지"))
-    if subject in {"so", "sc"} and re.search(r"개념편\s*\+\s*기출편|기출(?:문제로|로)\s*(?:보는\s*)?개념\s*완성", name):
-        labels.update(("개념/기초", "기출"))
+    if subject in {"so", "sc"}:
+        if EBS.search(name):
+            labels.add("EBS")
+        if re.search(r"개념편\s*\+\s*기출편|기출(?:문제로|로)\s*(?:보는\s*)?개념\s*완성", name):
+            labels.update(("개념/기초", "기출"))
     if subject == "en" and re.search(r"문법\s*독해|어법\s*[·&/+]\s*어휘", name):
         labels.update(("문법", "독해") if re.search(r"문법\s*독해", name) else ("문법", "단어"))
     if subject == "en" and primary == "기출" and item.get("store") == "시중 교재":

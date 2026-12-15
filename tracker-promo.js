@@ -1,5 +1,8 @@
 (() => {
   'use strict';
+  // Start the campaign at midnight in Korea, regardless of the visitor's time zone.
+  if (Date.now() < Date.parse('2027-01-01T00:00:00+09:00')) return;
+
   const popup = document.getElementById('tracker-promo');
   if (!popup || typeof popup.showModal !== 'function') return;
 
