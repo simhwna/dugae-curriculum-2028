@@ -107,14 +107,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .sidebar-foot { font-size:13px; line-height:1.6; }
 .sidebar-foot > a { display:block; width:max-content; max-width:100%; margin-top:5px; color:var(--muted); }
 .profile-links { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-.profile-links a { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
-.profile-links a:hover { background:var(--soft); border-color:var(--strong-line); }
+.profile-links a { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; border-radius:8px; }
+.profile-links a:hover img { opacity:.8; }
 .profile-links img { display:block; }
 .sidebar-foot .profile-links { margin-bottom:10px; }
 .main-shell { display:flex; flex-direction:column; min-height:100dvh; }
 .main-shell > .topbar,.main-shell > .content,.main-shell > .site-footer { flex:none; }
 .main-shell > .content { width:100%; margin-block:0; }
 .site-footer { display:flex; justify-content:center; margin-block-start:auto; border-top:1px solid var(--line); padding:14px 12px 18px; }
+.main-shell:has(.catalog-footer-actions .profile-links) > .site-footer { display:none; }
 .nav-item.active { color:var(--accent-ink); }
 .sidebar .nav-item { column-gap:8px; padding-inline:10px; white-space:nowrap; }
 .sidebar .nav-item > .nav-count { flex:none; }
@@ -546,6 +547,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 .catalog-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .catalog-footer .source-note { margin:0; }
+.catalog-footer-actions { display:flex; align-items:center; gap:8px; margin-inline-start:auto; }
+.catalog-footer-actions .profile-links { flex-wrap:nowrap; }
 .catalog-footer .btn { min-height:36px; font-size:13px; }
 
 </style>
@@ -1705,7 +1708,7 @@ function catalogView(){
   <div class="results-meta"><span id="catalog-result-count" role="status">${groups.length}개 항목</span></div>
   ${categoryTabs()}
   <div id="catalog-results">${catalogResults(groups)}</div>
-  <div class="catalog-footer"><p class="source-note"><a href="./data/verified-courses.csv" target="_blank" rel="noopener noreferrer" title="공식 출처 목록">업데이트: ${esc(CATALOG.reviewedOn)}</a></p>${feedbackButton()}</div>
+  <div class="catalog-footer"><p class="source-note"><a href="./data/verified-courses.csv" target="_blank" rel="noopener noreferrer" title="공식 출처 목록">업데이트: ${esc(CATALOG.reviewedOn)}</a></p><div class="catalog-footer-actions">${document.querySelector('.site-footer .profile-links')?.outerHTML||''}${feedbackButton()}</div></div>
  </section>${rail()}</div>`;
 }
 function planCard(c){return `<article class="plan-card" data-subject-color="${c.subject}"><div><h3><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></h3><div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span><span>${esc(c.teacher||'저자 미정')}</span><span class="divider-dot">${esc(c.category)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div>${priceDisplay(c)}</div><div class="plan-period"><button class="month-pill ${c.months.length?'':'unset'}" data-action="detail" data-id="${esc(c.id)}" title="${esc(monthsText(c.months))}" aria-label="${esc(offerTitle(c)+' 학습 월: '+monthsText(c.months))}"><span>${esc(planMonthsBadge(c.months))}</span></button></div><button class="icon-btn" data-action="remove" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 선택 해제">${icon('close')}</button></article>`;}

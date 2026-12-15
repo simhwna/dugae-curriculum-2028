@@ -294,7 +294,7 @@ function catalogView(){
   <div class="results-meta"><span id="catalog-result-count" role="status">${groups.length}개 항목</span></div>
   ${categoryTabs()}
   <div id="catalog-results">${catalogResults(groups)}</div>
-  <div class="catalog-footer"><p class="source-note"><a href="./data/verified-courses.csv" target="_blank" rel="noopener noreferrer" title="공식 출처 목록">업데이트: ${esc(CATALOG.reviewedOn)}</a></p>${feedbackButton()}</div>
+  <div class="catalog-footer"><p class="source-note"><a href="./data/verified-courses.csv" target="_blank" rel="noopener noreferrer" title="공식 출처 목록">업데이트: ${esc(CATALOG.reviewedOn)}</a></p><div class="catalog-footer-actions">${document.querySelector('.site-footer .profile-links')?.outerHTML||''}${feedbackButton()}</div></div>
  </section>${rail()}</div>`;
 }
 function planCard(c){return `<article class="plan-card" data-subject-color="${c.subject}"><div><h3><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button></h3><div class="course-meta"><span class="catalog-vendor">${vendorMark(c.store)}</span><span>${esc(c.teacher||'저자 미정')}</span><span class="divider-dot">${esc(c.category)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div>${priceDisplay(c)}</div><div class="plan-period"><button class="month-pill ${c.months.length?'':'unset'}" data-action="detail" data-id="${esc(c.id)}" title="${esc(monthsText(c.months))}" aria-label="${esc(offerTitle(c)+' 학습 월: '+monthsText(c.months))}"><span>${esc(planMonthsBadge(c.months))}</span></button></div><button class="icon-btn" data-action="remove" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 선택 해제">${icon('close')}</button></article>`;}
