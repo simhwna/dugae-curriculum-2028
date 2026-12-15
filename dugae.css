@@ -473,3 +473,53 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .catalog-footer-actions { display:flex; align-items:center; gap:8px; margin-inline-start:auto; }
 .catalog-footer-actions .profile-links { flex-wrap:nowrap; }
 .catalog-footer .btn { min-height:36px; font-size:13px; }
+
+/* First-visit template promotion */
+.tracker-promo {
+  width:min(560px, calc(100% - 32px)); max-width:none;
+  max-height:calc(100dvh - 32px); margin:auto; padding:0;
+  color:var(--ink); background:var(--surface); border:1px solid var(--line);
+  border-radius:12px; box-shadow:0 14px 48px #24190f30;
+  overscroll-behavior:contain;
+}
+.tracker-promo::backdrop { background:#27201b73; backdrop-filter:none; }
+body:has(.tracker-promo[open]) { overflow:hidden; }
+.tracker-promo-link, .tracker-promo-link:hover {
+  display:block; padding:24px; text-decoration:none;
+  color:#34291f; background:#fbefe4;
+}
+.tracker-promo-link:hover { background:#f8eadc; }
+.tracker-promo-link:focus-visible { outline:2px solid #8f4317; outline-offset:-4px; }
+.tracker-promo-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.tracker-promo-heading h2 {
+  margin:0; font-size:clamp(21px, 5.6vw, 29px); line-height:1.28;
+  letter-spacing:-.035em; font-weight:750; word-break:keep-all; text-wrap:balance;
+}
+.tracker-promo-out {
+  display:grid; place-items:center; flex:0 0 32px; height:32px;
+  border:1px solid #be8f70; border-radius:8px; background:#fff8f1; color:#8f4317;
+}
+.tracker-promo-preview { display:grid; grid-template-columns:minmax(0, 1.79fr) minmax(0, 1fr); gap:10px; }
+.tracker-promo-shot {
+  display:block; width:100%; height:auto; min-width:0;
+  border:1px solid #d9cbbf; border-radius:8px; background:#fff;
+}
+.tracker-promo-actions {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  padding:12px 20px; border-top:1px solid var(--line);
+}
+.tracker-promo-actions button {
+  min-height:44px; padding:0 12px; border:1px solid transparent; border-radius:8px;
+  background:transparent; color:#59514a; font:inherit; font-size:14px;
+  font-weight:650; line-height:1.2; cursor:pointer;
+}
+.tracker-promo-actions button:hover { background:#f6f2ee; }
+.tracker-promo-actions [data-promo-close] { min-width:68px; border-color:#bc8f72; background:#fbeadc; color:#78390f; }
+.tracker-promo-actions [data-promo-close]:hover { background:#f6decb; }
+.tracker-promo-actions button:focus-visible { outline:2px solid #8f4317; outline-offset:2px; }
+@media (max-width:480px) {
+  .tracker-promo-link { padding:18px; }
+  .tracker-promo-heading { gap:8px; margin-bottom:14px; }
+  .tracker-promo-preview { gap:8px; }
+  .tracker-promo-actions { padding:10px 14px; }
+}

@@ -11,6 +11,7 @@
 <meta name="google-site-verification" content="z4szahbZPYG_1VTYMa_WaSBEGl6L4c1yn1ehVTG-jLo">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="./dugae-icon.svg?v=3e3e35eb" type="image/svg+xml">
+<script src="./tracker-promo.js" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="두 개 Dugae">
@@ -120,6 +121,22 @@ __DUGAE_STYLE__
 <dialog id="confirm-dialog" aria-labelledby="confirm-dialog-title"></dialog>
 <dialog id="account-dialog" class="account-panel" aria-labelledby="account-dialog-title"></dialog>
 <dialog id="pass-price-dialog" aria-labelledby="pass-price-title"></dialog>
+<dialog id="tracker-promo" class="tracker-promo" aria-labelledby="tracker-promo-title">
+ <a class="tracker-promo-link" href="https://app.notion.com/ko-kr/templates/ultimate-csat-tracker-2028" target="_blank" rel="noopener noreferrer" aria-label="2028 수능 대비 노션 템플릿 출시! 노션 마켓플레이스 새 탭에서 열기">
+  <div class="tracker-promo-heading">
+   <h2 id="tracker-promo-title">2028 수능 대비 노션 템플릿 출시!</h2>
+   <span class="tracker-promo-out" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></span>
+  </div>
+  <div class="tracker-promo-preview">
+   <img class="tracker-promo-shot" src="./tracker-promo-trend.svg" width="900" height="562" loading="lazy" decoding="async" alt="과목별 모의고사 성적 추이 그래프">
+   <img class="tracker-promo-shot" src="./tracker-promo-records.svg" width="504" height="562" loading="lazy" decoding="async" alt="국어 모의고사 기록과 등급 표">
+  </div>
+ </a>
+ <div class="tracker-promo-actions">
+  <button type="button" data-promo-hide-today>오늘 하루 보지 않기</button>
+  <button type="button" data-promo-close autofocus>닫기</button>
+ </div>
+</dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>__APP_CODE__</script>
 </body>
