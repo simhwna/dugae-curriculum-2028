@@ -24,9 +24,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .empty-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
 #detail-dialog .dialog-foot { flex-wrap:wrap; }
 .sidebar { padding-top:26px; background:#faf9f7; overflow-y:auto; }
-.brand { display:grid; gap:4px; padding:0 14px; margin:1px 0 30px; color:var(--ink); }
+.brand { display:grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 4px 8px; padding:0 14px; margin:1px 0 30px; color:var(--ink); }
 .brand .brand-ko { color:inherit; font:750 29px/1.08 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; letter-spacing:-.095em; }
-.brand .brand-en { color:inherit; font:650 19px/1.1 system-ui,sans-serif; letter-spacing:-.055em; }
+.brand .brand-en { grid-column: 2; color:inherit; font:650 19px/1.1 system-ui,sans-serif; letter-spacing:-.055em; }
 .sidebar-foot { font-size:13px; line-height:1.6; }
 .sidebar-foot > a { display:block; width:max-content; max-width:100%; margin-top:5px; color:var(--muted); }
 .profile-links { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }

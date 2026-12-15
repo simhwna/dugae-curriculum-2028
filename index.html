@@ -10,7 +10,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="z4szahbZPYG_1VTYMa_WaSBEGl6L4c1yn1ehVTG-jLo">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="./dugae-icon.svg" type="image/svg+xml">
+<link rel="icon" href="./dugae-icon.svg?v=3e3e35eb" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="두 개 Dugae">
@@ -101,9 +101,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .empty-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
 #detail-dialog .dialog-foot { flex-wrap:wrap; }
 .sidebar { padding-top:26px; background:#faf9f7; overflow-y:auto; }
-.brand { display:grid; gap:4px; padding:0 14px; margin:1px 0 30px; color:var(--ink); }
+.brand { display:grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 4px 8px; padding:0 14px; margin:1px 0 30px; color:var(--ink); }
 .brand .brand-ko { color:inherit; font:750 29px/1.08 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; letter-spacing:-.095em; }
-.brand .brand-en { color:inherit; font:650 19px/1.1 system-ui,sans-serif; letter-spacing:-.055em; }
+.brand .brand-en { grid-column: 2; color:inherit; font:650 19px/1.1 system-ui,sans-serif; letter-spacing:-.055em; }
 .sidebar-foot { font-size:13px; line-height:1.6; }
 .sidebar-foot > a { display:block; width:max-content; max-width:100%; margin-top:5px; color:var(--muted); }
 .profile-links { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
@@ -558,7 +558,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <div id="menu-backdrop" class="menu-backdrop" data-action="close-menu"></div>
 <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
  <button class="icon-btn menu-close" id="close-menu-button" data-action="close-menu" aria-label="메뉴 닫기"></button>
- <div class="brand"><span class="brand-ko">두 개</span><span class="brand-en">Dugae</span></div>
+ <div class="brand"><img class="brand-avatar" src="./dugae-sidebar-avatar.svg" width="26" height="26" alt=""><span class="brand-ko">두 개</span><span class="brand-en">Dugae</span></div>
  <nav id="desktop-nav" aria-label="플래너 메뉴">
   <a class="nav-item" href="#catalog">강좌·교재 탐색</a><a class="nav-item" href="#plan">내 커리큘럼</a><a class="nav-item" href="#annual">연간 로드맵</a><a class="nav-item" href="#monthly">월별 계획</a>
  </nav>
