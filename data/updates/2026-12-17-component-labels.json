@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-17-component-labels",
+  "date": "2026-12-17",
+  "coverage": [
+    {
+      "source": "etoos",
+      "scope": "2028 이투스 신규 강좌와 주교재의 구성 표기 재확인",
+      "state": "partial",
+      "url": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-17",
+      "note": "공식 강좌 상세의 교재정보에 주교재로 명시된 교재를 본교재로 표시해 강좌와 한 체크박스로 묶이게 정리했습니다."
+    }
+  ],
+  "items": [],
+  "catalogReviews": [
+    {
+      "itemId": "b8f5cccc71c78968e3e6aa93c81160f8",
+      "componentLabel": "본교재",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71827",
+      "note": "완노탈출 개념첫단계 미적분1 강좌의 공식 주교재입니다. 강좌와 한 체크박스로 보이도록 본교재로 표시합니다."
+    },
+    {
+      "itemId": "543f88e3b8910eeaa2326e9a6c3ae21e",
+      "componentLabel": "본교재",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71826",
+      "note": "원앤투 실전 미적분1 강좌의 공식 주교재입니다. 강좌와 한 체크박스로 보이도록 본교재로 표시합니다."
+    },
+    {
+      "itemId": "ee03c773d1ab9714eee01fea4146db18",
+      "componentLabel": "본교재",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71778",
+      "note": "김동하 구문 MASTER 강좌의 공식 주교재입니다. 강좌와 한 체크박스로 보이도록 본교재로 표시합니다."
+    },
+    {
+      "itemId": "9ea6ca8a471a6aa7041894dbbe0489a3",
+      "componentLabel": "본교재",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71672",
+      "note": "JUST THIS 개념완성 통합사회2 강좌의 공식 주교재입니다. 강좌와 한 체크박스로 보이도록 본교재로 표시합니다."
+    }
+  ]
+}
