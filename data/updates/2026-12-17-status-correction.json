@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-17-status-correction",
+  "date": "2026-12-17",
+  "coverage": [
+    {
+      "source": "etoos",
+      "scope": "2028 이투스 12월 개강·입고 완료 항목 상태 재확인",
+      "state": "partial",
+      "url": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-17",
+      "note": "공식 새강좌&새교재 목록에서 12월 14일 개강·입고 완료로 표시된 김성호 킬픽(대수)-삼각함수 강좌와 최하나 원픽 [확률과통계] 교재를 판매 중으로 바로잡았습니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "etoos",
+      "sourceKey": "김성호:[개념] New 2028 킬픽(대수)-삼각함수",
+      "existingId": "85a8a8830d7967daf33ffc64ad64fd0b",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "[개념] New 2028 킬픽(대수)-삼각함수",
+      "teacher": "김성호",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71811",
+      "releaseOn": "2026-12-14",
+      "evidenceNote": "공식 새강좌 목록에서 2026년 12월 14일 개강 완료로 표시되어 판매 중으로 바로잡았습니다."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35119",
+      "existingId": "ac59474a5741ab8a24f0f2824eb26e3f",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "New 2028 원픽 [확률과통계]",
+      "teacher": "최하나",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35119",
+      "releaseOn": "2026-12-14",
+      "evidenceNote": "공식 새교재 목록에서 2026년 12월 14일 입고 완료로 표시되어 판매 중으로 바로잡았습니다."
+    }
+  ]
+}
