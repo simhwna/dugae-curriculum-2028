@@ -1,0 +1,951 @@
+{
+  "id": "2026-12-17-mid-december-updates",
+  "date": "2026-12-17",
+  "coverage": [
+    {
+      "source": "etoos",
+      "scope": "2028 이투스 새강좌·새교재 12월 전체 목록",
+      "state": "complete",
+      "url": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-17",
+      "note": "공식 12월 새강좌&새교재 목록을 개강완료·입고완료·알림신청 표기까지 확인했습니다. 12월 14~17일 개강·입고분 가운데 2028 수능 5과목 정규 과정을 반영하고, 모의고사·진로선택·한국사·세계사·내신 과정은 제외했습니다."
+    },
+    {
+      "source": "mega",
+      "scope": "2028 메가스터디 12월 교재 입고 일정",
+      "state": "complete",
+      "url": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "note": "공식 12월 입고 교재 일정에서 2026년 12월 17일~30일 2028학년도 항목을 확인했습니다. 12월 17일 입고분은 판매 중으로, 이후 일정은 출시 예정일로 반영했습니다. 신규 개강 강좌 목록은 이 페이지에 없어 강좌 조사는 포함하지 않았습니다."
+    },
+    {
+      "source": "daesung",
+      "scope": "2028 대성마이맥 신규 강좌·교재 업데이트(12월 하순)",
+      "state": "partial",
+      "url": "https://www.mimacstudy.com/main/main.ds",
+      "note": "공식 신규 강좌·교재 업데이트 20건씩을 확인했습니다. 12월 14일 한석원 기출분석 교재 3종을 판매 중으로 갱신하고, 12월 17일 예정인 정상모 Reborn 과정과 교재를 추가했습니다. 12월 11일 공개된 홍지운 구원의 서막 2028 과정과 2027 내신 과정은 이번 범위에서 제외했습니다."
+    },
+    {
+      "source": "books",
+      "scope": "2028 시대인재북스 전체 도서 최신순 신규",
+      "state": "unavailable",
+      "url": "https://www.sdijbooks.com/books/main",
+      "note": "2026-12-17 04:00~06:00 서버 점검 안내 페이지만 표시되어 도서 목록을 확인하지 못했습니다."
+    },
+    {
+      "source": "ebs",
+      "scope": "2028 수능특강·수능완성 연계 교재 로드맵 재확인",
+      "state": "partial",
+      "url": "https://book.ebs.co.kr/roadmap/high",
+      "note": "고교 교재 로드맵이 2027년 기준으로 유지되고 있으며 2028 수능특강 개별 권·가격과 수능완성 출간일은 공개되지 않았습니다."
+    },
+    {
+      "source": "mive",
+      "scope": "2028 대성인라이브 고3·N수 개강 목록",
+      "state": "unavailable",
+      "url": "https://www.mimacstudy.com/mive/miveMain.ds",
+      "note": "공식 페이지에 2027 대인라 안내만 있고 2028 개강·접수 목록은 공개되지 않았습니다."
+    },
+    {
+      "source": "yigam",
+      "scope": "2028 이감 올인원 패키지 판매가 재확인",
+      "state": "partial",
+      "url": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "note": "정가 408,000원에 할인적용가 387,600원이 그대로 표시되어 변동이 없습니다."
+    },
+    {
+      "source": "sdijlive",
+      "scope": "2028 시대인재 라이브 고3 겨울 정규·서바이벌 개강 일정",
+      "state": "partial",
+      "url": "https://www.sdijon.com/course/curriculum",
+      "note": "공개 고3 시간표에 겨울 정규·서바이벌 과정이 2026년 12월 25일~2027년 1월 11일 개강으로 표시됩니다. 기존 등록 항목과의 개별 대조와 개강일 반영은 이번 범위에 포함하지 않았습니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "etoos",
+      "sourceKey": "L71827",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "완노탈출 개념첫단계 미적분1",
+      "teacher": "최하나",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71827",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "areas": [
+        "미적분1"
+      ],
+      "filterAreas": [
+        "미적분1"
+      ],
+      "price": "강좌 40,000원 / 교재 7,000원",
+      "releaseOn": "2026-12-14",
+      "lessonCount": 11,
+      "componentGroup": "etoos-wannotal-mijeok1",
+      "componentLabel": "강좌",
+      "mainBookId": "b8f5cccc71c78968e3e6aa93c81160f8",
+      "otUrl": "https://freevod.etoos.com/qr/03/200523/L71827_00_ehd.mp4",
+      "evidenceNote": "공식 새강좌 목록에서 2026년 12월 14일 개강 완료. 50분씩 총 11강이며 강좌 40,000원, 주교재 7,000원은 별도 판매합니다.",
+      "lectureDetail": {
+        "summary": "미적분Ⅰ의 극한·미분·적분 기본 연산을 11강으로 처음부터 익히는 기초입문 강좌입니다.",
+        "lessonCount": 11,
+        "durationSeconds": 33000,
+        "runtimeKind": "estimate"
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35529",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "완노탈출 미적분1",
+      "teacher": "최하나",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35529",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "areas": [
+        "미적분1"
+      ],
+      "filterAreas": [
+        "미적분1"
+      ],
+      "price": "교재 7,000원",
+      "releaseOn": "2026-12-16",
+      "componentGroup": "etoos-wannotal-mijeok1",
+      "componentLabel": "주교재",
+      "evidenceNote": "공식 새교재 목록에서 2026년 12월 16일 입고 완료. 개념·유형·스스로 풀기 3단계 구성, 판매가 7,000원."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71826",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "원앤투 실전 미적분1",
+      "teacher": "최하나",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71826",
+      "category": "기출",
+      "categories": [
+        "기출"
+      ],
+      "areas": [
+        "미적분1"
+      ],
+      "filterAreas": [
+        "미적분1"
+      ],
+      "price": "강좌 124,000원 / 교재 20,000원",
+      "releaseOn": "2026-12-15",
+      "lessonCount": 33,
+      "componentGroup": "etoos-one-two-mijeok1",
+      "componentLabel": "강좌",
+      "mainBookId": "543f88e3b8910eeaa2326e9a6c3ae21e",
+      "evidenceNote": "공식 새강좌 목록에서 2026년 12월 15일 개강 완료. 70분씩 총 33강이며 강좌 124,000원, 주교재 20,000원은 별도 판매합니다.",
+      "lectureDetail": {
+        "summary": "2003~2027학년도 수능·평가원·교육청 4점 기출을 미적분Ⅰ 범위로 선별해 유형과 킬러로 나눈 실전 기출 강좌입니다.",
+        "lessonCount": 33,
+        "durationSeconds": 138600,
+        "runtimeKind": "estimate"
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35528",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "원앤투기출 미적분1",
+      "teacher": "최하나",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35528",
+      "category": "기출",
+      "categories": [
+        "기출"
+      ],
+      "areas": [
+        "미적분1"
+      ],
+      "filterAreas": [
+        "미적분1"
+      ],
+      "price": "교재 20,000원",
+      "releaseOn": "2026-12-16",
+      "componentGroup": "etoos-one-two-mijeok1",
+      "componentLabel": "주교재",
+      "evidenceNote": "공식 새교재 목록에서 2026년 12월 16일 입고 완료. STEP2 4점과 STEP3 킬러 약 310문항, 판매가 20,000원."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71778",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "김동하 구문 MASTER",
+      "teacher": "김동하",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71778",
+      "category": "독해",
+      "categories": [
+        "독해"
+      ],
+      "areas": [
+        "독해"
+      ],
+      "filterAreas": [
+        "독해"
+      ],
+      "price": "강좌 129,000원",
+      "releaseOn": "2026-12-15",
+      "lessonCount": 38,
+      "componentGroup": "etoos-kimdongha-gumun-master",
+      "componentLabel": "강좌",
+      "mainBookId": "ee03c773d1ab9714eee01fea4146db18",
+      "otUrl": "https://freevod.etoos.com/qr/03/200536/L71778_00_ehd.mp4",
+      "evidenceNote": "공식 새강좌 목록에서 2026년 12월 15일 개강 완료. 40분씩 총 38강, 강좌 129,000원이며 주교재는 12월 30일 입고 예정으로 가격 미정입니다.",
+      "lectureDetail": {
+        "summary": "기본 문장부터 수능 기출 구문까지 38강으로 문장 구조를 잡는 독해 기본기 강좌입니다.",
+        "lessonCount": 38,
+        "durationSeconds": 89460,
+        "runtimeKind": "partial",
+        "measuredLessons": 38
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35530",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "김동하 구문 MASTER",
+      "teacher": "김동하",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35530",
+      "category": "독해",
+      "categories": [
+        "독해"
+      ],
+      "areas": [
+        "독해"
+      ],
+      "filterAreas": [
+        "독해"
+      ],
+      "releaseOn": "2026-12-30",
+      "componentGroup": "etoos-kimdongha-gumun-master",
+      "componentLabel": "주교재",
+      "evidenceNote": "공식 새교재 목록의 2026년 12월 30일 입고 예정 주교재. 교재비 미정, 단독구매 가능."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71672",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "JUST THIS 개념완성 통합사회2",
+      "teacher": "김현수",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71672",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "areas": [
+        "통합사회2"
+      ],
+      "filterAreas": [
+        "윤리",
+        "지리",
+        "경제",
+        "법/사회"
+      ],
+      "offerArea": "통합사회2",
+      "price": "강좌 80,000원 / 교재 25,000원",
+      "releaseOn": "2026-12-15",
+      "lessonCount": 15,
+      "componentGroup": "etoos-justthis-society2",
+      "componentLabel": "강좌",
+      "mainBookId": "9ea6ca8a471a6aa7041894dbbe0489a3",
+      "evidenceNote": "공식 새강좌 목록에서 2026년 12월 15일 개강 완료. 60분씩 총 15강이며 강좌 80,000원, 주교재 25,000원은 별도 판매합니다.",
+      "lectureDetail": {
+        "summary": "2028 수능 통합사회2 전 범위를 15강으로 정리하고 교재 한 권에 단권화하는 개념 강좌입니다.",
+        "lessonCount": 15,
+        "durationSeconds": 54000,
+        "runtimeKind": "estimate"
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35113",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "JUST THIS 개념완성 통합사회2",
+      "teacher": "김현수",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35113",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "areas": [
+        "통합사회2"
+      ],
+      "filterAreas": [
+        "윤리",
+        "지리",
+        "경제",
+        "법/사회"
+      ],
+      "offerArea": "통합사회2",
+      "price": "교재 25,000원",
+      "releaseOn": "2026-12-15",
+      "componentGroup": "etoos-justthis-society2",
+      "componentLabel": "주교재",
+      "evidenceNote": "공식 새교재 목록에서 2026년 12월 15일 입고 완료. 판매가 25,000원."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71809",
+      "existingId": "2424b1e7bd3cb140992d082b922527bd",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "New 2028 서아쌤의 문법독해",
+      "teacher": "최서아",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71809",
+      "evidenceNote": "공식 새강좌 목록에서 2026년 12월 15일 개강 완료, 수강 신청 가능."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35481",
+      "existingId": "f0bb19f8c351e5cfa897869289d18bbc",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "New 2028 서아쌤의 문법독해",
+      "teacher": "최서아",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35481",
+      "evidenceNote": "공식 새교재 목록에서 2026년 12월 11일 입고 완료."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71789",
+      "existingId": "f558163bbf062d2c926e6c2f95696d06",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "NEW2028 보카바이블- 워드마스터 수능2000(26개정)",
+      "teacher": "그레이스",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71789",
+      "evidenceNote": "공식 새강좌 목록에서 2026년 12월 15일 개강 완료, 수강 신청 가능."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:양서현:course:BOOSTER 기출:",
+      "existingId": "7d9074fdc63ec5e78e95668bab4ec950",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "BOOSTER 기출",
+      "teacher": "양서현",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71828",
+      "evidenceNote": "공식 새강좌 목록에서 2026년 12월 15일 개강 완료, 수강 신청 가능."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35493",
+      "existingId": "bdd00b4b5446c1a02bb8d77ca331231e",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 Volume Up 대수",
+      "teacher": "권혁진",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35493",
+      "releaseOn": "2026-12-15",
+      "evidenceNote": "공식 새교재 목록에서 2026년 12월 15일 입고 완료."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35383",
+      "existingId": "4d25318feab001b07cc03b5cc7cfe54b",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "킬픽 [대수] - 삼각함수",
+      "teacher": "김성호",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35383",
+      "releaseOn": "2026-12-16",
+      "evidenceNote": "공식 새교재 목록에서 2026년 12월 16일 입고 완료. 판매가 25,000원."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35390",
+      "existingId": "53edf34a2999d0c09d2a2d94ee1a584c",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "리픽 [대수]-삼각함수",
+      "teacher": "김성호",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35390",
+      "releaseOn": "2026-12-16",
+      "evidenceNote": "공식 새교재 목록에서 2026년 12월 16일 입고 완료. 판매가 21,000원."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35251",
+      "existingId": "52c3877826a2cc088ce24ba9786b38ed",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "NEW 2028 TENET 개념 완성 통합과학1 [본교재+필기노트]",
+      "teacher": "안성진",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35251",
+      "releaseOn": "2026-12-16",
+      "evidenceNote": "공식 새교재 목록에서 2026년 12월 16일 입고 완료."
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71747",
+      "existingId": "389ace8741159312b004d0986a619ffb",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "[통합사회] New 2028 잃어버린 나의 중등 교과서 핵심개념을 찾아서",
+      "teacher": "반주원",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/lecturedetail.asp?lecture_id=L71747",
+      "evidenceNote": "공식 새강좌 목록에서 2026년 12월 17일 개강 완료, 수강 신청 가능."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30371",
+      "existingId": "64e14acb8606b507e9fa2d49a7b2a59a",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 수분감 대수",
+      "teacher": "현우진",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-17",
+      "category": "기출",
+      "categories": [
+        "기출"
+      ],
+      "areas": [
+        "대수"
+      ],
+      "filterAreas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026년 12월 17일 입고로 표시되어 판매 중으로 갱신했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30372",
+      "existingId": "433b1a6e7f44d6d22364c587276ab83d",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 수분감 미적분Ⅰ",
+      "teacher": "현우진",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-17",
+      "category": "기출",
+      "categories": [
+        "기출"
+      ],
+      "areas": [
+        "미적분1"
+      ],
+      "filterAreas": [
+        "미적분1"
+      ],
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026년 12월 17일 입고로 표시되어 판매 중으로 갱신했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30373",
+      "existingId": "13ae37213072057487fa630e44b56cd2",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 수분감 확률과 통계",
+      "teacher": "현우진",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-17",
+      "category": "기출",
+      "categories": [
+        "기출"
+      ],
+      "areas": [
+        "확률과 통계"
+      ],
+      "filterAreas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026년 12월 17일 입고로 표시되어 판매 중으로 갱신했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30846",
+      "existingId": "f7b7c97e2afe26205f276d3e27dd1d34",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 기출 MEET 바탕",
+      "teacher": "김동욱",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-17",
+      "category": "기출",
+      "categories": [
+        "기출"
+      ],
+      "areas": [
+        "독서와 작문"
+      ],
+      "filterAreas": [
+        "독서와 작문"
+      ],
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026년 12월 17일 입고로 표시되어 판매 중으로 갱신했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30510",
+      "existingId": "b3b09ef6befe6402fd254967c1b59933",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "2028 무불개 확률과 통계 step2 계산력",
+      "teacher": "김성은",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-21",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-21 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30511",
+      "existingId": "167522937b131919a3f8e6d80ef3bc2b",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "2028 무불개 확률과 통계 step3 복복습",
+      "teacher": "김성은",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-21",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-21 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30374",
+      "existingId": "1ebd716b52601d026ebd2ef1b1d68e85",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 뉴런 대수",
+      "teacher": "현우진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-22",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-22 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30375",
+      "existingId": "f1026260457f3dfce0770d21f36f097e",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 SYNAPSE 대수",
+      "teacher": "현우진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-22",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-22 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30376",
+      "existingId": "a46744b8584d552838a7b2049962b7bc",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 뉴런 미적분Ⅰ",
+      "teacher": "현우진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-23",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-23 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30377",
+      "existingId": "e910ee72ffd3738c6d1103d7d18a1618",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 SYNAPSE 미적분Ⅰ",
+      "teacher": "현우진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-23",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-23 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30910",
+      "existingId": "eb9beabd68d6005aed82f8628f366206",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "2028 PRIMER(본권+문제편)",
+      "teacher": "한종철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-23",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-23 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30378",
+      "existingId": "c5410dbc632c6fd670fc6f2711bab495",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 뉴런 확률과 통계",
+      "teacher": "현우진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-24",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-24 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30379",
+      "existingId": "5b8c4ece39bdbde34dd438b11d161940",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 SYNAPSE 확률과 통계",
+      "teacher": "현우진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-24",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-24 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30559",
+      "existingId": "ba8c6e1cf090249a41f9313a2c8311e2",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 IDEA 확률과 통계",
+      "teacher": "김기현",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-24",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-24 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30562",
+      "existingId": "4b95cb541e9fded4e6ada57771c7dbe9",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 IDEA 워크북 확률과 통계",
+      "teacher": "김기현",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-24",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-24 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30565",
+      "existingId": "82c185a70d123e6183eaf53937337b42",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "2028 김기현의 기출생각집 (4점) 확률과 통계",
+      "teacher": "김기현",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-24",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-24 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30933",
+      "existingId": "a8149a78150b7fcb52280389c81907af",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 강민철의 기출 분석 화법·작문·언어 (3권 SET)",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-24",
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026-12-24 입고 예정으로 표시되어 출시 예정일만 반영했습니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61218",
+      "existingId": "46b97408837b0c6701450700ee706966",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "2028 이다지도 끌리는 통합사회 개념완성",
+      "teacher": "이다지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "evidenceNote": "공식 입고 일정에 4권 SET 교재가 2026년 12월 24일 입고 예정으로 표시됩니다. 강좌 개강일은 별도 확인이 필요합니다."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:31078",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 박석준의 기출 시작! 문학",
+      "teacher": "박석준",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-30",
+      "category": "기출",
+      "categories": [
+        "기출"
+      ],
+      "areas": [
+        "문학"
+      ],
+      "filterAreas": [
+        "문학"
+      ],
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026년 12월 30일 입고 예정으로 표시된 2028 기출 교재입니다. 개별 가격 미확인."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:31079",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "2028 박석준의 기출 시작! 독서와 작문",
+      "teacher": "박석준",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-30",
+      "category": "기출",
+      "categories": [
+        "기출"
+      ],
+      "areas": [
+        "독서와 작문"
+      ],
+      "filterAreas": [
+        "독서와 작문"
+      ],
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026년 12월 30일 입고 예정으로 표시된 2028 기출 교재입니다. 개별 가격 미확인."
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:31155",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "(통합사회) 2028 SKILLER 개념완성",
+      "teacher": "최적",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "releaseOn": "2026-12-30",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "evidenceNote": "공식 12월 입고 교재 일정에 2026년 12월 30일 입고 예정으로 표시된 2028 통합사회 개념 교재입니다. 개별 가격과 영역은 미확인."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:한석원:한석원의 기출분석_대수 [본교재+해설지]",
+      "existingId": "f1d2714a53c6ac063e8c5afe64566736",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "[2028] 한석원의 기출분석_대수 [본교재+해설지]",
+      "teacher": "한석원",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds",
+      "releaseOn": "2026-12-14",
+      "evidenceNote": "공식 신규 강좌·교재 업데이트 목록에서 2026년 12월 14일 교재 오픈으로 표시되어 판매 중으로 갱신했습니다."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:한석원:한석원의 기출분석_미적분Ⅰ[본교재+해설지]",
+      "existingId": "d0f9383f56521798003a61b5232a3570",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "[2028] 한석원의 기출분석_미적분Ⅰ[본교재+해설지]",
+      "teacher": "한석원",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds",
+      "releaseOn": "2026-12-14",
+      "evidenceNote": "공식 신규 강좌·교재 업데이트 목록에서 2026년 12월 14일 교재 오픈으로 표시되어 판매 중으로 갱신했습니다."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:한석원:한석원의 기출분석_확률과 통계 [본교재+해설지]",
+      "existingId": "bad74b89f9d8f57998981c684d45fee6",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "[2028] 한석원의 기출분석_확률과 통계 [본교재+해설지]",
+      "teacher": "한석원",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds",
+      "releaseOn": "2026-12-14",
+      "evidenceNote": "공식 신규 강좌·교재 업데이트 목록에서 2026년 12월 14일 교재 오픈으로 표시되어 판매 중으로 갱신했습니다."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "course:정상모:[2028] Reborn - 대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "[2028] Reborn - 대수",
+      "teacher": "정상모",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds",
+      "releaseOn": "2026-12-17",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "areas": [
+        "대수"
+      ],
+      "filterAreas": [
+        "대수"
+      ],
+      "evidenceNote": "공식 신규 강좌 업데이트에 2026년 12월 17일 개강 예정으로 표시되며 강좌 페이지는 준비 중입니다. 공식 상품이 열리면 가격과 강의 구성을 갱신해야 합니다."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "course:정상모:[2028] Reborn - 미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "[2028] Reborn - 미적분Ⅰ",
+      "teacher": "정상모",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds",
+      "releaseOn": "2026-12-17",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "areas": [
+        "미적분1"
+      ],
+      "filterAreas": [
+        "미적분1"
+      ],
+      "componentGroup": "daesung-reborn-mijeok1",
+      "componentLabel": "강좌",
+      "mainBookId": "dc8c829e3c44dcfbf1e2391f00987260",
+      "evidenceNote": "공식 신규 강좌 업데이트에 2026년 12월 17일 개강 예정으로 표시되며 강좌 페이지는 준비 중입니다."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn - 미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "[2028] Reborn - 미적분Ⅰ",
+      "teacher": "정상모",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds",
+      "releaseOn": "2026-12-17",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "areas": [
+        "미적분1"
+      ],
+      "filterAreas": [
+        "미적분1"
+      ],
+      "componentGroup": "daesung-reborn-mijeok1",
+      "componentLabel": "본교재",
+      "evidenceNote": "공식 신규 교재 업데이트에 2026년 12월 17일 오픈 예정으로 표시되어 있으며 가격은 미확인입니다."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn 워크북 Part1 - 확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "[2028] Reborn 워크북 Part1 - 확률과 통계",
+      "teacher": "정상모",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds",
+      "releaseOn": "2026-12-17",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "areas": [
+        "확률과 통계"
+      ],
+      "filterAreas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 신규 교재 업데이트에 2026년 12월 17일 오픈 예정으로 표시된 워크북입니다. 가격은 미확인입니다."
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn 워크북 Part2 - 확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "[2028] Reborn 워크북 Part2 - 확률과 통계",
+      "teacher": "정상모",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.mimacstudy.com/main/main.ds",
+      "releaseOn": "2026-12-17",
+      "category": "개념/기초",
+      "categories": [
+        "개념/기초"
+      ],
+      "areas": [
+        "확률과 통계"
+      ],
+      "filterAreas": [
+        "확률과 통계"
+      ],
+      "evidenceNote": "공식 신규 교재 업데이트에 2026년 12월 17일 오픈 예정으로 표시된 워크북입니다. 가격은 미확인입니다."
+    }
+  ]
+}
