@@ -13,7 +13,6 @@ const NAV = [{id:'catalog',name:'강좌·교재 탐색',short:'강좌 탐색',ic
 const FEEDBACK_URL='https://simhwna.notion.site/e97baff9c52f8378aea2816f53fa208d?pvs=105';
 const STORE_KEY='dugae.curriculum.v2', EDITION='2028-20261125-458';
 const MONTHS=Array.from({length:12},(_,index)=>index);
-const PERIOD_LABEL='2026년 12월부터 2027년 11월까지';
 const SUBJECT_COLORS={ko:'#b07d24',ma:'#417b65',en:'#bd4d47',so:'#805b96',sc:'#347d99'};
 const iconPaths={
  more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
@@ -372,7 +371,7 @@ function feedbackButton(){
 function helpView(){
  return heading('사용 가이드')+`<article class="help-article">
  <section class="help-section"><h2>교재 선택 및 월 배정</h2><ol><li>과목과 검색어로 강좌 또는 교재를 찾습니다.</li><li>체크박스로 교재를 선택하고, 내 커리큘럼의 상세 정보에서 학습할 월을 지정합니다.</li><li>연간 로드맵에서는 월 칸을 눌러 배정·해제하거나, 같은 항목에서 여러 달을 드래그해 한 번에 배정할 수 있습니다.</li></ol><p>선택을 해제하면 배정한 학습 월도 함께 지워집니다.</p></section>
- <section class="help-section"><h2>계획 저장 및 이미지</h2><p>비로그인 계획은 페이지를 다시 열거나 새로고침하면 초기화됩니다. Google로 로그인하면 계정에 계획이 저장됩니다.</p><p>이미지로 저장을 누르면 모든 과목의 선택 교재, 연간 로드맵, 월별 계획을 내려받습니다.</p></section>
+ <section class="help-section"><h2>계획 저장 및 이미지</h2><p>비로그인 계획은 페이지를 다시 열거나 새로고침하면 초기화됩니다. Google로 로그인하면 계정에 계획이 저장됩니다.</p><p>이미지로 저장을 누르면 모든 과목의 연간 로드맵을 PNG 한 장으로 내려받습니다. 배정한 월이 없으면 선택한 교재 목록을 저장합니다.</p></section>
  <section class="help-section"><h2>오류 제보 및 건의사항</h2>${feedbackButton()}</section>
  </article>`;
 }
