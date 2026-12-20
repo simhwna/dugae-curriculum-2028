@@ -462,9 +462,11 @@ function openForm(id){
     ${itemChoiceField('teacher','강사·저자',options,c.teacher)}
     ${itemChoiceField('store','구매처',options,c.store)}
     <fieldset class="form-field form-areas full"><legend>영역</legend><div class="area-choices" data-area-choices>${areaChoices(c.subject,id?displayAreas(c):[])}</div></fieldset>
-    <label class="item-lecture"><input type="checkbox" name="lecture" value="true" ${c.lecture?'checked':''}>강의 있음</label>
-    <label class="form-field" data-tuition-field><span>강좌비 <span class="muted">(원)</span></span><input name="tuition" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${tuition}"></label>
-    <label class="form-field" data-book-field><span>교재비 <span class="muted">(원)</span></span><input name="bookCost" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${book}"></label>
+    <div class="item-lecture-row">
+     <label class="item-lecture"><input type="checkbox" name="lecture" value="true" ${c.lecture?'checked':''}>강의 있음</label>
+     <label class="form-field" data-tuition-field><span>강좌비 <span class="muted">(원)</span></span><input name="tuition" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${tuition}"></label>
+    </div>
+    <label class="form-field full"><span>교재비 <span class="muted">(원)</span></span><input name="bookCost" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${book}"></label>
     ${previousPrice?'<p class="form-price-original">현재 가격 · '+esc(formatPriceText(previousPrice))+'</p>':''}
     <label class="form-field full">판매처 URL<input name="priceLink" type="url" value="${esc(c.priceLinks?.[0]||'')}" maxlength="2000" placeholder="https://… (선택 사항)"></label>
    </div>
@@ -484,7 +486,6 @@ function areaChoices(subject,selected=[]){
 function updateItemForm(form){
  const hideTuition=!form.elements.lecture.checked;
  form.querySelector('[data-tuition-field]').hidden=form.elements.tuition.disabled=hideTuition;
- form.querySelector('[data-book-field]').classList.toggle('full',hideTuition);
  for(const choice of form.querySelectorAll('[data-direct-field]')){
   const manual=choice.selectedOptions[0]?.hasAttribute('data-direct');
   const input=form.elements[choice.dataset.directField];
