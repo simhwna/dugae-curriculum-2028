@@ -473,6 +473,7 @@ function sortRecords(records,byCategory=true,activeCategory=''){
  const catIndex=c=>SUBJECT_CATEGORIES[c.subject].indexOf(c.category);
  return [...records].sort((a,b)=>subjectIndex(a.subject)-subjectIndex(b.subject)
   ||(byCategory?catIndex(a)-catIndex(b):0)||linkedBookRank(a,activeCategory)-linkedBookRank(b,activeCategory)
+  ||Number(a.teacher==='박광일')-Number(b.teacher==='박광일')
   ||popularity(b)-popularity(a)||a.teacher.localeCompare(b.teacher,'ko')||a.name.localeCompare(b.name,'ko',{numeric:true}));
 }
 function popularity(c){
