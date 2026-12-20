@@ -37,7 +37,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .main-shell { display:flex; flex-direction:column; min-height:100dvh; }
 .main-shell > .topbar,.main-shell > .content,.main-shell > .site-footer { flex:none; }
 .main-shell > .content { width:100%; margin-block:0; }
-.site-footer { display:flex; justify-content:center; margin-block-start:auto; border-top:1px solid var(--line); padding:14px 12px 18px; }
+.site-footer { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:8px; margin-block-start:auto; border-top:1px solid var(--line); padding:14px clamp(12px,3vw,32px) 18px; }
+.site-footer > .profile-links { flex:none; flex-wrap:nowrap; }
 .main-shell:has(.catalog-footer-actions .profile-links) > .site-footer { display:none; }
 .nav-item.active { color:var(--accent-ink); }
 .sidebar .nav-item { column-gap:8px; padding-inline:10px; white-space:nowrap; }
@@ -381,6 +382,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:720px) {
  html { scrollbar-gutter:auto; }
  .main-shell { min-height:0; scrollbar-gutter:stable; }
+ .site-footer { padding-inline:12px; }
  body:has(dialog[open]) .main-shell { overflow-y:hidden; }
  .topbar { height:60px; padding-inline:12px; }
  .topbar .save-status { display:none; }

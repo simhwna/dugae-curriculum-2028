@@ -344,13 +344,18 @@ function annualView(){
 }
 function monthlyCourse(c){
  const title=offerTitle(c);
- const meta=[c.teacher,c.category,monthsText(c.months)].filter(Boolean).join(' · ');
+ const meta=[c.teacher,c.category].filter(Boolean).join(' · ');
  return `<li class="month-course"><button type="button" class="month-course-trigger" data-action="detail" data-id="${esc(c.id)}" data-focus-key="month-course-${esc(c.id)}">
   <span class="month-course-copy"><span class="month-course-title">${esc(title)}</span><span class="month-course-meta">${esc(meta)}</span></span>${icon('right','month-course-arrow')}
  </button></li>`;
 }
 function monthlyView(){
- const records=subjectScope(selected()),inMonth=records.filter(c=>c.months.includes(ui.month));
+ const items=selected();
+ const first=MONTHS.findIndex(m=>items.some(c=>c.months.includes(m)));
+ const months=first<0?MONTHS:MONTHS.slice(first);
+ if(!months.includes(ui.month))ui.month=months[0];
+ const month=ui.month,label=monthLabel(month,month!==0);
+ const records=subjectScope(items),inMonth=records.filter(c=>c.months.includes(month));
  const allSubjects=ui.subject==='all';
  const groups=SUBJECTS.filter(s=>allSubjects||s.id===ui.subject).map(s=>{
   const courses=sorted(inMonth.filter(c=>c.subject===s.id));
@@ -360,9 +365,9 @@ function monthlyView(){
   </section>`;
  });
  return heading('월별 계획')+subjectTabs()+`
- <div class="month-selector" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button class="month-select-btn ${ui.month===m?'active':''}" data-action="month" data-month="${m}" aria-pressed="${ui.month===m}">${monthLabel(m,m===0)}<span class="small">${records.filter(c=>c.months.includes(m)).length}개</span></button>`).join('')}</div>
- <div class="month-heading"><div><h2>${monthLabel(ui.month,true)} 커리큘럼</h2><p>${rangeText([ui.month])} · <span class="month-heading-count">${inMonth.length}개 항목</span></p></div><button class="text-btn" data-action="navigate" data-route="annual">연간 보기 ${icon('arrow')}</button></div>
- ${inMonth.length?`<div class="monthly-grid" data-subject-scope="${allSubjects?'all':'one'}">${groups.join('')}</div>`:`<div class="panel">${emptyBlock(`${monthLabel(ui.month,true)}에 배정한 교재가 없습니다`,'선택한 강좌의 학습 월을 지정하면 이곳에 모입니다.','<button class="btn primary" data-action="navigate" data-route="plan">내 커리큘럼에서 배정하기</button>','wide-empty')}</div>`}`;
+ <div class="month-selector" role="group" aria-label="학습 월 선택">${months.map(m=>`<button class="month-select-btn ${month===m?'active':''}" data-action="month" data-month="${m}" aria-pressed="${month===m}">${monthLabel(m)}<span class="small">${records.filter(c=>c.months.includes(m)).length}개</span></button>`).join('')}</div>
+ <div class="month-heading"><div><h2>${label} 커리큘럼</h2><p>${rangeText([month])} · <span class="month-heading-count">${inMonth.length}개 항목</span></p></div><button class="text-btn" data-action="navigate" data-route="annual">연간 보기 ${icon('arrow')}</button></div>
+ ${inMonth.length?`<div class="monthly-grid" data-subject-scope="${allSubjects?'all':'one'}">${groups.join('')}</div>`:`<div class="panel">${emptyBlock(`${label}에 배정한 교재가 없습니다`,'선택한 강좌의 학습 월을 지정하면 이곳에 모입니다.','<button class="btn primary" data-action="navigate" data-route="plan">내 커리큘럼에서 배정하기</button>','wide-empty')}</div>`}`;
 }
 
 function feedbackButton(){
@@ -727,6 +732,7 @@ mobileLayout.addEventListener('change',()=>{
  observeCatalogEnd();
 });
 document.getElementById('menu-button').innerHTML=icon('menu');document.getElementById('close-menu-button').innerHTML=icon('close');document.getElementById('image-save-top').innerHTML=icon('image')+'<span>이미지로 저장</span>';
+document.querySelector('.site-footer')?.insertAdjacentHTML('beforeend',feedbackButton());
 /* DUGAE_ACCOUNT */
 /* DUGAE_IMAGE */
 window.Dugae=Object.freeze({version:'2.1',getSnapshot:()=>JSON.parse(JSON.stringify({items:all(),ui,state})),getPeriod:months=>range(months),validateBackup:text=>decodeBackup(text)});
