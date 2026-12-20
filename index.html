@@ -317,6 +317,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .timeline-cell.chosen:hover { background:var(--subject-soft); outline-offset:-2px; }
 .timeline-cell.chosen .month-mark { color:var(--subject); }
 .timeline-cell.chosen .month-mark svg { color:var(--icon); }
+[data-roadmap-month] { touch-action:pan-y pinch-zoom; -webkit-user-select:none; user-select:none; }
+.timeline-cell[data-roadmap-preview] { background:var(--subject-soft); box-shadow:inset 0 0 0 2px var(--subject); }
+.timeline-cell[data-roadmap-preview]:not(.chosen) .month-mark { opacity:1; color:var(--subject); }
 .plan-group > .panel { border-left:3px solid var(--subject); }
 .plan-card {
  grid-template-columns:minmax(0,1fr) minmax(96px,160px) 36px;
@@ -340,6 +343,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .detail-select-label { display:flex; align-items:center; gap:8px; min-height:38px; padding:4px; font-size:14px; cursor:pointer; }
 .detail-select-label input { width:17px; height:17px; margin:0; accent-color:var(--subject); }
 .month-subject .subject-marker { background:var(--subject); }
+.monthly-grid { grid-template-columns:minmax(0,1fr); align-items:start; gap:10px; }
+.monthly-grid[data-subject-scope="all"] { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.monthly-grid .month-subject { padding:0; min-width:0; }
+.monthly-grid .month-subject > header { flex-wrap:wrap; gap:3px 6px; padding:8px 9px; margin:0; background:var(--subject-soft); }
+.monthly-grid .month-subject h3 { min-width:0; gap:5px; font-size:15px; line-height:1.35; overflow-wrap:anywhere; }
+.month-subject-count { font-size:14px; color:var(--muted); white-space:nowrap; }
+.month-course-list { list-style:none; padding:0; margin:0; }
+.month-course-list .month-course { display:block; padding:0; margin:0; }
+.month-course-trigger { display:grid; grid-template-columns:minmax(0,1fr) 13px; align-items:center; gap:5px; width:100%; min-height:44px; padding:6px 9px; text-align:left; }
+.month-course-trigger:hover { background:var(--soft); }
+.month-course-trigger:focus-visible { outline-offset:-3px; }
+.month-course-copy { min-width:0; overflow-wrap:anywhere; }
+.month-course-title { display:block; font-size:15px; font-weight:650; line-height:1.35; word-break:keep-all; }
+.month-course-meta { display:block; margin-top:2px; color:var(--muted); font-size:14px; line-height:1.35; }
+.month-course-arrow { width:13px; height:13px; color:var(--muted); }
+.monthly-grid .month-subject-empty { margin:0; padding:9px; border-top:1px solid var(--line); }
+.month-heading-count { white-space:nowrap; }
+@media(max-width:720px) {
+ .monthly-grid[data-subject-scope="all"] { grid-template-columns:minmax(0,1fr); }
+ .month-heading p { max-width:none; }
+}
 .account-panel {
  inset:68px 24px auto auto; margin:0; position:fixed; width:min(326px,calc(100vw - 24px));
  max-height:calc(100dvh - 88px); max-width:none; padding:0; overflow:auto;
@@ -1850,7 +1874,7 @@ function planView(){
 function annualMonthButton(course,month,compact=false){
  const on=course.months.includes(month);
  const label=monthLabel(month,month===0);
- return `<button class="timeline-cell ${on?'chosen':''}" data-action="toggle-month" data-id="${esc(course.id)}" data-month="${month}" data-focus-key="annual-${compact?'mobile-':''}${esc(course.id)}-${month}" aria-pressed="${on}" aria-label="${esc(offerTitle(course))} ${label} ${on?'배정 해제':'배정'}">${compact?monthLabel(month):`<span class="month-mark">${on?icon('check'):icon('plus')}</span>`}</button>`;
+ return `<button class="timeline-cell ${on?'chosen':''}" data-roadmap-month data-action="toggle-month" data-id="${esc(course.id)}" data-month="${month}" data-focus-key="annual-${compact?'mobile-':''}${esc(course.id)}-${month}" aria-pressed="${on}" aria-label="${esc(offerTitle(course))} ${label} ${on?'배정 해제':'배정'}">${compact?monthLabel(month):`<span class="month-mark">${on?icon('check'):icon('plus')}</span>`}</button>`;
 }
 function annualCourseTitle(course){
  return `<button class="timeline-title" data-action="detail" data-id="${esc(course.id)}">${esc(offerTitle(course))}</button><span class="muted">${subjectName(course.subject)} · ${esc(course.teacher)}</span>`;
@@ -1860,25 +1884,47 @@ function annualView(){
  const noMonth=records.filter(c=>!c.months.length);
  const toolbar=`<div class="toolbar"><div class="stat-line"><span><strong>${records.length}</strong>개 선택</span><span><strong>${records.length-noMonth.length}</strong>개 월 배정</span></div><button class="btn" data-action="navigate" data-route="monthly">${icon('calendar')}월별로 보기</button></div>`;
  return heading('연간 로드맵')+subjectTabs()+toolbar+(records.length?`
- <div class="timeline-note"><span><i class="legend-key chosen" aria-hidden="true"></i>선택한 학습 월</span></div>
- <p class="timeline-scroll-hint">표를 좌우로 밀어 다른 월을 보세요.</p>
+ <div class="timeline-note"><span><i class="legend-key chosen" aria-hidden="true"></i>선택한 학습 월</span><span>월 칸을 드래그해 여러 달을 한 번에 배정하세요.</span></div>
+ <p class="timeline-scroll-hint">다른 월은 표의 가로 스크롤로 볼 수 있어요.</p>
  <div class="panel table-scroll annual-table" tabindex="0" role="region" aria-label="연간 학습 계획표. 가로로 스크롤할 수 있습니다.">
-  <table class="timeline-table"><caption class="sr-only">2026년 12월부터 2027년 11월까지 선택한 강좌의 학습 월. 각 월을 눌러 배정하거나 해제할 수 있습니다.</caption>
+  <table class="timeline-table"><caption class="sr-only">2026년 12월부터 2027년 11월까지 선택한 강좌의 학습 월. 각 월을 눌러 배정하거나 해제할 수 있습니다. 같은 항목에서 여러 달을 드래그해 한 번에 배정할 수도 있습니다.</caption>
   <thead><tr><th scope="col">강좌·교재</th>${MONTHS.map(m=>`<th scope="col">${monthLabel(m,m===0)}</th>`).join('')}</tr></thead>
-  <tbody>${records.map(c=>`<tr data-subject-color="${c.subject}"><th scope="row">${annualCourseTitle(c)}</th>${MONTHS.map(m=>`<td>${annualMonthButton(c,m)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <tbody>${records.map(c=>`<tr data-roadmap-row data-subject-color="${c.subject}"><th scope="row">${annualCourseTitle(c)}</th>${MONTHS.map(m=>`<td>${annualMonthButton(c,m)}</td>`).join('')}</tr>`).join('')}</tbody></table>
  </div>
  <div class="annual-cards">${records.map(c=>`<article class="panel annual-card" data-subject-color="${c.subject}">
-  <header>${annualCourseTitle(c)}</header><div class="annual-months" role="group" aria-label="${esc(offerTitle(c))} 학습 월">${MONTHS.map(m=>annualMonthButton(c,m,true)).join('')}</div>
+  <header>${annualCourseTitle(c)}</header><div class="annual-months" data-roadmap-row role="group" aria-label="${esc(offerTitle(c))} 학습 월">${MONTHS.map(m=>annualMonthButton(c,m,true)).join('')}</div>
  </article>`).join('')}</div>
  ${noMonth.length?`<section class="unscheduled-box"><h3>학습 월 미지정 · ${noMonth.length}개</h3><div class="row">${noMonth.map(c=>`<button class="btn soft" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))} ${icon('plus')}</button>`).join('')}</div></section>`:''}`:scopeEmpty());
 }
-function monthlyView(){const records=subjectScope(selected()),inMonth=records.filter(c=>c.months.includes(ui.month));return heading('월별 계획')+subjectTabs()+`<div class="month-selector" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button class="month-select-btn ${ui.month===m?'active':''}" data-action="month" data-month="${m}" aria-pressed="${ui.month===m}">${monthLabel(m,m===0)}<span class="small">${records.filter(c=>c.months.includes(m)).length}개</span></button>`).join('')}</div><div class="month-heading"><div><h2>${monthLabel(ui.month,true)} 커리큘럼</h2><p>${rangeText([ui.month])} · ${inMonth.length}개 항목</p></div><button class="text-btn" data-action="navigate" data-route="annual">연간 보기 ${icon('arrow')}</button></div>${inMonth.length?`<div class="monthly-grid">${SUBJECTS.filter(s=>(ui.subject==='all'||s.id===ui.subject)&&inMonth.some(c=>c.subject===s.id)).map(s=>`<section class="panel month-subject" data-subject-color="${s.id}"><header><h3><span class="subject-marker" aria-hidden="true"></span>${s.name}</h3><span class="small muted">${inMonth.filter(c=>c.subject===s.id).length}개</span></header>${sorted(inMonth.filter(c=>c.subject===s.id)).map(c=>`<article class="month-course"><div><button class="course-title" data-action="detail" data-id="${esc(c.id)}">${esc(offerTitle(c))}</button><p class="small muted">${esc(c.teacher)} · ${esc(c.category)}</p><button class="month-pill" data-action="detail" data-id="${esc(c.id)}">${icon('calendar')}${esc(monthsText(c.months))}</button></div><button class="icon-btn" data-action="detail" data-id="${esc(c.id)}" aria-label="${esc(offerTitle(c))} 학습 월 수정">${icon('right')}</button></article>`).join('')}</section>`).join('')}</div>`:`<div class="panel">${emptyBlock(`${monthLabel(ui.month,true)}에 배정한 교재가 없습니다`,'선택한 강좌의 학습 월을 지정하면 이곳에 모입니다.','<button class="btn primary" data-action="navigate" data-route="plan">내 커리큘럼에서 배정하기</button>','wide-empty')}</div>`}`;}
+function monthlyCourse(c){
+ const title=offerTitle(c);
+ const meta=[c.teacher,c.category,monthsText(c.months)].filter(Boolean).join(' · ');
+ return `<li class="month-course"><button type="button" class="month-course-trigger" data-action="detail" data-id="${esc(c.id)}" data-focus-key="month-course-${esc(c.id)}">
+  <span class="month-course-copy"><span class="month-course-title">${esc(title)}</span><span class="month-course-meta">${esc(meta)}</span></span>${icon('right','month-course-arrow')}
+ </button></li>`;
+}
+function monthlyView(){
+ const records=subjectScope(selected()),inMonth=records.filter(c=>c.months.includes(ui.month));
+ const allSubjects=ui.subject==='all';
+ const groups=SUBJECTS.filter(s=>allSubjects||s.id===ui.subject).map(s=>{
+  const courses=sorted(inMonth.filter(c=>c.subject===s.id));
+  return `<section class="panel month-subject" data-subject-color="${s.id}">
+   <header><h3><span class="subject-marker" aria-hidden="true"></span>${s.name}</h3><span class="month-subject-count">${courses.length}개</span></header>
+   ${courses.length?`<ul class="month-course-list">${courses.map(monthlyCourse).join('')}</ul>`:'<p class="month-subject-empty">배정 없음</p>'}
+  </section>`;
+ });
+ return heading('월별 계획')+subjectTabs()+`
+ <div class="month-selector" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button class="month-select-btn ${ui.month===m?'active':''}" data-action="month" data-month="${m}" aria-pressed="${ui.month===m}">${monthLabel(m,m===0)}<span class="small">${records.filter(c=>c.months.includes(m)).length}개</span></button>`).join('')}</div>
+ <div class="month-heading"><div><h2>${monthLabel(ui.month,true)} 커리큘럼</h2><p>${rangeText([ui.month])} · <span class="month-heading-count">${inMonth.length}개 항목</span></p></div><button class="text-btn" data-action="navigate" data-route="annual">연간 보기 ${icon('arrow')}</button></div>
+ ${inMonth.length?`<div class="monthly-grid" data-subject-scope="${allSubjects?'all':'one'}">${groups.join('')}</div>`:`<div class="panel">${emptyBlock(`${monthLabel(ui.month,true)}에 배정한 교재가 없습니다`,'선택한 강좌의 학습 월을 지정하면 이곳에 모입니다.','<button class="btn primary" data-action="navigate" data-route="plan">내 커리큘럼에서 배정하기</button>','wide-empty')}</div>`}`;
+}
+
 function feedbackButton(){
  return `<a class="btn" href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer" aria-label="오류 제보·피드백 (새 탭)">${icon('message')}오류 제보·피드백</a>`;
 }
 function helpView(){
  return heading('사용 가이드')+`<article class="help-article">
- <section class="help-section"><h2>교재 선택 및 월 배정</h2><ol><li>과목과 검색어로 강좌 또는 교재를 찾습니다.</li><li>체크박스로 교재를 선택하고, 내 커리큘럼의 상세 정보에서 학습할 월을 지정합니다.</li><li>연간 로드맵에서는 표의 월 칸에서 직접 배정할 수 있습니다.</li></ol><p>선택을 해제하면 배정한 학습 월도 함께 지워집니다.</p></section>
+ <section class="help-section"><h2>교재 선택 및 월 배정</h2><ol><li>과목과 검색어로 강좌 또는 교재를 찾습니다.</li><li>체크박스로 교재를 선택하고, 내 커리큘럼의 상세 정보에서 학습할 월을 지정합니다.</li><li>연간 로드맵에서는 월 칸을 눌러 배정·해제하거나, 같은 항목에서 여러 달을 드래그해 한 번에 배정할 수 있습니다.</li></ol><p>선택을 해제하면 배정한 학습 월도 함께 지워집니다.</p></section>
  <section class="help-section"><h2>계획 저장 및 이미지</h2><p>비로그인 계획은 페이지를 다시 열거나 새로고침하면 초기화됩니다. Google로 로그인하면 계정에 계획이 저장됩니다.</p><p>이미지로 저장을 누르면 모든 과목의 선택 교재, 연간 로드맵, 월별 계획을 내려받습니다.</p></section>
  <section class="help-section"><h2>오류 제보 및 건의사항</h2>${feedbackButton()}</section>
  </article>`;
@@ -1901,6 +1947,7 @@ function updateCatalogQuery(query){
  document.getElementById('catalog-search-clear').hidden=!query;
 }
 function render(){
+ cancelRoadmapDrag();
  rememberOpenGroups();
  const focus=rememberFocus(),listScroll=document.getElementById('catalog-scroll')?.scrollTop||0;
  const annualScroll=document.querySelector('.annual-table')?.scrollLeft||0;
@@ -1943,13 +1990,81 @@ function setSelected(id,on,announce=true,forBrowse=false){
  });
 }
 function toggleMonth(id,m){const c=get(id);if(!c?.selected||ui.route==='catalog'||!MONTHS.includes(m))return;const months=c.months.includes(m)?c.months.filter(n=>n!==m):[...c.months,m].sort((a,b)=>a-b);change(id,{months});render();if(detailId===id&&document.getElementById('detail-dialog').open)updateDetail(true);}
+const ROADMAP_MONTH='[data-roadmap-month]';
+let roadmapDrag=null,skipRoadmapClick=false;
+
+function clearRoadmapDrag(){
+ const drag=roadmapDrag;
+ if(!drag)return;
+ roadmapDrag=null;
+ for(const cell of drag.cells)cell.removeAttribute('data-roadmap-preview');
+ if(drag.anchor.hasPointerCapture(drag.pointerId))drag.anchor.releasePointerCapture(drag.pointerId);
+}
+
+function startRoadmapDrag(e){
+ if(!e.isPrimary||e.button!==0)return;
+ clearRoadmapDrag();
+ skipRoadmapClick=false;
+ const anchor=e.target.closest(ROADMAP_MONTH);
+ if(ui.route!=='annual'||!anchor)return;
+ const row=anchor.closest('[data-roadmap-row]');
+ const month=Number(anchor.dataset.month);
+ roadmapDrag={anchor,row,cells:[...row.querySelectorAll(ROADMAP_MONTH)],pointerId:e.pointerId,id:anchor.dataset.id,
+  start:month,end:month,x:e.clientX,y:e.clientY,active:false,leftAnchor:false};
+ anchor.setPointerCapture(e.pointerId);
+}
+
+function trackRoadmapDrag(e){
+ const drag=roadmapDrag;
+ if(!drag||e.pointerId!==drag.pointerId)return;
+ // Pointer capture keeps the gesture on the original button; hit-test the physical position.
+ const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest(ROADMAP_MONTH);
+ const dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y);
+ if(!drag.active&&(Math.max(dx,dy)<6||(e.pointerType==='touch'&&dy>dx)))return hit;
+ if(hit!==drag.anchor)drag.leftAnchor=true;
+ if(!hit||!drag.row.contains(hit))return hit;
+ const month=Number(hit.dataset.month);
+ if(month===drag.end)return hit;
+ drag.active=true;
+ drag.end=month;
+ const first=Math.min(drag.start,month),last=Math.max(drag.start,month);
+ for(const cell of drag.cells){
+  const m=Number(cell.dataset.month);
+  cell.toggleAttribute('data-roadmap-preview',m>=first&&m<=last);
+ }
+ return hit;
+}
+
+function endRoadmapDrag(e){
+ const drag=roadmapDrag;
+ if(!drag||e.pointerId!==drag.pointerId)return;
+ const hit=trackRoadmapDrag(e);
+ clearRoadmapDrag();
+ if(!drag.active&&!drag.leftAnchor&&hit===drag.anchor)return; // A regular click still toggles one month.
+ skipRoadmapClick=true;
+ if(!drag.active||ui.route!=='annual'||!drag.row.isConnected)return;
+ const c=get(drag.id);
+ if(!c?.selected)return;
+ const first=Math.min(drag.start,drag.end),last=Math.max(drag.start,drag.end);
+ const months=uniqueMonths([...c.months,...MONTHS.slice(first,last+1)]);
+ if(months.length===c.months.length)return;
+ change(c.id,{months});
+ render();
+}
+
+function cancelRoadmapDrag(e){
+ if(!roadmapDrag||e?.pointerId!==undefined&&e.pointerId!==roadmapDrag.pointerId)return;
+ clearRoadmapDrag();
+ skipRoadmapClick=true;
+}
+
 function showDialog(id){const d=document.getElementById(id);if(!d.open){dismissToast();const el=document.activeElement;const attrs=el?.dataset||{};dialogFocus.set(id,{el,id:el?.id,key:attrs.focusKey,action:attrs.action,item:attrs.id});d.showModal();}document.body.style.overflow='hidden';placeToast();}
 function closeDialog(id){const d=document.getElementById(id);if(!d.open)return;const a=dialogFocus.get(id);dialogFocus.delete(id);d.close();placeToast();const openDialogs=[...document.querySelectorAll('dialog[open]')];if(!openDialogs.length)document.body.style.overflow='';const main=document.getElementById('main-content'),current=openDialogs.at(-1)||document;let target=a?.el?.isConnected&&current.contains(a.el)?a.el:null;if(!target&&a?.id)target=current.querySelector('#'+CSS.escape(a.id));if(!target&&a?.key)target=current.querySelector('[data-focus-key="'+CSS.escape(a.key)+'"]');if(!target&&a?.action){const q='[data-action="'+CSS.escape(a.action)+'"]'+(a.item?'[data-id="'+CSS.escape(a.item)+'"]':'');target=current.querySelector(q);}if(!target||target===document.body)target=current===document?main:current.querySelector('button:not([disabled])');target?.focus({preventScroll:true});}
 function orientationLink(c){
  if(!c.otUrl||!safeURL(c.otUrl))return '';
  return `<a class="price-source" href="${esc(c.otUrl)}" target="_blank" rel="noopener noreferrer">공개 OT 보기 ${icon('external')}</a>`;
 }
-function openDetail(id,forBrowse=false){detailId=id;detailBrowse=forBrowse;const c=get(id,detailBrowse);if(!c)return;document.getElementById('detail-dialog').innerHTML=`<div class="dialog-layout"><header class="dialog-head"><h2 id="detail-dialog-title">강좌·교재 상세</h2><button class="icon-btn" data-action="close-dialog" data-dialog="detail-dialog" aria-label="상세 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="row wrap"><span class="badge orange">${subjectName(c.subject)}</span>${catalogCategories(c).map(label=>`<span class="badge">${esc(label)}</span>`).join('')}${releaseText(c)?'<span class="badge orange">'+esc(releaseText(c))+'</span>':''}${c.id.startsWith('custom-')?'<span class="badge">직접 추가</span>':''}</div>${c.status==='archived'?'<p class="detail-subnote">판매처에서 종료를 확인한 항목입니다.</p>':''}<h3 class="detail-title">${esc([offerTitle(c),c.bundledBookId&&c.componentLabel].filter(Boolean).join(' · '))}</h3><div class="detail-meta"><span>${esc(c.teacher||'저자 미정')}</span><span class="catalog-vendor">${vendorMark(c.store)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div><section class="detail-section"><h3 >영역</h3><div class="areas">${displayAreas(c).length?displayAreas(c).map(a=>`<span class="badge">${esc(a)}</span>`).join(''):'<span class="muted small">미지정</span>'}</div></section>${ui.route!=='catalog'&&c.selected?`<section class="detail-section"><div class="between"><h3>학습 월 <span class="muted small">2026–2027년</span></h3><button class="text-btn" data-action="clear-months" data-id="${esc(c.id)}" id="clear-months-button">월 지우기</button></div><div class="month-picker" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button data-action="toggle-month" data-id="${esc(c.id)}" data-month="${m}" aria-pressed="${c.months.includes(m)}" aria-label="${monthLabel(m,m===0)} 학습" data-detail-month="${m}">${monthLabel(m)}</button>`).join('')}</div><p class="detail-subnote">월을 누르면 현재 계획에 바로 반영됩니다.</p><p class="period-preview" id="period-preview" role="status" aria-atomic="true">${esc(monthsText(c.months))}</p></section>`:''}${lectureDetails(c)}${c.sessions?.length?`<section class="detail-section"><h3>개강 일정</h3>${c.sessions.map(session=>`<p>${esc(session)}</p>`).join('')}</section>`:''}<section class="detail-section"><h3>가격</h3><div class="price-full">${fullPrices(c)}</div>${c.store==='EBS'&&c.status==='scheduled'?'<p class="detail-subnote">권별 구성과 가격은 공개 후 반영합니다.</p>':''}<div class="detail-links">${orientationLink(c)}${(c.priceLinks||[]).filter(safeURL).map((url,i)=>`<a class="price-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">바로가기 링크${c.priceLinks.length>1?' '+(i+1):''} ${icon('external')}</a>`).join('')}</div></section>${c.id.startsWith('custom-')?`<button class="text-btn" style="color:var(--danger)" data-action="delete-custom" data-id="${esc(c.id)}">${icon('trash')}직접 추가 항목 삭제</button>`:''}</div><footer class="dialog-foot"><button class="btn" data-action="edit" data-id="${esc(c.id)}">${icon('edit')}정보 수정</button>${ui.route==='catalog'?detailSelectionBox(c):`<button class="btn primary" data-action="toggle-selection" data-id="${esc(c.id)}" id="detail-selection-button"></button>`}${ui.route!=='catalog'&&c.selected?'<button type="button" class="btn" data-action="close-dialog" data-dialog="detail-dialog">완료</button>':''}</footer></div>`;updateDetail();showDialog('detail-dialog');}
+function openDetail(id,forBrowse=false){detailId=id;detailBrowse=forBrowse;const c=get(id,detailBrowse);if(!c)return;document.getElementById('detail-dialog').innerHTML=`<div class="dialog-layout"><header class="dialog-head"><h2 id="detail-dialog-title">강좌·교재 상세</h2><button class="icon-btn" data-action="close-dialog" data-dialog="detail-dialog" aria-label="상세 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="row wrap"><span class="badge orange">${subjectName(c.subject)}</span>${catalogCategories(c).map(label=>`<span class="badge">${esc(label)}</span>`).join('')}${releaseText(c)?'<span class="badge orange">'+esc(releaseText(c))+'</span>':''}${c.id.startsWith('custom-')?'<span class="badge">직접 추가</span>':''}</div>${c.status==='archived'?'<p class="detail-subnote">판매처에서 종료를 확인한 항목입니다.</p>':''}<h3 class="detail-title">${esc([offerTitle(c),c.bundledBookId&&c.componentLabel].filter(Boolean).join(' · '))}</h3><div class="detail-meta"><span>${esc(c.teacher||'저자 미정')}</span><span class="catalog-vendor">${vendorMark(c.store)}</span><span class="divider-dot">${isCourse(c)?'강의 있음':'강의 없음'}</span></div><section class="detail-section"><h3 >영역</h3><div class="areas">${displayAreas(c).length?displayAreas(c).map(a=>`<span class="badge">${esc(a)}</span>`).join(''):'<span class="muted small">미지정</span>'}</div></section>${ui.route!=='catalog'&&c.selected?`<section class="detail-section"><div class="between"><h3>학습 월 <span class="muted small">2026–2027년</span></h3><button class="text-btn" data-action="clear-months" data-id="${esc(c.id)}" id="clear-months-button">월 지우기</button></div><div class="month-picker" role="group" aria-label="학습 월 선택">${MONTHS.map(m=>`<button data-action="toggle-month" data-id="${esc(c.id)}" data-month="${m}" aria-pressed="${c.months.includes(m)}" aria-label="${monthLabel(m,m===0)} 학습" data-detail-month="${m}">${monthLabel(m)}</button>`).join('')}</div><p class="period-preview" id="period-preview" role="status" aria-atomic="true">${esc(monthsText(c.months))}</p></section>`:''}${lectureDetails(c)}${c.sessions?.length?`<section class="detail-section"><h3>개강 일정</h3>${c.sessions.map(session=>`<p>${esc(session)}</p>`).join('')}</section>`:''}<section class="detail-section"><h3>가격</h3><div class="price-full">${fullPrices(c)}</div>${c.store==='EBS'&&c.status==='scheduled'?'<p class="detail-subnote">권별 구성과 가격은 공개 후 반영합니다.</p>':''}<div class="detail-links">${orientationLink(c)}${(c.priceLinks||[]).filter(safeURL).map((url,i)=>`<a class="price-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">바로가기 링크${c.priceLinks.length>1?' '+(i+1):''} ${icon('external')}</a>`).join('')}</div></section>${c.id.startsWith('custom-')?`<button class="text-btn" style="color:var(--danger)" data-action="delete-custom" data-id="${esc(c.id)}">${icon('trash')}직접 추가 항목 삭제</button>`:''}</div><footer class="dialog-foot"><button class="btn" data-action="edit" data-id="${esc(c.id)}">${icon('edit')}정보 수정</button>${ui.route==='catalog'?detailSelectionBox(c):`<button class="btn primary" data-action="toggle-selection" data-id="${esc(c.id)}" id="detail-selection-button"></button>`}${ui.route!=='catalog'&&c.selected?'<button type="button" class="btn" data-action="close-dialog" data-dialog="detail-dialog">완료</button>':''}</footer></div>`;updateDetail();showDialog('detail-dialog');}
 function detailSelectionBox(c){
  return `<label class="detail-select-label" data-subject-color="${c.subject}"><input type="checkbox" id="detail-select-checkbox" data-select="${esc(c.id)}" ${detailBrowse?'data-browse':''} ${c.selected?'checked':''}>내 커리큘럼에 담기</label>`;
 }
@@ -2073,7 +2188,14 @@ function closeMenu(){const s=document.getElementById('sidebar');s.classList.remo
 function syncSidebar(){const mobile=matchMedia('(max-width:720px)').matches,open=document.getElementById('sidebar').classList.contains('open');document.getElementById('sidebar').inert=mobile&&!open;for(const el of document.querySelectorAll('.main-shell,.mobile-nav,.skip'))el.inert=mobile&&open;}
 function resetFilters(){Object.assign(ui,{query:'',category:SUBJECT_CATEGORIES[ui.subject]?.[0]||SUBJECT_CATEGORIES.ko[0],teacher:'all',store:'all',lecture:'all',area:'all',limit:CATALOG_PAGE_SIZE});}
 // All visible controls use this delegated event layer; nothing calls Notion or a server.
+document.addEventListener('pointerdown',startRoadmapDrag);
+document.addEventListener('pointermove',trackRoadmapDrag,{passive:true});
+document.addEventListener('pointerup',endRoadmapDrag);
+document.addEventListener('pointercancel',cancelRoadmapDrag);
+document.addEventListener('lostpointercapture',cancelRoadmapDrag);
+window.addEventListener('blur',()=>cancelRoadmapDrag());
 document.addEventListener('click',e=>{
+ if(skipRoadmapClick&&e.detail){skipRoadmapClick=false;e.preventDefault();return;}
  const helpLink=e.target.closest('[data-help-link]');if(helpLink){e.preventDefault();document.querySelector(helpLink.getAttribute('href'))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});return;}
  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,id=b.dataset.id,m=Number(b.dataset.month);
  if(a==='navigate'){if(b.dataset.allSubjects==='true'){ui.subject='all';resetFilters();}navigate(b.dataset.route);}
@@ -2146,7 +2268,11 @@ document.addEventListener('submit',e=>{
  else if(e.target.id==='pass-price-form'){e.preventDefault();savePassPrice(e.target);}
 });
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)closeDialog(d.id);});d.addEventListener('cancel',e=>{e.preventDefault();closeDialog(d.id);});d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.body.style.overflow='';});});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sidebar').classList.contains('open')){closeMenu();document.getElementById('menu-button').focus();}});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(roadmapDrag){e.preventDefault();cancelRoadmapDrag();return;}
+ if(document.getElementById('sidebar').classList.contains('open')){closeMenu();document.getElementById('menu-button').focus();}
+});
 window.addEventListener('popstate',()=>{const r=location.hash.slice(1);if(routes.includes(r))openRoute(r);else if(!r)openRoute('catalog');});
 mobileLayout.addEventListener('change',()=>{
  closeMenu();
