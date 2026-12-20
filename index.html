@@ -286,6 +286,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .month-picker button { white-space:nowrap; }
 .form-price-original { grid-column:1/-1; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
 .required-mark { color:var(--accent-ink); }
+#item-form .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+#item-form .form-field { min-width:0; }
+#item-form .form-field[hidden],#item-form input[hidden] { display:none; }
+#item-form .form-field input:not([type=checkbox]),#item-form select,#item-form .area-choices label { min-height:44px; }
+.item-lecture { grid-column:1/-1; display:flex; align-items:center; gap:8px; width:fit-content; min-height:44px; font-size:14px; cursor:pointer; }
+.item-lecture input { width:18px; height:18px; margin:0; accent-color:var(--accent-ink); }
+@media(max-width:720px) { #item-form .form-grid { row-gap:12px; } }
 .mini-month-items { margin:0 0 4px; list-style:none; padding:0; font-size:14px; }
 .mini-month-items li { display:flex; align-items:baseline; gap:9px; }
 .mini-month-items .subject-dot { align-self:center; }
@@ -1715,9 +1722,11 @@ function priceDisplay(c){
  return `<span class="price-preview ${knownPrice(c)?'known':''}">${catalogPrice(c)}</span>`;
 }
 
-function placeToast(){const el=document.getElementById('toast');const d=[...document.querySelectorAll('dialog[open]')].at(-1),foot=d?.querySelector('.dialog-foot');if(foot){if(el.nextElementSibling!==foot)foot.before(el);}else if(el.parentNode!==document.body)document.body.appendChild(el);}
-function dismissToast(){clearTimeout(toastTimer);toastUndo=null;document.getElementById('toast').classList.remove('show');}
-function toast(text,undo){placeToast();clearTimeout(toastTimer);toastUndo=undo||null;const el=document.getElementById('toast');el.innerHTML=`<span>${esc(text)}</span>${undo?'<button data-action="undo">되돌리기</button>':''}`;el.classList.add('show');toastTimer=setTimeout(()=>{el.classList.remove('show');toastUndo=null;},undo?10000:3800);}
+// Keep the live region when a dialog replaces its content after an edit.
+const toastElement=document.getElementById('toast');
+function placeToast(){const el=toastElement;const d=[...document.querySelectorAll('dialog[open]')].at(-1),foot=d?.querySelector('.dialog-foot');if(foot){if(el.nextElementSibling!==foot)foot.before(el);}else if(el.parentNode!==document.body)document.body.appendChild(el);}
+function dismissToast(){clearTimeout(toastTimer);toastUndo=null;toastElement.classList.remove('show');}
+function toast(text,undo){placeToast();clearTimeout(toastTimer);toastUndo=undo||null;const el=toastElement;el.innerHTML=`<span>${esc(text)}</span>${undo?'<button data-action="undo">되돌리기</button>':''}`;el.classList.add('show');toastTimer=setTimeout(()=>{el.classList.remove('show');toastUndo=null;},undo?10000:3800);}
 function rememberFocus(){const e=document.activeElement;return e&&e.id?{id:e.id,start:e.selectionStart,end:e.selectionEnd}:e?.dataset?.focusKey?{key:e.dataset.focusKey}:null;}
 function restoreFocus(f){if(!f)return;let e=f.id?document.getElementById(f.id):document.querySelector(`[data-focus-key="${CSS.escape(f.key)}"]`);if(e){e.focus({preventScroll:true});if(typeof f.start==='number'&&e.setSelectionRange)try{e.setSelectionRange(f.start,f.end);}catch{}}}
 
@@ -1943,12 +1952,56 @@ function detailSelectionBox(c){
  return `<label class="detail-select-label" data-subject-color="${c.subject}"><input type="checkbox" id="detail-select-checkbox" data-select="${esc(c.id)}" ${detailBrowse?'data-browse':''} ${c.selected?'checked':''}>내 커리큘럼에 담기</label>`;
 }
 function updateDetail(monthsChanged=false){const c=get(detailId,detailBrowse);if(!c)return;const d=document.getElementById('detail-dialog');d.querySelectorAll('[data-detail-month]').forEach(b=>b.setAttribute('aria-pressed',String(c.months.includes(Number(b.dataset.detailMonth)))));const period=d.querySelector('#period-preview');if(period)period.textContent=(monthsChanged?'반영됨 · ':'')+monthsText(c.months);const clear=d.querySelector('#clear-months-button');if(clear)clear.disabled=!c.months.length;const checkbox=d.querySelector('#detail-select-checkbox');if(checkbox)checkbox.checked=c.selected;const btn=d.querySelector('#detail-selection-button');if(btn){btn.innerHTML=icon(c.selected?'check':'plus')+(c.selected?'선택됨 · 해제':'내 커리큘럼에 추가');btn.classList.toggle('soft',c.selected);btn.classList.toggle('primary',!c.selected);btn.setAttribute('aria-pressed',String(c.selected));}}
-function openForm(id){formEditId=id||null;const c=id?get(id):{name:'',subject:ui.subject==='all'?'ko':ui.subject,teacher:'',store:'',category:'',lecture:false,areas:[],price:'',priceLinks:[]};const cats=unique(all().map(x=>x.category));
+function categoryChoices(subject,selected=''){
+ return '<option value="">선택 안 함</option>'+(SUBJECT_CATEGORIES[subject]||[]).map(value=>`<option value="${esc(value)}"${value===selected?' selected':''}>${esc(value)}</option>`).join('');
+}
+function itemChoiceField(name,label,items,current){
+ const values=unique(items.map(c=>c[name]?.trim())).sort((a,b)=>a.localeCompare(b,'ko-KR'));
+ const value=current?.trim()||'',direct=Boolean(value&&!values.includes(value));
+ return `<div class="form-field">
+  <label for="item-${name}">${label}</label>
+  <select id="item-${name}" name="${name}" data-direct-field="${name}Custom">
+   <option value="">선택 안 함</option><option value="" data-direct${direct?' selected':''}>직접 입력</option>
+   ${values.map(option=>`<option value="${esc(option)}"${option===value?' selected':''}>${esc(option)}</option>`).join('')}
+  </select>
+  <input type="text" name="${name}Custom" maxlength="120" aria-label="${label} 직접 입력" placeholder="${label} 입력" value="${direct?esc(value):''}"${direct?'':' hidden disabled'}>
+ </div>`;
+}
+function openForm(id){
+ formEditId=id||null;
+ const c=id?get(id):{name:'',subject:ui.subject==='all'?'ko':ui.subject,teacher:'',store:'',category:'',lecture:false,areas:[],price:'',priceLinks:[]};
+ const options=all().filter(item=>item.status!=='archived'&&!item.catalogExcluded);
  const costs=itemCosts(c,false);
  const exact=cost=>cost?.min!==undefined&&!cost.unknown&&cost.min===cost.max?String(cost.min):'';
  const tuition=exact(costs.tuition),book=exact(costs.books);
  const previousPrice=c.price&&(c.lecture&&!tuition||!book)?c.price:'';
- document.getElementById('form-dialog').innerHTML=`<form id="item-form" class="dialog-layout"><header class="dialog-head"><h2 id="form-dialog-title">${id?'항목 정보 수정':'강좌·교재 직접 추가'}</h2><button type="button" class="icon-btn" data-action="close-dialog" data-dialog="form-dialog" aria-label="입력 창 닫기">${icon('close')}</button></header><div class="dialog-body"><div class="form-error" id="item-error" role="alert"></div><div class="form-grid"><label class="form-field full"><span>이름 <span class="required-mark" aria-hidden="true">*</span></span><input name="name" type="text" required maxlength="250" value="${esc(c.name)}" placeholder="강좌 또는 교재 이름" autofocus></label><label class="form-field"><span>과목 <span class="required-mark" aria-hidden="true">*</span></span><select name="subject" required>${SUBJECTS.map(s=>`<option value="${s.id}" ${c.subject===s.id?'selected':''}>${s.name}</option>`).join('')}</select></label><label class="form-field">분류<input name="category" type="text" maxlength="120" value="${esc(c.category)}" list="category-options" placeholder="선택 사항"><datalist id="category-options">${cats.map(v=>`<option value="${esc(v)}">`).join('')}</datalist></label><label class="form-field">강사·저자<input name="teacher" type="text" maxlength="120" value="${esc(c.teacher)}" placeholder="선택 사항"></label><label class="form-field">구매처<input name="store" type="text" maxlength="120" value="${esc(c.store)}" placeholder="선택 사항"></label><label class="form-field">강의 유무<select name="lecture"><option value="false" ${!c.lecture?'selected':''}>강의 없음</option><option value="true" ${c.lecture?'selected':''}>강의 있음</option></select></label><fieldset class="form-field form-areas full"><legend>영역</legend><div class="area-choices" data-area-choices>${areaChoices(c.subject,id?displayAreas(c):[])}</div></fieldset><label class="form-field"><span>강좌비 <span class="muted">(원)</span></span><input name="tuition" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${tuition}"></label><label class="form-field"><span>교재비 <span class="muted">(원)</span></span><input name="bookCost" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${book}"></label>${previousPrice?'<p class="form-price-original">현재 가격 · '+esc(formatPriceText(previousPrice))+'</p>':''}<label class="form-field full">판매처 URL<input name="priceLink" type="url" value="${esc(c.priceLinks?.[0]||'')}" maxlength="2000" placeholder="https://… (선택 사항)"></label></div><p class="detail-subnote">${id?'수정 사항이 내 계획에 반영됩니다.':'추가한 항목은 내 커리큘럼에 담깁니다.'}</p></div><footer class="dialog-foot"><button type="button" class="btn" data-action="close-dialog" data-dialog="form-dialog">취소</button><button type="submit" class="btn primary">${id?'수정 저장':'추가'}</button></footer></form>`;
+ document.getElementById('form-dialog').innerHTML=`<form id="item-form" class="dialog-layout">
+  <header class="dialog-head">
+   <h2 id="form-dialog-title">${id?'항목 정보 수정':'강좌·교재 직접 추가'}</h2>
+   <button type="button" class="icon-btn" data-action="close-dialog" data-dialog="form-dialog" aria-label="입력 창 닫기">${icon('close')}</button>
+  </header>
+  <div class="dialog-body">
+   <div class="form-error" id="item-error" role="alert"></div>
+   <div class="form-grid">
+    <label class="form-field full"><span>이름 <span class="required-mark" aria-hidden="true">*</span></span><input name="name" type="text" required maxlength="250" value="${esc(c.name)}" placeholder="강좌 또는 교재 이름" autofocus></label>
+    <label class="form-field"><span>과목 <span class="required-mark" aria-hidden="true">*</span></span><select name="subject" required>${SUBJECTS.map(s=>`<option value="${s.id}" ${c.subject===s.id?'selected':''}>${s.name}</option>`).join('')}</select></label>
+    <label class="form-field">분류<select name="category">${categoryChoices(c.subject,c.category)}</select></label>
+    ${itemChoiceField('teacher','강사·저자',options,c.teacher)}
+    ${itemChoiceField('store','구매처',options,c.store)}
+    <fieldset class="form-field form-areas full"><legend>영역</legend><div class="area-choices" data-area-choices>${areaChoices(c.subject,id?displayAreas(c):[])}</div></fieldset>
+    <label class="item-lecture"><input type="checkbox" name="lecture" value="true" ${c.lecture?'checked':''}>강의 있음</label>
+    <label class="form-field" data-tuition-field><span>강좌비 <span class="muted">(원)</span></span><input name="tuition" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${tuition}"></label>
+    <label class="form-field" data-book-field><span>교재비 <span class="muted">(원)</span></span><input name="bookCost" type="number" min="0" step="1" inputmode="numeric" placeholder="가격 미정" value="${book}"></label>
+    ${previousPrice?'<p class="form-price-original">현재 가격 · '+esc(formatPriceText(previousPrice))+'</p>':''}
+    <label class="form-field full">판매처 URL<input name="priceLink" type="url" value="${esc(c.priceLinks?.[0]||'')}" maxlength="2000" placeholder="https://… (선택 사항)"></label>
+   </div>
+   ${id?'<p class="detail-subnote">수정 사항이 내 계획에 반영됩니다.</p>':''}
+  </div>
+  <footer class="dialog-foot">
+   <button type="button" class="btn" data-action="close-dialog" data-dialog="form-dialog">취소</button>
+   <button type="submit" class="btn primary">${id?'수정 저장':'추가'}</button>
+  </footer>
+ </form>`;
  updateItemForm(document.getElementById('item-form'));
  showDialog('form-dialog');
 }
@@ -1956,7 +2009,14 @@ function areaChoices(subject,selected=[]){
  return FILTER_AREAS[subject].map(area=>`<label><input type="checkbox" name="areas" value="${esc(area)}" ${selected.includes(area)?'checked':''}><span>${esc(area)}</span></label>`).join('');
 }
 function updateItemForm(form){
- form.elements.tuition.disabled=form.elements.lecture.value!=='true';
+ const hideTuition=!form.elements.lecture.checked;
+ form.querySelector('[data-tuition-field]').hidden=form.elements.tuition.disabled=hideTuition;
+ form.querySelector('[data-book-field]').classList.toggle('full',hideTuition);
+ for(const choice of form.querySelectorAll('[data-direct-field]')){
+  const manual=choice.selectedOptions[0]?.hasAttribute('data-direct');
+  const input=form.elements[choice.dataset.directField];
+  input.hidden=input.disabled=!manual;
+ }
  form.querySelector('button[type="submit"]').disabled=!form.elements.name.value.trim();
 }
 
@@ -1966,14 +2026,16 @@ function submitItem(form){
  form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
  if(!name)return showFormError(form.elements.name,'이름을 입력해 주세요.');
  if(url&&!safeURL(url))return showFormError(form.elements.priceLink,'가격 출처는 http 또는 https 주소로 입력해 주세요.');
+ const subject=String(d.get('subject')),category=String(d.get('category'));
+ if(category&&!SUBJECT_CATEGORIES[subject]?.includes(category))return showFormError(form.elements.category,'선택한 과목의 분류를 골라 주세요.');
  const chosenAreas=new Set(d.getAll('areas'));
- const areas=FILTER_AREAS[d.get('subject')].filter(area=>chosenAreas.has(area));
+ const areas=FILTER_AREAS[subject].filter(area=>chosenAreas.has(area));
  if(!id&&state.custom.length>=1000)return showFormError(form.elements.name,'직접 추가 항목은 이 기기에서 1,000개까지 저장할 수 있습니다.');
  const existing=id?get(id):null,firstLink=existing?.priceLinks?.[0]||'',priceLinks=url===firstLink?(existing?.priceLinks||[]):url?[url]:[];
  const lecture=d.get('lecture')==='true';
  const amounts=[];
  const priceFields=[['tuition','강좌'],['bookCost','교재']];
- const updatePrice=!existing||lecture!==existing.lecture||priceFields.some(([field])=>form.elements[field].value!==form.elements[field].defaultValue);
+ const updatePrice=!existing||lecture!==existing.lecture||priceFields.some(([field])=>!form.elements[field].disabled&&form.elements[field].value!==form.elements[field].defaultValue);
  for(const [field,label] of priceFields){
   if(!d.has(field)||d.get(field)==='')continue;
   const amount=Number(d.get(field));
@@ -1981,7 +2043,8 @@ function submitItem(form){
   amounts.push(label+' '+amount.toLocaleString('ko-KR')+'원');
  }
  const price=updatePrice?amounts.join(' / '):existing.price;
- const patch={name,subject:String(d.get('subject')),teacher:String(d.get('teacher')).trim(),store:String(d.get('store')).trim(),category:String(d.get('category')).trim(),lecture,areas,price,priceLinks};
+ const itemChoice=name=>String(d.get(name+'Custom')??d.get(name)??'').trim();
+ const patch={name,subject,teacher:itemChoice('teacher'),store:itemChoice('store'),category,lecture,areas,price,priceLinks};
  let newId=id;if(id){change(id,patch);}else{newId='custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);state.custom.push({id:newId,...patch,selected:true,months:[]});persist();}
  const returningToDetail=Boolean(id&&detailId===id&&document.getElementById('detail-dialog').open);
  closeDialog('form-dialog');render();openDetail(newId,returningToDetail&&detailBrowse);
@@ -2059,7 +2122,11 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('compositionend',e=>{if(e.target.id==='catalog-search')updateCatalogQuery(e.target.value);});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.select)setSelected(t.dataset.select,t.checked,true,Object.hasOwn(t.dataset,'browse'));else if(t.dataset.pass)changePass(t);else if(t.matches('[data-pass-quote]')&&t.value!=='')t.form.elements.amount.value=t.value;else if(t.dataset.filter){ui[t.dataset.filter]=t.value;if(t.dataset.filter==='store'&&ui.teacher!=='all'&&!teacherOptions().includes(ui.teacher))ui.teacher='all';ui.limit=CATALOG_PAGE_SIZE;render();}else if(t.form?.id==='item-form'){
- if(t.name==='subject')t.form.querySelector('[data-area-choices]').innerHTML=areaChoices(t.value);
+ if(t.name==='subject'){
+  const category=t.form.elements.category;
+  category.innerHTML=categoryChoices(t.value,category.value);
+  t.form.querySelector('[data-area-choices]').innerHTML=areaChoices(t.value);
+ }
  updateItemForm(t.form);
 }});
 document.addEventListener('toggle',e=>{
