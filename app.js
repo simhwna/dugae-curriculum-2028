@@ -631,7 +631,7 @@ function clearScope(){
   });
  });
 }
-function download(filename,data,type='application/json'){try{const blob=data instanceof Blob?data:new Blob([data],{type}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('파일 다운로드를 요청했습니다.');}catch{toast('브라우저에서 다운로드를 허용해 주세요.');}}
+function download(filename,data,type='application/json'){try{const blob=data instanceof Blob?data:new Blob([data],{type}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast(blob.type.startsWith('image/')?'이미지를 다운로드했습니다':'파일 다운로드를 요청했습니다.');}catch{toast('브라우저에서 다운로드를 허용해 주세요.');}}
 
 
 function decodeBackup(text){const b=JSON.parse(text);if(!['formed.curriculum','dugae.curriculum'].includes(b.format)||b.version!==1||b.edition!==EDITION)throw Error('이 플래너의 백업 파일을 선택해 주세요.');return validateState(b.state);}
