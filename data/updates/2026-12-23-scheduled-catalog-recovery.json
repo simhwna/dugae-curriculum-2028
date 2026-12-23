@@ -1,0 +1,888 @@
+{
+  "id": "2026-12-23-scheduled-catalog-recovery",
+  "date": "2026-12-23",
+  "coverage": [
+    {
+      "source": "mega",
+      "scope": "2028 공식 교재 입고표와 뉴런·V 단어 상세",
+      "state": "partial",
+      "url": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "note": "12월 하순 입고 목록과 현우진·김지영 공식 상품과 공지를 확인했습니다. 대수 뉴런·시냅스 판매 상태, 미적분Ⅰ 개강, PRIMER·기출생각집 입고 변동과 V 단어를 반영했습니다. 강사 전체 목록과 원가가 상충한 상품은 추가 확인이 필요합니다."
+    },
+    {
+      "source": "daesung",
+      "scope": "2028 신규 강좌·교재 목록과 정상모 Reborn 세 영역 상세",
+      "state": "partial",
+      "url": "https://www.mimacstudy.com/main/main.ds",
+      "note": "공식 신규 목록과 정상모의 세 영역 실제 수강 신청을 비교해 강좌·본교재 및 워크북 가격과 구성을 확인했습니다. 신규 전체 강사진의 개별 과목은 모두 대조하지 못했습니다."
+    },
+    {
+      "source": "etoos",
+      "scope": "2028 새강좌·새교재의 12월 18~23일 개강·입고 및 표시된 예정일",
+      "state": "partial",
+      "url": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-23",
+      "note": "공식 일정과 확인 가능한 상세를 대조했습니다. 모의고사, 전년도, 진로선택 및 교재 주문용 0원 강좌는 제외했습니다. 일반 목록과 개별 상세가 다를 때는 확인 근거를 남겼습니다. 일부 세부 단원과 교재는 전체 상품 코드가 확인되지 않았습니다."
+    },
+    {
+      "source": "books",
+      "scope": "2028 공식 시리즈 및 이해원·나르샤 교재패스",
+      "state": "partial",
+      "url": "https://www.sdijbooks.com/main",
+      "note": "폴라리스 신규 시리즈와 이해원·나르샤 패스 구성을 비교했습니다. 세 시리즈는 등록돼 있으며 새 가격과 전체 도서 최신순 목록은 확인하지 못했습니다."
+    },
+    {
+      "source": "sdijc",
+      "scope": "2028 시대인재C 공개 국어 상품",
+      "state": "partial",
+      "url": "https://contents.sdij.com/",
+      "note": "공개 홈과 강은양 교재 일부를 확인했습니다. 다른 과목의 전체 목록은 확인하지 못했습니다."
+    },
+    {
+      "source": "sdijlive",
+      "scope": "2028 시대인재 라이브 공개 고3 겨울 시간표",
+      "state": "partial",
+      "url": "https://www.sdijon.com/course/curriculum",
+      "note": "공개 고3 겨울 시간표의 날짜와 신청 표시를 확인했습니다. 동일 강사의 기존 강좌와 매칭해 각 개강일을 검증하는 단계는 남아 있습니다."
+    },
+    {
+      "source": "mive",
+      "scope": "2028 대인라 공식 수강 신청 목록",
+      "state": "unavailable",
+      "url": "https://www.mimacstudy.com/mive/miveMain.ds",
+      "note": "공식 주소를 원격 조회에서 열지 못해 기존 정보를 유지했습니다."
+    },
+    {
+      "source": "ebs",
+      "scope": "2028 EBS 연계교재의 공식 발행 일정과 권별 목록",
+      "state": "unavailable",
+      "url": "https://book.ebs.co.kr/roadmap/high",
+      "note": "로드맵의 권별 본문을 읽을 수 없었으며 2028 개별 권과 판매가를 확인할 공개 공식 근거를 확보하지 못했습니다."
+    },
+    {
+      "source": "xistory",
+      "scope": "2028 수능 대비 자이스토리 공식 시리즈",
+      "state": "partial",
+      "url": "https://www.book-sk.co.kr/book/index.asp?schSection=1&schSeries=221",
+      "note": "공식 시리즈 목록을 대조했습니다. 매체별 판본과 가격의 전체 확인은 포함하지 않았습니다."
+    },
+    {
+      "source": "mothertong",
+      "scope": "마더텅 공식 수능기출문제집 2028 판본",
+      "state": "partial",
+      "url": "https://www.toptutor.co.kr/book/book_list.jsp?tcid=1",
+      "note": "공식 목록 검색과 대수 판본의 판매 페이지를 확인했습니다. 마더텅 전체 새 판본 목록은 확인하지 못했습니다."
+    },
+    {
+      "source": "yigam",
+      "scope": "2028 이감 공식 올인원 패키지",
+      "state": "partial",
+      "url": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "note": "월간 간쓸개 구성과 기존 387,600원 할인 가격을 재확인했습니다. 개별 판매 목록 전체는 확인하지 않았습니다."
+    },
+    {
+      "source": "sangsang",
+      "scope": "2028 상상 국어 공식 스토어",
+      "state": "partial",
+      "url": "https://imaginecne.com/store/",
+      "note": "공개 스토어의 연간 패키지와 이매진을 확인했습니다. 현재 전체 옵션 가격과 판매 조건은 확인하지 못했습니다."
+    },
+    {
+      "source": "hansu",
+      "scope": "2028 한수 수능 완주 패키지",
+      "state": "partial",
+      "url": "https://www.ihansu.com/",
+      "note": "공식 온라인 스토어에 2028 완주 패키지가 표시됩니다. 새 판매가와 개별 교재 변동은 확인하지 못했습니다."
+    },
+    {
+      "source": "batang",
+      "scope": "2028 바탕 연간 패키지 공식 판매 페이지",
+      "state": "partial",
+      "url": "https://www.megastudy.net/event/2020/1218_test/main.asp",
+      "note": "2028 바탕 연간 상품 안내를 확인했습니다. 최근 최종 판매가와 별도 상품 전수 확인은 포함되지 않습니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60934",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "현우진의 뉴런 - 대수",
+      "teacher": "현우진",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60934&TEC_CD=woojinmath",
+      "evidenceNote": "공식 상세에 수강 신청과 본강이 공개됐으며 강좌비는 150,000원입니다.",
+      "existingId": "bbbb5bbd6ea9dd1d7599a822867c3dee"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30374",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "뉴런 대수",
+      "teacher": "현우진",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60934&TEC_CD=woojinmath",
+      "evidenceNote": "강좌 상세에서 2028 대수 본교재를 34,000원에 주문할 수 있습니다. 도서 번호 30374.",
+      "existingId": "1ebd716b52601d026ebd2ef1b1d68e85"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30375",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "SYNAPSE 대수",
+      "teacher": "현우진",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60934&TEC_CD=woojinmath",
+      "evidenceNote": "강좌 상세에서 2028 대수 시냅스를 별도로 주문할 수 있습니다. 도서 번호 30375.",
+      "existingId": "f1026260457f3dfce0770d21f36f097e"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60935",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "현우진의 뉴런 - 미적분Ⅰ",
+      "teacher": "현우진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/mobile/smart/teacher/notice/notice_list.asp?dom_cd=2&idx=49539&tec_cd=woojinmath",
+      "evidenceNote": "현우진 공식 공지에서 뉴런 미적분Ⅰ 개강을 12월 24일로 안내합니다. 사전 판매 중입니다.",
+      "existingId": "8cccb7a42620249ad2611f69ac27c878",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30910",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "PRIMER",
+      "teacher": "한종철",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "evidenceNote": "최신 입고 일정에서 PRIMER 본권과 문제편 세트를 12월 24일로 안내합니다.",
+      "existingId": "eb9beabd68d6005aed82f8628f366206",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30565",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "김기현의 기출생각집 (4점) 확률과 통계",
+      "teacher": "김기현",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/m_inc/m_newBookArea_ax.asp",
+      "evidenceNote": "최신 입고 일정에서 기출생각집 4점 확률과 통계 교재를 12월 28일로 안내합니다.",
+      "existingId": "82c185a70d123e6183eaf53937337b42",
+      "releaseOn": "2026-12-28"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61116",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "V 단어 - 정답의 KEY가 되다",
+      "teacher": "김지영",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61116&TEC_CD=sayyeah97",
+      "evidenceNote": "공식 상품 상세에 수강 신청과 본강이 공개됐습니다. 교재 30996은 12월 24일 입고 예정입니다.",
+      "existingId": "fb250adbbf9d74544bf5ccb5841edfa9",
+      "price": "강좌 75,000원 / 교재 28,000원",
+      "componentGroup": "mega-v-vocab",
+      "componentLabel": "강좌",
+      "seriesName": "V 단어",
+      "mainBookId": "29d7413190825f4a8fef3b60342b3efc"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30996",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "V 단어",
+      "teacher": "김지영",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61116&TEC_CD=sayyeah97",
+      "evidenceNote": "공식 강좌 상세의 주교재입니다. 12월 24일 입고 예고와 단일 교재비 28,000원을 확인했습니다.",
+      "category": "단어",
+      "areas": [
+        "어휘"
+      ],
+      "componentGroup": "mega-v-vocab",
+      "componentLabel": "본교재",
+      "seriesName": "V 단어",
+      "price": "교재 28,000원",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35482",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "T.EX.T 종합",
+      "teacher": "박광일",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-23",
+      "evidenceNote": "새교재 목록에서 박광일 T.EX.T 종합이 12월 18일 입고 완료로 표시됩니다.",
+      "existingId": "078693ac2436921e19c21ab0f5fa4c5b",
+      "releaseOn": "2026-12-18"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "이규철:[통합과학] New 2028 통개철",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "통개철",
+      "teacher": "이규철",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-23",
+      "evidenceNote": "공식 목록에서 통개철이 12월 18일 개강 완료로 표시됩니다. 카탈로그의 이전 예정일을 정정합니다.",
+      "existingId": "4ea942a6ad844f0387fea624eddabc58",
+      "releaseOn": "2026-12-18"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35148",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "NOVA 개념완성",
+      "teacher": "엄영대",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-23",
+      "evidenceNote": "공식 새교재 목록에서 엄영대 NOVA 개념완성 통합과학 교재가 12월 18일 입고 완료로 표시됩니다.",
+      "existingId": "e0b6a3ffb7e520800f11aec128e16ebe",
+      "releaseOn": "2026-12-18"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:김동하:book:김동하단어장",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "김동하 단어장",
+      "teacher": "김동하",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-23",
+      "evidenceNote": "공식 새교재 목록에서 2028 김동하 단어장이 12월 18일 입고 완료로 표시됩니다.",
+      "existingId": "8a385ee9f46152cc338320117b426214",
+      "releaseOn": "2026-12-18"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35117",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "원픽 [대수]",
+      "teacher": "최하나",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-23",
+      "evidenceNote": "공식 새교재 목록에서 최하나 원픽 대수가 12월 22일 입고 완료로 표시됩니다.",
+      "existingId": "1ef3ca77b64590ace5596548dabf271b",
+      "releaseOn": "2026-12-22"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35102",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "출제자의 눈, 개념완성 워크북",
+      "teacher": "이지영",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-23",
+      "evidenceNote": "공식 새교재 목록에서 이지영 출제자의 눈 워크북이 12월 22일 입고 완료로 표시됩니다.",
+      "existingId": "57ab23c7ecf8865b8432e5e28e24cd47",
+      "releaseOn": "2026-12-22"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:정승제:book:십사십칠:",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "십사십칠",
+      "teacher": "정승제",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp?date=2026-12-23",
+      "evidenceNote": "공식 새교재에 대수·미적분Ⅰ·확률과 통계 통합 교재가 12월 23일 입고 완료로 표시됩니다.",
+      "existingId": "debe7b5b5c2e17010192c2fe6d70b73a",
+      "releaseOn": "2026-12-23"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71787",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "호시탐탐 수능개념",
+      "teacher": "양호승",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71787",
+      "evidenceNote": "12월 22일 개강 완료입니다. 공식 상세에서 강좌 87,000원과 주교재 23,500원, 50분씩 28강을 확인했습니다.",
+      "existingId": "deddef2ea4dd8110c44485e29ac5d9e7",
+      "releaseOn": "2026-12-22",
+      "price": "강좌 87,000원 / 교재 23,500원",
+      "componentGroup": "etoos-hositamtam-society1",
+      "componentLabel": "강좌",
+      "seriesName": "호시탐탐",
+      "mainBookId": "b19d07a8a512f1748c88d70fd2a56a91",
+      "lessonCount": 28,
+      "lectureDetail": {
+        "lessonCount": 28,
+        "durationSeconds": 84000,
+        "runtimeKind": "estimate",
+        "summary": "통합사회1 기본 개념 19강과 복습 9강을 통해 빈출 내용과 선다형 문제 접근법을 다룹니다."
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35285",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "호시탐탐 기본개념",
+      "teacher": "양호승",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71787",
+      "evidenceNote": "12월 22일 공식 입고 목록에 있으며 수능개념 통합사회1 강좌의 주교재입니다. 교재비는 23,500원입니다.",
+      "existingId": "b19d07a8a512f1748c88d70fd2a56a91",
+      "releaseOn": "2026-12-22",
+      "price": "교재 23,500원",
+      "componentGroup": "etoos-hositamtam-society1",
+      "componentLabel": "본교재",
+      "seriesName": "호시탐탐"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "curriculum:2028:심찬우:course:생각하며글읽기",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "생각하며 글 읽기",
+      "teacher": "심찬우",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71737",
+      "evidenceNote": "공식 목록에서 12월 21일에 개강했습니다. 현재 강좌 상세에서 첫 번째 주교재 가격과 75분씩 11강 구성을 확인했습니다.",
+      "existingId": "aba5663ef8f2d4e68771209797627a61",
+      "releaseOn": "2026-12-21",
+      "price": "강좌 57,000원 / 교재 38,000원",
+      "componentGroup": "etoos-reading-simchanwoo",
+      "componentLabel": "강좌",
+      "seriesName": "생각하며 글 읽기",
+      "mainBookId": "48b48e51c2c44a4b6c2ecdabf0b2dc3f",
+      "lessonCount": 11,
+      "lectureDetail": {
+        "lessonCount": 11,
+        "durationSeconds": 49500,
+        "runtimeKind": "estimate",
+        "summary": "수능 독서 지문을 읽으며 구조와 내용의 관계를 파악하는 기본 독해 수업입니다."
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35420",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "생각하며 글 읽기",
+      "teacher": "심찬우",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71737",
+      "evidenceNote": "12월 목록과 개별 상세의 입고 표기가 달라 강좌 상세에 명시된 12월 31일 입고 예정을 사용했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "독서"
+      ],
+      "componentGroup": "etoos-reading-simchanwoo",
+      "componentLabel": "본교재",
+      "seriesName": "생각하며 글 읽기",
+      "price": "교재 38,000원",
+      "releaseOn": "2026-12-31"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71840",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "문포독 ESSENTIAL",
+      "teacher": "김범구",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71840",
+      "evidenceNote": "공식 개강 목록의 12월 21일 완료 항목입니다. 교재는 상세에서 12월 30일 입고 예정이며 가격 미정입니다.",
+      "category": "문법",
+      "categories": [
+        "문법",
+        "독해"
+      ],
+      "areas": [
+        "독해"
+      ],
+      "seriesPart": "ESSENTIAL",
+      "seriesOrder": 1,
+      "componentGroup": "etoos-munpodoak-essential",
+      "componentLabel": "강좌",
+      "seriesName": "문포독",
+      "mainBookId": "b48bb20511731ef9e6a6d7dbfe644b20",
+      "price": "강좌 41,000원",
+      "releaseOn": "2026-12-21",
+      "lessonCount": 19,
+      "lectureDetail": {
+        "lessonCount": 19,
+        "durationSeconds": 34200,
+        "runtimeKind": "estimate",
+        "summary": "영어 문법을 문장 구조 분석과 수능 독해에 적용하는 과정입니다."
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35556",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "문포독 ESSENTIAL",
+      "teacher": "김범구",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35556",
+      "evidenceNote": "공식 강좌 상세에서 별도 주교재로 안내합니다. 12월 30일 입고 예정이며 가격은 공개되지 않았습니다.",
+      "category": "문법",
+      "categories": [
+        "문법",
+        "독해"
+      ],
+      "areas": [
+        "독해"
+      ],
+      "seriesPart": "ESSENTIAL",
+      "seriesOrder": 1,
+      "componentGroup": "etoos-munpodoak-essential",
+      "componentLabel": "본교재",
+      "seriesName": "문포독",
+      "releaseOn": "2026-12-30"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71839",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "course",
+      "name": "문포독 BASIC",
+      "teacher": "김범구",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71839",
+      "evidenceNote": "공식 개강 목록의 12월 22일 완료 항목입니다. 교재는 상세에서 12월 30일 입고 예정이며 가격 미정입니다.",
+      "category": "문법",
+      "categories": [
+        "문법",
+        "독해"
+      ],
+      "areas": [
+        "독해"
+      ],
+      "seriesPart": "BASIC",
+      "seriesOrder": 0,
+      "componentGroup": "etoos-munpodoak-basic",
+      "componentLabel": "강좌",
+      "seriesName": "문포독",
+      "mainBookId": "c818db696d59393514f9aadc61f16d04",
+      "price": "강좌 33,000원",
+      "releaseOn": "2026-12-22",
+      "lessonCount": 15,
+      "lectureDetail": {
+        "lessonCount": 15,
+        "durationSeconds": 27000,
+        "runtimeKind": "estimate",
+        "summary": "영어 문법을 문장 구조 분석과 수능 독해에 적용하는 과정입니다."
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35555",
+      "academicYear": 2028,
+      "subject": "en",
+      "kind": "book",
+      "name": "문포독 BASIC",
+      "teacher": "김범구",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35555",
+      "evidenceNote": "공식 강좌 상세에서 별도 주교재로 안내합니다. 12월 30일 입고 예정이며 가격은 공개되지 않았습니다.",
+      "category": "문법",
+      "categories": [
+        "문법",
+        "독해"
+      ],
+      "areas": [
+        "독해"
+      ],
+      "seriesPart": "BASIC",
+      "seriesOrder": 0,
+      "componentGroup": "etoos-munpodoak-basic",
+      "componentLabel": "본교재",
+      "seriesName": "문포독",
+      "releaseOn": "2026-12-30"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71812",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "킬픽 미분과 함수해석",
+      "teacher": "김성호",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71812",
+      "evidenceNote": "12월 23일 개강 완료입니다. 공식 상세에서 65분씩 10강, 수강료 46,000원, 주교재 25,000원을 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "미적분1"
+      ],
+      "componentGroup": "etoos-kilpick-mijeok-differential",
+      "componentLabel": "강좌",
+      "seriesName": "킬픽 미분과 함수해석",
+      "mainBookId": "3faf79ee362a709369def9b8c1a1f9ab",
+      "price": "강좌 46,000원 / 교재 25,000원",
+      "releaseOn": "2026-12-23",
+      "lessonCount": 10,
+      "lectureDetail": {
+        "lessonCount": 10,
+        "durationSeconds": 39000,
+        "runtimeKind": "estimate",
+        "summary": "미적분Ⅰ의 미분과 함수 해석에 필요한 개념을 예제와 함께 정리합니다."
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35386",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "킬픽 미분과 함수해석",
+      "teacher": "김성호",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35386",
+      "evidenceNote": "12월 18일 입고 완료. 공식 상품 페이지에서 해당 강좌의 주교재와 판매가 25,000원을 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "미적분1"
+      ],
+      "componentGroup": "etoos-kilpick-mijeok-differential",
+      "componentLabel": "본교재",
+      "seriesName": "킬픽 미분과 함수해석",
+      "price": "교재 25,000원",
+      "releaseOn": "2026-12-18"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71801",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "META인지",
+      "teacher": "박현우",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71801",
+      "evidenceNote": "공식 목록에서 12월 19일 개강 완료입니다. 60분씩 33강, 강좌 가격은 111,000원입니다.",
+      "category": "기출",
+      "categories": [
+        "기출",
+        "N제"
+      ],
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "price": "강좌 111,000원",
+      "releaseOn": "2026-12-19",
+      "lessonCount": 33,
+      "lectureDetail": {
+        "lessonCount": 33,
+        "durationSeconds": 118800,
+        "runtimeKind": "estimate",
+        "summary": "통합과학 기출문제와 새 교육과정에 맞춘 고난도 창작 문제를 함께 풉니다."
+      }
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "course:정상모:[2028] Reborn - 대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "Reborn - 대수",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061174",
+      "evidenceNote": "공식 강좌 상세에서 수강 신청, 수강료 105,000원, 본교재 28,000원과 별도 워크북 두 권을 확인했습니다.",
+      "existingId": "6085906071903be8b3d43bbd13d493ff",
+      "category": "개념/기초",
+      "areas": [
+        "대수"
+      ],
+      "offerArea": "대수",
+      "componentGroup": "daesung-reborn-algebra",
+      "componentLabel": "강좌",
+      "seriesName": "Reborn",
+      "mainBookId": "82bb6d38dc6631673302e1ff642ce42d",
+      "price": "강좌 105,000원 / 교재 28,000원",
+      "releaseOn": "2026-12-17"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn - 대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Reborn - 대수",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061174",
+      "evidenceNote": "정상모 공식 상세에서 해당 영역의 별도 주교재로 안내하며 판매가가 28,000원입니다.",
+      "category": "개념/기초",
+      "areas": [
+        "대수"
+      ],
+      "offerArea": "대수",
+      "componentGroup": "daesung-reborn-algebra",
+      "componentLabel": "본교재",
+      "seriesName": "Reborn",
+      "price": "교재 28,000원"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn 워크북 Part1 - 대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Reborn 워크북 Part1 - 대수",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061174",
+      "evidenceNote": "정상모 공식 상품 상세에서 독립 구매할 수 있는 복습용 워크북 Part1과 판매가 17,000원을 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "대수"
+      ],
+      "offerArea": "대수",
+      "componentGroup": "daesung-reborn-algebra",
+      "componentLabel": "워크북 Part1",
+      "seriesName": "Reborn",
+      "price": "교재 17,000원"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn 워크북 Part2 - 대수",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Reborn 워크북 Part2 - 대수",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061174",
+      "evidenceNote": "정상모 공식 상품 상세에서 독립 구매할 수 있는 복습용 워크북 Part2과 판매가 10,000원을 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "대수"
+      ],
+      "offerArea": "대수",
+      "componentGroup": "daesung-reborn-algebra",
+      "componentLabel": "워크북 Part2",
+      "seriesName": "Reborn",
+      "price": "교재 10,000원"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "course:정상모:[2028] Reborn - 미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "Reborn - 미적분Ⅰ",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061175",
+      "evidenceNote": "공식 강좌 상세에서 수강 신청, 수강료 105,000원, 본교재 28,000원과 별도 워크북 두 권을 확인했습니다.",
+      "existingId": "8d300e0f542ef687991944be16e55703",
+      "category": "개념/기초",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "offerArea": "미적분Ⅰ",
+      "componentGroup": "daesung-reborn-mijeok1",
+      "componentLabel": "강좌",
+      "seriesName": "Reborn",
+      "mainBookId": "dc8c829e3c44dcfbf1e2391f00987260",
+      "price": "강좌 105,000원 / 교재 28,000원",
+      "releaseOn": "2026-12-17"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn - 미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Reborn - 미적분Ⅰ",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061175",
+      "evidenceNote": "정상모 공식 상세에서 해당 영역의 별도 주교재로 안내하며 판매가가 28,000원입니다.",
+      "existingId": "dc8c829e3c44dcfbf1e2391f00987260",
+      "category": "개념/기초",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "offerArea": "미적분Ⅰ",
+      "componentGroup": "daesung-reborn-mijeok1",
+      "componentLabel": "본교재",
+      "seriesName": "Reborn",
+      "price": "교재 28,000원",
+      "releaseOn": "2026-12-17"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn 워크북 Part1 - 미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Reborn 워크북 Part1 - 미적분Ⅰ",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061175",
+      "evidenceNote": "정상모 공식 상품 상세에서 독립 구매할 수 있는 복습용 워크북 Part1과 판매가 17,000원을 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "offerArea": "미적분Ⅰ",
+      "componentGroup": "daesung-reborn-mijeok1",
+      "componentLabel": "워크북 Part1",
+      "seriesName": "Reborn",
+      "price": "교재 17,000원"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn 워크북 Part2 - 미적분Ⅰ",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Reborn 워크북 Part2 - 미적분Ⅰ",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061175",
+      "evidenceNote": "정상모 공식 상품 상세에서 독립 구매할 수 있는 복습용 워크북 Part2과 판매가 10,000원을 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "offerArea": "미적분Ⅰ",
+      "componentGroup": "daesung-reborn-mijeok1",
+      "componentLabel": "워크북 Part2",
+      "seriesName": "Reborn",
+      "price": "교재 10,000원"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "course:PL00061176",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "Reborn - 확률과 통계",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061176",
+      "evidenceNote": "공식 강좌 상세에서 수강 신청, 수강료 105,000원, 본교재 28,000원과 별도 워크북 두 권을 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "확률과 통계"
+      ],
+      "offerArea": "확률과 통계",
+      "componentGroup": "daesung-reborn-probability",
+      "componentLabel": "강좌",
+      "seriesName": "Reborn",
+      "mainBookId": "4f0d5daada50c8370b9d86bc8192951f",
+      "price": "강좌 105,000원 / 교재 28,000원"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn - 확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Reborn - 확률과 통계",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061176",
+      "evidenceNote": "정상모 공식 상세에서 해당 영역의 별도 주교재로 안내하며 판매가가 28,000원입니다.",
+      "category": "개념/기초",
+      "areas": [
+        "확률과 통계"
+      ],
+      "offerArea": "확률과 통계",
+      "componentGroup": "daesung-reborn-probability",
+      "componentLabel": "본교재",
+      "seriesName": "Reborn",
+      "price": "교재 28,000원"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn 워크북 Part1 - 확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Reborn 워크북 Part1 - 확률과 통계",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061176",
+      "evidenceNote": "정상모 공식 상품 상세에서 독립 구매할 수 있는 복습용 워크북 Part1과 판매가 17,000원을 확인했습니다.",
+      "existingId": "cb2300af69a38441309846e1517026d3",
+      "category": "개념/기초",
+      "areas": [
+        "확률과 통계"
+      ],
+      "offerArea": "확률과 통계",
+      "componentGroup": "daesung-reborn-probability",
+      "componentLabel": "워크북 Part1",
+      "seriesName": "Reborn",
+      "price": "교재 17,000원"
+    },
+    {
+      "source": "daesung",
+      "sourceKey": "book:정상모:[2028] Reborn 워크북 Part2 - 확률과 통계",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Reborn 워크북 Part2 - 확률과 통계",
+      "teacher": "정상모",
+      "status": "listed",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061176",
+      "evidenceNote": "정상모 공식 상품 상세에서 독립 구매할 수 있는 복습용 워크북 Part2과 판매가 10,000원을 확인했습니다.",
+      "existingId": "d1679c525a16741496cbb458a31acc61",
+      "category": "개념/기초",
+      "areas": [
+        "확률과 통계"
+      ],
+      "offerArea": "확률과 통계",
+      "componentGroup": "daesung-reborn-probability",
+      "componentLabel": "워크북 Part2",
+      "seriesName": "Reborn",
+      "price": "교재 10,000원"
+    }
+  ],
+  "catalogReviews": [
+    {
+      "itemId": "423d5368-c6db-8167-8e9d-c6f06b127018",
+      "hideFromBrowse": true,
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061174",
+      "note": "공식 상세의 대수·미적분Ⅰ·확률과 통계 개별 과정으로 모두 대체된 종합 안내입니다. 기존 계획의 ID는 유지합니다."
+    }
+  ]
+}
