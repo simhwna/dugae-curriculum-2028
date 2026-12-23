@@ -1,0 +1,1179 @@
+{
+  "id": "2026-12-24-winter-course-and-book-check",
+  "date": "2026-12-24",
+  "coverage": [
+    {
+      "source": "mega",
+      "scope": "2028 신규 개강·입고표와 지정 강사 상품 상세",
+      "state": "partial",
+      "url": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "note": "엄소연, 배기범, 강민철, 김기현, 이다지, 최적, 현우진, 민동휘, 어준규·이기상의 공식 개강표·교재표·상세 중 확인된 범위를 대조했습니다. 강사별 연간 이미지와 영상 전체에는 미확인 범위가 남습니다. 메가패스의 모든 현행 옵션 가격은 검증하지 못했습니다."
+    },
+    {
+      "source": "etoos",
+      "scope": "12월 24일 새강좌·새교재 및 2028 다섯 과목 목록",
+      "state": "partial",
+      "url": "https://www.etoos.com/lecture/NewLectureAndBook.asp",
+      "note": "최하나 확률과 통계 및 김성호 확률과 통계 상세와 방동진·권혁진·홍인왕의 예고 교재를 대조했습니다. 최하나 원앤투 기출 대수의 개별 상품 상세와 전체 강사 영상은 확인하지 못했습니다. 연간 패스 페이지에서 현행 옵션 가격은 다시 확인하지 못했습니다."
+    },
+    {
+      "source": "daesung",
+      "scope": "공식 신규 강좌·교재 목록과 일부 겨울 과정",
+      "state": "partial",
+      "url": "https://www.mimacstudy.com/main/main.ds",
+      "note": "예비 고3·N수 신규 공개 목록과 정석준 통합과학 사전판매를 점검했습니다. 공식 판매 페이지의 환급형 3종 가격을 수정했습니다. 모든 강사별 연간 자료, 개별 상품 일정과 수강료는 전수 확인하지 못했습니다."
+    },
+    {
+      "source": "books",
+      "scope": "2028 공식 도서 및 교재패스 구성",
+      "state": "partial",
+      "url": "https://www.sdijbooks.com/main",
+      "note": "공식 도서 페이지와 이해원·백건아·강은양·DCAF·나르샤 판매 안내의 등급과 구성 일부를 대조했습니다. 전체 최신 도서 재고와 옵션 결제가는 확인하지 못했습니다."
+    },
+    {
+      "source": "sdijc",
+      "scope": "2028 강은양 KEY 기출 교재의 개별 판매 상세",
+      "state": "partial",
+      "url": "https://contents.sdij.com/",
+      "note": "공식 공개 홈에서 문학·독서 상세를 찾아 2028 판본과 구매가를 확인했습니다. 다른 과목 및 학년도 표기가 명확하지 않은 고전시가 도서는 확인된 신규 범위에 포함하지 않았습니다."
+    },
+    {
+      "source": "sdijlive",
+      "scope": "고3 겨울 정규 공식 시간표",
+      "state": "partial",
+      "url": "https://www.sdijon.com/course/curriculum",
+      "note": "공개 일정에서 강은양·유신 국어 정규반을 기존 항목과 대조했습니다. 나머지 과목의 전체 반과 개별 결제 상세는 확인하지 못했습니다."
+    },
+    {
+      "source": "mive",
+      "scope": "2028 대인라 공개 개강 및 접수 목록",
+      "state": "unavailable",
+      "url": "https://www.mimacstudy.com/mive/miveMain.ds",
+      "note": "공식 목록 주소의 본문을 불러오지 못했습니다. 검색으로 이용 안내는 확인했으나 2028 개별 상품 목록을 검증할 수 없었습니다."
+    },
+    {
+      "source": "ebs",
+      "scope": "2028 수능특강·수능완성 공식 권별 내역",
+      "state": "unavailable",
+      "url": "https://book.ebs.co.kr/roadmap/high",
+      "note": "로드맵의 권별 본문과 연결된 안내 본문을 읽을 수 없어 2028 개별 권, 출간일, 가격을 확인하지 못했습니다."
+    },
+    {
+      "source": "xistory",
+      "scope": "2028 수능 대비 자이스토리 고3 공식 판본",
+      "state": "partial",
+      "url": "https://www.book-sk.co.kr/book/index.asp?schSection=1&schSeries=221",
+      "note": "공식 시리즈 목록을 대조했습니다. 과목별 판본과 판매처의 최신 가격 전수 확인은 포함하지 않았습니다."
+    },
+    {
+      "source": "mothertong",
+      "scope": "2028 마더텅 공식 기출 교재 확인",
+      "state": "partial",
+      "url": "https://www.toptutor.co.kr/book/book_list.jsp?tcid=1",
+      "note": "공식 교재 목록과 자료실 검색을 확인했습니다. 2028 비모의고사 개별 상품의 최신 신규 목록을 다 확인하지 못했습니다."
+    },
+    {
+      "source": "yigam",
+      "scope": "2028 이감 올인원 공식 판매 구성",
+      "state": "partial",
+      "url": "https://www.yigam.co.kr/shop/item.php?it_id=1795420344",
+      "note": "올인원 패키지의 월간 간쓸개 구성을 재확인했습니다. 개별 교재 전체의 판매 여부와 가격은 확인하지 못했습니다."
+    },
+    {
+      "source": "sangsang",
+      "scope": "2028 상상 스토어 공식 판매",
+      "state": "partial",
+      "url": "https://imaginecne.com/store/",
+      "note": "2028 상상 연간 패키지 안내를 확인했습니다. 상세 옵션 가격과 개별 이매진의 최신 전체 구성을 확인하지 못했습니다."
+    },
+    {
+      "source": "hansu",
+      "scope": "2028 한수 완주 패키지 공식 공개 판매가",
+      "state": "partial",
+      "url": "https://www.ihansu.com/",
+      "note": "공식 공개 판매 목록의 기존 판매가 387,600원을 재확인했습니다. 개별 교재 목록의 변경 여부는 전수 대조하지 못했습니다."
+    },
+    {
+      "source": "batang",
+      "scope": "2028 바탕 연간 패키지 공식 판매 구성",
+      "state": "partial",
+      "url": "https://www.megastudy.net/event/2020/1218_test/main.asp",
+      "note": "바탕국어 공식 판매 링크의 2028 연간 패키지 안내를 확인했습니다. 개별 옵션의 실제 결제가는 확인하지 못했습니다."
+    }
+  ],
+  "items": [
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60923",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "엄소연의 닷제로백",
+      "teacher": "엄소연",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "evidenceNote": "메가스터디 공식 신규 개강표에서 12월 24일 일정을 확인했습니다.",
+      "existingId": "1c6c40ba61127036634aa0e2a6a3441c",
+      "releaseOn": "2026-12-24",
+      "sessions": [
+        "2026-12-24 개강 예정"
+      ]
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60925",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "엄소연의 닷제로백",
+      "teacher": "엄소연",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "evidenceNote": "메가스터디 공식 신규 개강표에서 12월 24일 일정을 확인했습니다.",
+      "existingId": "9b74250f9a25c37302d664a039f657de",
+      "releaseOn": "2026-12-24",
+      "sessions": [
+        "2026-12-24 개강 예정"
+      ]
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60924",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "엄소연의 닷제로백",
+      "teacher": "엄소연",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "evidenceNote": "메가스터디 공식 신규 개강표에서 12월 24일 일정을 확인했습니다.",
+      "existingId": "bdd22defa91e9a970af6b54dc00c5a03",
+      "releaseOn": "2026-12-24",
+      "sessions": [
+        "2026-12-24 개강 예정"
+      ]
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:배기범:course:기범적 출제N Vol.2:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "기범적 출제N Vol.2",
+      "teacher": "배기범",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60704&TEC_CD=goodwill96",
+      "evidenceNote": "공식 개강표의 12월 24일 항목을 동일 강좌의 상세와 대조하고, 별도 가격이 표시된 본교재를 연결했습니다.",
+      "existingId": "5d9d5368-c6db-8221-acfd-01b7359146be",
+      "releaseOn": "2026-12-24",
+      "componentGroup": "mega-gb-v2",
+      "seriesName": "기범적 출제N Vol.2",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "category": "N제",
+      "componentLabel": "강좌",
+      "mainBookId": "0f23bb14d4d08d9a3aaa8c8f6b8fbf71",
+      "lessonCount": 18,
+      "lectureDetail": {
+        "lessonCount": 18,
+        "durationSeconds": 48600,
+        "runtimeKind": "estimate",
+        "summary": "통합과학의 과목 융합형 창작 문제 150개를 정리하는 문제풀이 과정입니다."
+      }
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:배기범:course:NEXUS 실전개념:",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "course",
+      "name": "NEXUS 실전개념",
+      "teacher": "배기범",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60703&TEC_CD=goodwill96",
+      "evidenceNote": "공식 개강표의 12월 24일 항목을 동일 강좌의 상세와 대조하고, 별도 가격이 표시된 본교재를 연결했습니다.",
+      "existingId": "ebdd5368-c6db-8308-a20e-8132892e3190",
+      "releaseOn": "2026-12-24",
+      "componentGroup": "mega-gb-nexus",
+      "seriesName": "NEXUS 실전개념",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "category": "실전 개념/스킬",
+      "componentLabel": "강좌",
+      "mainBookId": "b7d1337b9cf10b01543cf63288a63dcd",
+      "lessonCount": 56,
+      "lectureDetail": {
+        "lessonCount": 56,
+        "durationSeconds": 151200,
+        "runtimeKind": "estimate",
+        "summary": "통합과학의 실전 개념을 문제 접근과 풀이 과정에 연결하는 과정입니다."
+      },
+      "price": "강좌 166,000원 / 교재 50,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61108",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "강민철의 기출 분석 [문학]",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "evidenceNote": "메가스터디 공식 신규 개강표에서 12월 28일 일정을 확인했습니다.",
+      "existingId": "6f5083a9610ab5245bea7e9edab2a249",
+      "releaseOn": "2026-12-28"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61109",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "강민철의 기출 분석 [화법·작문·언어]",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "evidenceNote": "메가스터디 공식 신규 개강표에서 12월 30일 일정을 확인했습니다.",
+      "existingId": "87210380ed2e81c6157936d877305172",
+      "releaseOn": "2026-12-30"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61107",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "강민철의 기출 분석 [독서]",
+      "teacher": "강민철",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "evidenceNote": "메가스터디 공식 신규 개강표에서 1월 4일 일정을 확인했습니다.",
+      "existingId": "d249cfb35a9fb5ef5d6b1ff59341cf5f",
+      "releaseOn": "2027-01-04"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61216",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "김기현의 IDEA (현장ver.)",
+      "teacher": "김기현",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "evidenceNote": "메가스터디 공식 신규 개강표에서 1월 4일 일정을 확인했습니다.",
+      "existingId": "8395089a22208f8ad7179c2f2236a125",
+      "releaseOn": "2027-01-04"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61217",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "김기현의 IDEA (현장ver.)",
+      "teacher": "김기현",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "evidenceNote": "메가스터디 공식 신규 개강표에서 1월 6일 일정을 확인했습니다.",
+      "existingId": "fd8eb57f9257cc6db66b8b65b1a09687",
+      "releaseOn": "2027-01-06"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "curriculum:2028:어준규·이기상:course:이것이진짜개념이다",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "이것이 진짜 개념이다",
+      "teacher": "어준규·이기상",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/m_inc/m_newChrArea_ax.asp",
+      "evidenceNote": "메가스터디 공식 신규 개강표에서 12월 30일 일정을 확인했습니다.",
+      "existingId": "5fa86b829e55f01fb4ca779d24f0301d",
+      "releaseOn": "2026-12-30"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60935",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "현우진의 뉴런 - 미적분Ⅰ",
+      "teacher": "현우진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60935&TEC_CD=woojinmath",
+      "evidenceNote": "공식 개별 수강 신청 상세에 미적분Ⅰ 수강료 130,000원과 본교재 34,000원이 표시됩니다.",
+      "existingId": "8cccb7a42620249ad2611f69ac27c878",
+      "price": "강좌 130,000원 / 교재 34,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30376",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "뉴런 미적분Ⅰ",
+      "teacher": "현우진",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60935&TEC_CD=woojinmath",
+      "evidenceNote": "미적분Ⅰ 강좌 상품 상세의 개별 교재 항목에서 입고 예고가 내려갔고 교재 선택 및 결제가 가능합니다.",
+      "existingId": "a46744b8584d552838a7b2049962b7bc"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30377",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "SYNAPSE 미적분Ⅰ",
+      "teacher": "현우진",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60935&TEC_CD=woojinmath",
+      "evidenceNote": "미적분Ⅰ 강좌 상품 상세의 개별 교재 항목에서 입고 예고가 내려갔고 교재 선택 및 결제가 가능합니다.",
+      "existingId": "e910ee72ffd3738c6d1103d7d18a1618"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30562",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "김기현의 IDEA 워크북 확률과 통계",
+      "teacher": "김기현",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60899&TEC_CD=kihyun6",
+      "evidenceNote": "공식 IDEA 확률과 통계 수강 페이지에서 별도 워크북 입고 예정일을 12월 28일로 안내합니다.",
+      "existingId": "4b95cb541e9fded4e6ada57771c7dbe9",
+      "releaseOn": "2026-12-28"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:60899",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "김기현의 IDEA",
+      "teacher": "김기현",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60899&TEC_CD=kihyun6",
+      "evidenceNote": "공식 상품 상세에서 수강 신청과 정규 1강 재생을 확인했습니다. 본교재와 워크북의 입고일은 각 교재 기준입니다.",
+      "existingId": "28c8f925ca40682b049cb9ef83b2dd7e"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61218",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "이다지도 끌리는 개념완성",
+      "teacher": "이다지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61218&TEC_CD=hellohw2",
+      "evidenceNote": "공식 개강표는 12월 28일입니다. 상품 상세에서 수강료 146,000원, 공식 본교재 세트 48,000원을 확인했습니다.",
+      "existingId": "46b97408837b0c6701450700ee706966",
+      "releaseOn": "2026-12-28",
+      "category": "개념/기초",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "filterAreas": [
+        "윤리",
+        "지리",
+        "경제",
+        "법/사회"
+      ],
+      "categories": [
+        "개념/기초",
+        "기출"
+      ],
+      "price": "강좌 146,000원 / 교재 48,000원",
+      "componentGroup": "mega-idaji-concept",
+      "componentLabel": "강좌",
+      "seriesName": "이다지도 끌리는 개념완성",
+      "mainBookId": "0a322096c408e21c9eab5fcd16fea224",
+      "lessonCount": 43,
+      "lectureDetail": {
+        "lessonCount": 43,
+        "durationSeconds": 129000,
+        "runtimeKind": "estimate",
+        "summary": "통합사회1·2를 8종 교과서의 개념과 기출 유형을 바탕으로 학습합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:31044",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "이다지도 끌리는 개념완성 4권 세트",
+      "teacher": "이다지",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61218&TEC_CD=hellohw2",
+      "evidenceNote": "교재 상품 31044는 개념완성 강좌 전용 주교재 세트입니다. 12월 24일 입고 예정이며 가격은 48,000원입니다.",
+      "category": "개념/기초",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "filterAreas": [
+        "윤리",
+        "지리",
+        "경제",
+        "법/사회"
+      ],
+      "componentGroup": "mega-idaji-concept",
+      "componentLabel": "본교재",
+      "seriesName": "이다지도 끌리는 개념완성",
+      "price": "교재 48,000원",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61269",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "course",
+      "name": "SKILLER 개념완성",
+      "teacher": "최적",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61269&TEC_CD=deathology",
+      "evidenceNote": "공식 개강표의 12월 30일 개강 항목이며 상품 상세에서 수강료 136,000원과 주교재 18,000원이 확인됩니다.",
+      "category": "개념/기초",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "filterAreas": [
+        "윤리",
+        "지리",
+        "경제",
+        "법/사회"
+      ],
+      "componentGroup": "mega-skiller-concept",
+      "componentLabel": "강좌",
+      "seriesName": "SKILLER 개념완성",
+      "mainBookId": "e5160d4b93dccda6c69000f656733661",
+      "price": "강좌 136,000원 / 교재 18,000원",
+      "releaseOn": "2026-12-30",
+      "lessonCount": 36,
+      "lectureDetail": {
+        "lessonCount": 36,
+        "durationSeconds": 118800,
+        "runtimeKind": "estimate",
+        "summary": "통합사회1·2의 핵심 개념을 영역별로 정리하고 영역 간 관계를 문제에 적용합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:31155",
+      "academicYear": 2028,
+      "subject": "so",
+      "kind": "book",
+      "name": "SKILLER 개념완성",
+      "teacher": "최적",
+      "status": "listed",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61269&TEC_CD=deathology",
+      "evidenceNote": "상품 상세에서 도서 31155가 예약 문구 없이 선택 가능하며 교재비는 18,000원입니다. 이전 12월 30일은 강좌 개강일로 확인돼 교재 예정일에서 제거합니다.",
+      "existingId": "e5160d4b93dccda6c69000f656733661",
+      "category": "개념/기초",
+      "areas": [
+        "통합사회1",
+        "통합사회2"
+      ],
+      "filterAreas": [
+        "윤리",
+        "지리",
+        "경제",
+        "법/사회"
+      ],
+      "componentGroup": "mega-skiller-concept",
+      "componentLabel": "본교재",
+      "seriesName": "SKILLER 개념완성",
+      "releaseOn": null,
+      "price": "교재 18,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61290",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "RUNUP 대수",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61290&TEC_CD=mdhmathlab",
+      "evidenceNote": "공식 개강표는 12월 28일입니다. 24강과 개별 수강료·주교재·부교재 구성을 공식 상품 상세에서 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "대수"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-mindonghui-runup-algebra",
+      "componentLabel": "강좌",
+      "seriesName": "RUNUP",
+      "mainBookId": "91c4d587ce937b8d2060407ccbb5e665",
+      "price": "강좌 88,000원 / 교재 23,000원",
+      "lessonCount": 24,
+      "lectureDetail": {
+        "lessonCount": 24,
+        "durationSeconds": 72000,
+        "runtimeKind": "estimate",
+        "summary": "개념과 예제를 연결해 기본 유형을 풀이하고, 별도 부교재로 백지 복습과 단원별 문제 풀이를 진행합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30968",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "RUNUP 대수",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61290&TEC_CD=mdhmathlab",
+      "evidenceNote": "해당 영역의 공식 본교재입니다. 12월 28일 입고와 개별 판매가를 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "대수"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-mindonghui-runup-algebra",
+      "componentLabel": "본교재",
+      "seriesName": "RUNUP",
+      "price": "교재 23,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30969",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "RUN IT UP 대수",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61290&TEC_CD=mdhmathlab",
+      "evidenceNote": "공식 강좌 상세에 별도 구매하는 복습용 부교재로 표시됩니다. 12월 28일 입고 예정입니다.",
+      "category": "개념/기초",
+      "areas": [
+        "대수"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-mindonghui-runup-algebra",
+      "componentLabel": "부교재",
+      "seriesName": "RUNUP",
+      "price": "교재 12,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61332",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "RUNUP 미적분Ⅰ",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61332&TEC_CD=mdhmathlab",
+      "evidenceNote": "공식 개강표는 12월 28일입니다. 24강과 개별 수강료·주교재·부교재 구성을 공식 상품 상세에서 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-mindonghui-runup-calculus",
+      "componentLabel": "강좌",
+      "seriesName": "RUNUP",
+      "mainBookId": "12bb0dc6b50043334a604e3abbb6008f",
+      "price": "강좌 88,000원 / 교재 23,000원",
+      "lessonCount": 24,
+      "lectureDetail": {
+        "lessonCount": 24,
+        "durationSeconds": 72000,
+        "runtimeKind": "estimate",
+        "summary": "개념과 예제를 연결해 기본 유형을 풀이하고, 별도 부교재로 백지 복습과 단원별 문제 풀이를 진행합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30970",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "RUNUP 미적분Ⅰ",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61332&TEC_CD=mdhmathlab",
+      "evidenceNote": "해당 영역의 공식 본교재입니다. 12월 28일 입고와 개별 판매가를 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-mindonghui-runup-calculus",
+      "componentLabel": "본교재",
+      "seriesName": "RUNUP",
+      "price": "교재 23,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30971",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "RUN IT UP 미적분Ⅰ",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61332&TEC_CD=mdhmathlab",
+      "evidenceNote": "공식 강좌 상세에 별도 구매하는 복습용 부교재로 표시됩니다. 12월 28일 입고 예정입니다.",
+      "category": "개념/기초",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-mindonghui-runup-calculus",
+      "componentLabel": "부교재",
+      "seriesName": "RUNUP",
+      "price": "교재 12,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61334",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "RUNUP 확률과 통계",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61334&TEC_CD=mdhmathlab",
+      "evidenceNote": "공식 개강표는 12월 28일입니다. 24강과 개별 수강료·주교재·부교재 구성을 공식 상품 상세에서 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "확률과 통계"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-mindonghui-runup-probability",
+      "componentLabel": "강좌",
+      "seriesName": "RUNUP",
+      "mainBookId": "33e3156da230995d01f6cc06ef7d426c",
+      "price": "강좌 88,000원 / 교재 21,000원",
+      "lessonCount": 24,
+      "lectureDetail": {
+        "lessonCount": 24,
+        "durationSeconds": 72000,
+        "runtimeKind": "estimate",
+        "summary": "개념과 예제를 연결해 기본 유형을 풀이하고, 별도 부교재로 백지 복습과 단원별 문제 풀이를 진행합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30972",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "RUNUP 확률과 통계",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61334&TEC_CD=mdhmathlab",
+      "evidenceNote": "해당 영역의 공식 본교재입니다. 12월 28일 입고와 개별 판매가를 확인했습니다.",
+      "category": "개념/기초",
+      "areas": [
+        "확률과 통계"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-mindonghui-runup-probability",
+      "componentLabel": "본교재",
+      "seriesName": "RUNUP",
+      "price": "교재 21,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30973",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "RUN IT UP 확률과 통계",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61334&TEC_CD=mdhmathlab",
+      "evidenceNote": "공식 강좌 상세에 별도 구매하는 복습용 부교재로 표시됩니다. 12월 28일 입고 예정입니다.",
+      "category": "개념/기초",
+      "areas": [
+        "확률과 통계"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-mindonghui-runup-probability",
+      "componentLabel": "부교재",
+      "seriesName": "RUNUP",
+      "price": "교재 10,000원"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71842",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "원앤투 기출 확률과 통계",
+      "teacher": "최하나",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71842",
+      "evidenceNote": "공식 새강좌 목록은 12월 24일 개강 완료입니다. 상세에서 70분씩 33강, 수강료 124,000원과 본교재 20,000원을 확인했습니다.",
+      "category": "기출",
+      "areas": [
+        "확률과 통계"
+      ],
+      "componentGroup": "etoos-one-two-probability",
+      "componentLabel": "강좌",
+      "seriesName": "원앤투",
+      "mainBookId": "5501dab08ab588cb3de4e0a571fc54f9",
+      "price": "강좌 124,000원 / 교재 20,000원",
+      "releaseOn": "2026-12-24",
+      "lessonCount": 33,
+      "lectureDetail": {
+        "lessonCount": 33,
+        "durationSeconds": 138600,
+        "runtimeKind": "estimate",
+        "summary": "확률과 통계 기출을 유형과 고난도로 나눠 풀이합니다."
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35564",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "원앤투기출 확률과 통계",
+      "teacher": "최하나",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/books/bookdetail.asp?book_id=B35564",
+      "evidenceNote": "공식 강좌 상세 및 새교재 목록에서 12월 24일 입고 예정 주교재로 표시합니다.",
+      "category": "기출",
+      "areas": [
+        "확률과 통계"
+      ],
+      "componentGroup": "etoos-one-two-probability",
+      "componentLabel": "본교재",
+      "seriesName": "원앤투",
+      "price": "교재 20,000원",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "L71803",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "킬픽 - 경우의 수",
+      "teacher": "김성호",
+      "status": "listed",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71803",
+      "evidenceNote": "공식 새강좌 목록에서 12월 24일 개강 완료입니다. 기존 12월 21일 예정일을 수정했으며 수강료·교재비는 공식 상세를 반영했습니다.",
+      "existingId": "880e7f729e6e7eb59873ad11a57b2827",
+      "releaseOn": "2026-12-24",
+      "price": "강좌 46,000원 / 교재 25,000원",
+      "componentGroup": "etoos-kilpick-probability-counting",
+      "componentLabel": "강좌",
+      "seriesName": "킬픽 경우의 수",
+      "mainBookId": "1a01a0662230f15252fcfc128803e2c3",
+      "lessonCount": 10,
+      "lectureDetail": {
+        "lessonCount": 10,
+        "durationSeconds": 39000,
+        "runtimeKind": "estimate",
+        "summary": "경우의 수 핵심 개념과 필수 유형을 10강으로 정리합니다."
+      }
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35192",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "킬픽 [확률과 통계] - 경우의 수",
+      "teacher": "김성호",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71803",
+      "evidenceNote": "공식 상세에서 본교재 25,000원 및 12월 24일 입고 예고를 확인했습니다.",
+      "existingId": "1a01a0662230f15252fcfc128803e2c3",
+      "releaseOn": "2026-12-24",
+      "componentGroup": "etoos-kilpick-probability-counting",
+      "componentLabel": "본교재",
+      "seriesName": "킬픽 경우의 수",
+      "price": "교재 25,000원"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35394",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "리픽 [확률과 통계]-경우의 수",
+      "teacher": "김성호",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/LectureDetailN.asp?lecture_id=L71803",
+      "evidenceNote": "공식 상세에서 별도 리픽 부교재 21,000원 및 12월 24일 입고 예고를 확인했습니다.",
+      "existingId": "d772baf5d7872ac054e2ca9154f93159",
+      "releaseOn": "2026-12-24",
+      "componentGroup": "etoos-kilpick-probability-counting",
+      "componentLabel": "부교재",
+      "seriesName": "킬픽 경우의 수",
+      "price": "교재 21,000원"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35287",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "개념 필기 노트",
+      "teacher": "방동진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp",
+      "evidenceNote": "이투스 새교재 목록에서 12월 24일 입고 예고와 입고 알림 상태를 확인했습니다.",
+      "existingId": "79e72f214f57157d9f8a4d40e274af18",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35288",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "외워",
+      "teacher": "방동진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp",
+      "evidenceNote": "이투스 새교재 목록에서 12월 24일 입고 예고와 입고 알림 상태를 확인했습니다.",
+      "existingId": "39e3e3098e9d6e4a6159a68295111252",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35496",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "해석 : ON 대수",
+      "teacher": "권혁진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp",
+      "evidenceNote": "이투스 새교재 목록에서 12월 24일 입고 예고와 입고 알림 상태를 확인했습니다.",
+      "existingId": "e7f786686a6bd2da23e19ddbdd8a1899",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35494",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Volume Up 미적분1",
+      "teacher": "권혁진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp",
+      "evidenceNote": "이투스 새교재 목록에서 12월 24일 입고 예고와 입고 알림 상태를 확인했습니다.",
+      "existingId": "a5a887f28376a8e33c03114983d274aa",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35495",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "Volume Up 확률과통계",
+      "teacher": "권혁진",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp",
+      "evidenceNote": "이투스 새교재 목록에서 12월 24일 입고 예고와 입고 알림 상태를 확인했습니다.",
+      "existingId": "509ae0d7179b50bfdf99f69bb3d255cf",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35262",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "홍'S FOLIO summary",
+      "teacher": "홍인왕",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp",
+      "evidenceNote": "이투스 새교재 목록에서 12월 24일 입고 예고와 입고 알림 상태를 확인했습니다.",
+      "existingId": "37fb9f85912267fac1345079bc3a9c42",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35261",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "홍‘S SCIENCE HELIX [주간지]",
+      "teacher": "홍인왕",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp",
+      "evidenceNote": "이투스 새교재 목록에서 12월 24일 입고 예고와 입고 알림 상태를 확인했습니다.",
+      "existingId": "b1e8baa933b97c205616e0d302fc47db",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "etoos",
+      "sourceKey": "B35140",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "홍‘S SCIENCE ELEMENT",
+      "teacher": "홍인왕",
+      "status": "scheduled",
+      "evidenceUrl": "https://www.etoos.com/lecture/NewLectureAndBook.asp",
+      "evidenceNote": "이투스 새교재 목록에서 12월 24일 입고 예고와 입고 알림 상태를 확인했습니다.",
+      "existingId": "7a4157c7d20f63285d12fe67cd898aed",
+      "releaseOn": "2026-12-24"
+    },
+    {
+      "source": "sdijc",
+      "sourceKey": "lecture-book:508",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "KEY 2-do list 수능 필수 기출 문학",
+      "teacher": "강은양",
+      "status": "listed",
+      "evidenceUrl": "https://contents.sdij.com/lecture-book/508",
+      "evidenceNote": "시대인재C 상품 상세에서 2028 수능 대비 단권 교재와 개별 구매가 32,000원을 확인했습니다.",
+      "category": "기출",
+      "areas": [
+        "문학"
+      ],
+      "filterAreas": [
+        "문학"
+      ],
+      "offerArea": "문학",
+      "price": "교재 32,000원",
+      "seriesName": "KEY 2-do list 수능 필수 기출"
+    },
+    {
+      "source": "sdijc",
+      "sourceKey": "lecture-book:509",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "book",
+      "name": "KEY 2-do list 수능 필수 기출 독서",
+      "teacher": "강은양",
+      "status": "listed",
+      "evidenceUrl": "https://contents.sdij.com/lecture-book/509",
+      "evidenceNote": "시대인재C 상품 상세에서 2028 수능 대비 단권 교재와 개별 구매가 32,000원을 확인했습니다.",
+      "category": "기출",
+      "areas": [
+        "독서"
+      ],
+      "filterAreas": [
+        "독서와 작문"
+      ],
+      "offerArea": "독서",
+      "price": "교재 32,000원",
+      "seriesName": "KEY 2-do list 수능 필수 기출"
+    },
+    {
+      "source": "sdijlive",
+      "sourceKey": "고3:국어 서바이벌 정규:강은양",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "서바이벌 정규",
+      "teacher": "강은양",
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijon.com/course/curriculum",
+      "evidenceNote": "고3 겨울 국어 정규반 공식 개설 시간표에서 12월 26일 토요일반을 18:00~21:30으로 확인했습니다.",
+      "existingId": "c603ed3d07b1c060d857ca5cdd9c773e",
+      "sessions": [
+        "2026년 12월 26일 · 토 · 18:00-21:30",
+        "2026년 12월 27일 · 일 · 09:00-12:30"
+      ]
+    },
+    {
+      "source": "sdijlive",
+      "sourceKey": "고3:국어 서바이벌 정규:유신",
+      "academicYear": 2028,
+      "subject": "ko",
+      "kind": "course",
+      "name": "서바이벌 정규",
+      "teacher": "유신",
+      "status": "listed",
+      "evidenceUrl": "https://www.sdijon.com/course/curriculum",
+      "evidenceNote": "고3 겨울 국어 정규반 공식 개설 시간표에서 12월 26일 토요일반을 18:00~21:30으로 확인했습니다.",
+      "existingId": "8591b97460bc29410b76350199382ffd",
+      "sessions": [
+        "2026년 12월 26일 · 토 · 18:00-21:30",
+        "2026년 12월 27일 · 일 · 13:30-17:00"
+      ]
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61123",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "동휘보감 기출완성 대수",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61123&TEC_CD=mdhmathlab",
+      "evidenceNote": "공식 개강표와 강좌 상세에서 날짜, 수강료 75,000원, 수업 20강을 대조했습니다.",
+      "category": "기출",
+      "areas": [
+        "대수"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-donghwi-gichul-algebra",
+      "seriesName": "동휘보감 기출완성",
+      "componentLabel": "강좌",
+      "mainBookId": "baaf8382b3c2249fd2c2d9831433524f",
+      "price": "강좌 75,000원",
+      "lessonCount": 20,
+      "lectureDetail": {
+        "lessonCount": 20,
+        "durationSeconds": 60000,
+        "runtimeKind": "estimate",
+        "summary": "수능 수학 4점 기출을 난이도 순으로 풀며 이미 배운 개념의 적용과 기출 분석을 연습합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30980",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "동휘보감 기출완성 대수",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61123&TEC_CD=mdhmathlab",
+      "evidenceNote": "같은 영역의 공식 본교재입니다. 신규 교재 입고표와 상세의 입고 예정일을 대조했습니다.",
+      "category": "기출",
+      "areas": [
+        "대수"
+      ],
+      "releaseOn": "2026-12-28",
+      "componentGroup": "mega-donghwi-gichul-algebra",
+      "seriesName": "동휘보감 기출완성",
+      "componentLabel": "본교재"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "lecture:61219",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "course",
+      "name": "동휘보감 기출완성 미적분Ⅰ",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61219&TEC_CD=mdhmathlab",
+      "evidenceNote": "공식 개강표와 강좌 상세에서 날짜, 수강료 75,000원, 수업 20강을 대조했습니다.",
+      "category": "기출",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "releaseOn": "2027-01-04",
+      "componentGroup": "mega-donghwi-gichul-calculus",
+      "seriesName": "동휘보감 기출완성",
+      "componentLabel": "강좌",
+      "mainBookId": "c99056e4381fcc71cc14a90827b6a2bb",
+      "price": "강좌 75,000원",
+      "lessonCount": 20,
+      "lectureDetail": {
+        "lessonCount": 20,
+        "durationSeconds": 60000,
+        "runtimeKind": "estimate",
+        "summary": "수능 수학 4점 기출을 난이도 순으로 풀며 이미 배운 개념의 적용과 기출 분석을 연습합니다."
+      }
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30981",
+      "academicYear": 2028,
+      "subject": "ma",
+      "kind": "book",
+      "name": "동휘보감 기출완성 미적분Ⅰ",
+      "teacher": "민동휘",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=61219&TEC_CD=mdhmathlab",
+      "evidenceNote": "같은 영역의 공식 본교재입니다. 신규 교재 입고표와 상세의 입고 예정일을 대조했습니다.",
+      "category": "기출",
+      "areas": [
+        "미적분Ⅰ"
+      ],
+      "releaseOn": "2027-01-04",
+      "componentGroup": "mega-donghwi-gichul-calculus",
+      "seriesName": "동휘보감 기출완성",
+      "componentLabel": "본교재"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:30230",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "기범적 출제N Vol.2",
+      "teacher": "배기범",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60704&TEC_CD=goodwill96",
+      "evidenceNote": "공식 강좌 상세의 별도 주교재이며 제작 중으로 표시됩니다.",
+      "componentGroup": "mega-gb-v2",
+      "seriesName": "기범적 출제N Vol.2",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "category": "N제",
+      "componentLabel": "본교재",
+      "price": "교재 26,000원"
+    },
+    {
+      "source": "mega",
+      "sourceKey": "book:31077",
+      "academicYear": 2028,
+      "subject": "sc",
+      "kind": "book",
+      "name": "NEXUS 실전개념",
+      "teacher": "배기범",
+      "status": "scheduled",
+      "evidenceUrl": "https://m.megastudy.net/teacher_v2/chr/lecture_detailview.asp?CHR_CD=60703&TEC_CD=goodwill96",
+      "evidenceNote": "공식 강좌 상세의 주교재 세트로 12월 24일 입고 예정입니다.",
+      "componentGroup": "mega-gb-nexus",
+      "seriesName": "NEXUS 실전개념",
+      "areas": [
+        "통합과학1",
+        "통합과학2"
+      ],
+      "category": "실전 개념/스킬",
+      "componentLabel": "본교재",
+      "price": "교재 50,000원",
+      "releaseOn": "2026-12-24"
+    }
+  ],
+  "passPrices": [
+    {
+      "id": "daesung",
+      "evidenceUrl": "https://m.mimacstudy.com/ex/prod/2026/afp1119/328618_indexfull.ds",
+      "options": [
+        {
+          "label": "예비 고3 환급형",
+          "amount": 460000
+        },
+        {
+          "label": "예비 고3 환급형 · 캐시 30만원",
+          "amount": 760000
+        },
+        {
+          "label": "예비 고3 환급형 · 캐시 50만원",
+          "amount": 960000
+        }
+      ]
+    }
+  ]
+}
