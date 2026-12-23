@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-23-reborn-component-label",
+  "date": "2026-12-23",
+  "coverage": [
+    {
+      "source": "daesung",
+      "scope": "정상모 Reborn 워크북 표시명 검수",
+      "state": "partial",
+      "url": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061174",
+      "note": "공식 강좌 상세에서 구분된 각 영역 워크북의 Part 번호를 시리즈의 권차에서 한 번만 표시합니다."
+    }
+  ],
+  "items": [],
+  "catalogReviews": [
+    {
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061174",
+      "componentLabel": "워크북",
+      "note": "워크북 Part 번호는 표시명의 권차에 있어 구성 라벨을 워크북으로 통일합니다.",
+      "itemId": "83e5279c1fb099f3227584527e3fcc47"
+    },
+    {
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061174",
+      "componentLabel": "워크북",
+      "note": "워크북 Part 번호는 표시명의 권차에 있어 구성 라벨을 워크북으로 통일합니다.",
+      "itemId": "85fb82f85cd13a8b9ecd56643c890eb3"
+    },
+    {
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061175",
+      "componentLabel": "워크북",
+      "note": "워크북 Part 번호는 표시명의 권차에 있어 구성 라벨을 워크북으로 통일합니다.",
+      "itemId": "5530d9851ff739faf221c96d50b5e375"
+    },
+    {
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061175",
+      "componentLabel": "워크북",
+      "note": "워크북 Part 번호는 표시명의 권차에 있어 구성 라벨을 워크북으로 통일합니다.",
+      "itemId": "1a77397988c6d3546f8f2ed0995229e3"
+    },
+    {
+      "itemId": "cb2300af69a38441309846e1517026d3",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061176",
+      "componentLabel": "워크북",
+      "note": "워크북 Part 번호는 표시명의 권차에 있어 구성 라벨을 워크북으로 통일합니다."
+    },
+    {
+      "itemId": "d1679c525a16741496cbb458a31acc61",
+      "evidenceUrl": "https://www.mimacstudy.com/tcher/lctr/lctrDetail.ds?pid=PL00061176",
+      "componentLabel": "워크북",
+      "note": "워크북 Part 번호는 표시명의 권차에 있어 구성 라벨을 워크북으로 통일합니다."
+    }
+  ]
+}
